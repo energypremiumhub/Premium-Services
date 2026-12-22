@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -20,19 +21,19 @@
  --muted:#8994a8;
  --bg:#f5f7fc;
  --card:#fff;
- --line:#edf0f6;
- --soft:#f7f9ff;
- --shadow:0 7px 25px #253d6508;
+ --line:#e1e7f2;
+ --soft:#f1f5ff;
+ --shadow:0 9px 28px #253d6510;
 }
 
 [data-theme="dark"]{
  --ink:#edf2ff;
  --muted:#9aa8c0;
  --bg:#101522;
- --card:#192235;
- --line:#29354b;
- --soft:#202c42;
- --shadow:0 7px 25px #00000025;
+ --card:#1b2940;
+ --line:#34435d;
+ --soft:#25344d;
+ --shadow:0 9px 28px #00000030;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -50,7 +51,7 @@ button{
  transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
 }
 
-button:active{transform:scale(.96)}
+button:active{transform:scale(.97)}
 
 .primary,.secondary,.btn-white{
  box-shadow:0 5px 14px #263e6815;
@@ -301,7 +302,7 @@ button:active{transform:scale(.96)}
  border:2px solid white;
 }
 
-/* ANIMATED 1:1 MENU BUTTON */
+/* HAMBURGER - NO SQUARE FRAME */
 
 .menu-btn{
  display:none;
@@ -310,56 +311,26 @@ button:active{transform:scale(.96)}
  aspect-ratio:1/1;
  flex-shrink:0;
  border:0;
- border-radius:14px;
- padding:2px;
+ outline:none;
+ border-radius:50%;
+ padding:0;
  position:relative;
  overflow:hidden;
- background:linear-gradient(135deg,#2878ff,#8055f6,#16c8c8,#f05bb5,#2878ff);
- background-size:300% 300%;
- animation:menuGradient 5s ease infinite,menuGlow 3s ease-in-out infinite;
- box-shadow:0 6px 18px #2878ff35;
+ background:transparent;
+ box-shadow:none;
  align-items:center;
  justify-content:center;
 }
 
-.menu-btn:before{
- content:"";
- position:absolute;
- inset:2px;
- border-radius:12px;
- background:var(--card);
-}
-
+.menu-btn:before,
 .menu-btn:after{
- content:"";
- position:absolute;
- width:70px;
- height:70px;
- background:linear-gradient(120deg,transparent,#ffffff70,transparent);
- transform:rotate(35deg);
- left:-90px;
- animation:menuShine 4s ease-in-out infinite;
- pointer-events:none;
-}
-
-@keyframes menuGradient{
- 0%{background-position:0% 50%}
- 50%{background-position:100% 50%}
- 100%{background-position:0% 50%}
-}
-
-@keyframes menuGlow{
- 50%{box-shadow:0 7px 24px #8055f660}
-}
-
-@keyframes menuShine{
- 0%,25%{left:-90px}
- 65%,100%{left:70px}
+ display:none;
+ content:none;
 }
 
 .menu-lines{
- width:21px;
- height:18px;
+ width:25px;
+ height:21px;
  position:relative;
  display:block;
  z-index:2;
@@ -369,24 +340,27 @@ button:active{transform:scale(.96)}
  position:absolute;
  left:0;
  width:100%;
- height:2.5px;
- border-radius:5px;
- background:linear-gradient(90deg,#2878ff,#8055f6,#16c8c8);
- background-size:200% 100%;
+ height:2.8px;
+ border-radius:10px;
+ background:linear-gradient(90deg,#2878ff,#8055f6,#16c8c8,#f05bb5);
+ background-size:250% 100%;
  animation:lineColor 3s linear infinite;
- transition:top .3s ease,transform .3s ease,opacity .2s ease,width .3s ease;
+ transition:top .35s cubic-bezier(.2,.8,.2,1),
+ transform .35s cubic-bezier(.2,.8,.2,1),
+ opacity .2s ease,width .3s ease;
+ box-shadow:0 0 9px #2878ff35;
 }
 
 @keyframes lineColor{
- to{background-position:200% 0}
+ to{background-position:250% 0}
 }
 
-.menu-lines span:nth-child(1){top:1px}
-.menu-lines span:nth-child(2){top:7.5px;width:72%}
-.menu-lines span:nth-child(3){top:14px}
+.menu-lines span:nth-child(1){top:2px}
+.menu-lines span:nth-child(2){top:9px;width:72%}
+.menu-lines span:nth-child(3){top:16px}
 
 .menu-btn.open .menu-lines span:nth-child(1){
- top:7.5px;
+ top:9px;
  transform:rotate(45deg);
 }
 
@@ -396,18 +370,16 @@ button:active{transform:scale(.96)}
 }
 
 .menu-btn.open .menu-lines span:nth-child(3){
- top:7.5px;
+ top:9px;
  transform:rotate(-45deg);
 }
 
-/* HEADER TITLE ANIMATION */
+/* HEADER */
 
 .header-title{
  min-width:0;
  animation:titleSlide .65s cubic-bezier(.2,.8,.2,1) both;
 }
-
-.header-title.replay{animation:none}
 
 .header-title h1{
  background:linear-gradient(90deg,#2878ff,#8055f6,#16c8c8);
@@ -448,7 +420,7 @@ button:active{transform:scale(.96)}
  border:1px solid var(--line);
  border-radius:18px;
  padding:19px;
- box-shadow:var(--shadow);
+ box-shadow:0 9px 28px #253d6510;
 }
 
 .section-title{
@@ -549,10 +521,7 @@ button:active{transform:scale(.96)}
  to{transform:translate(-25px,35px)}
 }
 
-.wallet-content{
- position:relative;
- z-index:2;
-}
+.wallet-content{position:relative;z-index:2}
 
 .wallet-label{
  display:flex;
@@ -626,25 +595,40 @@ button:active{transform:scale(.96)}
  align-items:center;
  gap:13px;
  background:var(--card);
- border:1px solid var(--line);
- border-radius:16px;
- padding:15px;
+ border:1px solid #d9e3f5;
+ border-radius:17px;
+ padding:16px;
  margin-bottom:23px;
- box-shadow:var(--shadow);
+ box-shadow:0 9px 25px #29467512;
  text-align:left;
+ color:var(--ink);
+ user-select:none;
+ -webkit-user-select:none;
+ -webkit-tap-highlight-color:transparent;
+ outline:none;
 }
 
 .telegram-main-btn:hover{
  transform:translateY(-3px);
- box-shadow:0 12px 25px #2878ff20;
- border-color:#cbdcff;
+ box-shadow:0 13px 28px #2878ff20;
+ border-color:#a9c5ff;
+}
+
+.telegram-main-btn:focus,
+.telegram-main-btn:focus-visible{
+ outline:none;
+}
+
+[data-theme="dark"] .telegram-main-btn{
+ border-color:#40516e;
+ background:#1d2b43;
 }
 
 .telegram-main-icon{
  width:45px;
  height:45px;
  border-radius:15px;
- background:linear-gradient(135deg,#eaf3ff,#eeeaff);
+ background:linear-gradient(135deg,#e4efff,#e9e2ff);
  display:grid;
  place-items:center;
  color:#3979ed;
@@ -662,31 +646,47 @@ button:active{transform:scale(.96)}
 }
 
 .telegram-main-text small{
- font-size:9px;
+ font-size:10px;
  color:var(--muted);
  display:block;
- margin-top:5px;
- line-height:1.7;
+ margin-top:6px;
+ line-height:1.8;
 }
 
 .telegram-main-btn>svg{
  width:18px;
- color:var(--muted);
+ color:var(--blue);
+ flex-shrink:0;
 }
 
 /* INCOME */
 
-.income-heading{margin-bottom:13px}
+.income-heading{margin-bottom:15px}
 .income-heading h2{font-size:15px;font-weight:800}
-.income-heading p{font-size:10px;color:var(--muted);margin-top:6px}
+.income-heading p{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.8}
 
 .income-card{
  background:var(--card);
- border:1px solid var(--line);
- border-radius:17px;
- margin-bottom:12px;
+ border:1px solid #dce5f3;
+ border-radius:18px;
+ margin-bottom:13px;
  overflow:hidden;
- box-shadow:var(--shadow);
+ box-shadow:0 9px 26px #29467512;
+ transition:border-color .3s,box-shadow .3s,transform .3s;
+}
+
+.income-card:hover{
+ border-color:#c5d7fa;
+ box-shadow:0 12px 30px #2878ff18;
+}
+
+[data-theme="dark"] .income-card{
+ border-color:#3a4b68;
+}
+
+.income-card.open{
+ border-color:#9dbdff;
+ box-shadow:0 15px 35px #2878ff1b;
 }
 
 .income-trigger{
@@ -697,98 +697,119 @@ button:active{transform:scale(.96)}
  display:flex;
  align-items:center;
  gap:13px;
- padding:16px;
+ padding:17px;
  text-align:left;
+ user-select:none;
+ -webkit-user-select:none;
+ -webkit-tap-highlight-color:transparent;
 }
 
 .income-trigger:hover{background:var(--soft)}
 
 .income-icon{
- width:45px;
- height:45px;
+ width:46px;
+ height:46px;
  flex-shrink:0;
- border-radius:14px;
+ border-radius:15px;
  display:grid;
  place-items:center;
+ box-shadow:inset 0 1px 0 #ffffff90;
 }
 
 .income-icon svg{width:22px;height:22px}
-.ads-icon{background:#eaf1ff;color:#2878ff}
-.boost-icon{background:#f0eaff;color:#8055f6}
+.ads-icon{background:linear-gradient(135deg,#e6efff,#dce7ff);color:#2878ff}
+.boost-icon{background:linear-gradient(135deg,#f0eaff,#e4d9ff);color:#8055f6}
 
 .income-info{flex:1;min-width:0}
 .income-info strong{display:block;font-size:12px}
-.income-info small{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+.income-info small{display:block;color:var(--muted);font-size:9px;margin-top:6px;line-height:1.7}
 
 .income-chevron{
  color:var(--muted);
- transition:transform .3s;
+ transition:transform .4s cubic-bezier(.2,.8,.2,1),color .3s;
+ flex-shrink:0;
 }
 
-.income-card.open .income-chevron{transform:rotate(180deg)}
+.income-card.open .income-chevron{
+ transform:rotate(180deg);
+ color:var(--blue);
+}
 
 .income-content{
  display:grid;
  grid-template-rows:0fr;
- transition:grid-template-rows .4s ease;
+ opacity:0;
+ transition:grid-template-rows .48s cubic-bezier(.2,.8,.2,1),opacity .35s ease;
 }
 
-.income-card.open .income-content{grid-template-rows:1fr}
+.income-card.open .income-content{
+ grid-template-rows:1fr;
+ opacity:1;
+}
+
 .income-inner{overflow:hidden;min-height:0}
 
 .income-details{
- padding:0 16px 17px;
- animation:detailIn .35s ease;
+ padding:0 17px 19px;
+ transform:translateY(-10px);
+ opacity:0;
+ transition:transform .4s ease,opacity .4s ease;
 }
 
-@keyframes detailIn{
- from{opacity:0;transform:translateY(8px)}
- to{opacity:1;transform:none}
+.income-card.open .income-details{
+ transform:translateY(0);
+ opacity:1;
+ transition-delay:.08s;
 }
 
 .income-intro{
  font-size:10px;
- line-height:2;
+ line-height:2.1;
  color:var(--muted);
- margin-bottom:14px;
+ margin-bottom:15px;
 }
 
 .income-metrics{
  display:grid;
  grid-template-columns:repeat(2,1fr);
- gap:9px;
+ gap:10px;
 }
 
 .metric{
- background:var(--soft);
- border:1px solid var(--line);
- border-radius:13px;
- padding:13px;
+ background:linear-gradient(145deg,var(--soft),var(--card));
+ border:1px solid #dce5f3;
+ border-radius:14px;
+ padding:14px;
+ box-shadow:0 4px 13px #29467508;
+}
+
+[data-theme="dark"] .metric{
+ border-color:#3b4b66;
 }
 
 .metric strong{
  display:block;
  font-size:19px;
  color:var(--blue);
- margin-bottom:5px;
+ margin-bottom:6px;
 }
 
-.metric small{font-size:9px;color:var(--muted);line-height:1.7}
+.metric small{font-size:9px;color:var(--muted);line-height:1.8}
 .metric.highlight strong{color:#16a36a}
 
-.detail-heading{font-size:11px;font-weight:800;margin:17px 0 9px}
+.detail-heading{font-size:11px;font-weight:800;margin:19px 0 10px}
 
 .income-list{
  list-style:none;
  display:grid;
- gap:9px;
+ gap:10px;
 }
 
 .income-list li{
  display:flex;
  gap:9px;
  font-size:10px;
- line-height:1.8;
+ line-height:1.9;
  color:var(--muted);
 }
 
@@ -801,14 +822,14 @@ button:active{transform:scale(.96)}
 }
 
 .income-warning{
- margin-top:13px;
+ margin-top:14px;
  background:#fff8e9;
  border:1px solid #f5e7c4;
  color:#98732b;
- border-radius:12px;
- padding:12px;
+ border-radius:13px;
+ padding:13px;
  font-size:9px;
- line-height:1.9;
+ line-height:2;
 }
 
 [data-theme="dark"] .income-warning{
@@ -818,17 +839,23 @@ button:active{transform:scale(.96)}
 }
 
 .max-earning{
- margin-top:13px;
- padding:14px;
- border-radius:13px;
- background:linear-gradient(110deg,#eaf4ff,#f2edff);
+ margin-top:14px;
+ padding:16px;
+ border-radius:14px;
+ background:linear-gradient(110deg,#e5f1ff,#eee8ff);
+ border:1px solid #d8e4ff;
  color:#315fb3;
  text-align:center;
 }
 
-[data-theme="dark"] .max-earning{background:#263653;color:#b8d0ff}
-.max-earning strong{font-size:21px;display:block}
-.max-earning small{font-size:9px;display:block;margin-top:5px}
+[data-theme="dark"] .max-earning{
+ background:#263653;
+ border-color:#3d5278;
+ color:#b8d0ff;
+}
+
+.max-earning strong{font-size:19px;display:block}
+.max-earning small{font-size:9px;display:block;margin-top:7px;line-height:1.8}
 
 /* CAMPAIGN */
 
@@ -904,7 +931,7 @@ button:active{transform:scale(.96)}
  display:grid;
  grid-template-columns:repeat(4,1fr);
  gap:14px;
- margin:20px 0;
+ margin:20px 0 25px;
 }
 
 .stat-card{
@@ -913,16 +940,19 @@ button:active{transform:scale(.96)}
  box-shadow:0 10px 27px #29467512;
  user-select:none;
  transition:box-shadow .25s ease;
+ border:1px solid #dce5f3;
 }
 
-.stat-card:hover{transform:none;box-shadow:0 10px 27px #29467512}
-.stat-card:active{transform:none}
+.stat-card:hover{
+ transform:translateY(-2px);
+ box-shadow:0 13px 30px #29467518;
+}
 
 .stat-icon{
  width:41px;
  height:41px;
  border-radius:14px;
- background:#edf4ff;
+ background:linear-gradient(135deg,#e5efff,#e9e4ff);
  color:#3679f4;
  display:grid;
  place-items:center;
@@ -1401,15 +1431,45 @@ button:active{transform:scale(.96)}
 
   <span class="telegram-main-text">
    <strong>Channel / Group ထည့်ရန်</strong>
-   <small>သင့် Telegram Channel သို့မဟုတ် Group ကို ချိတ်ဆက်ပါ</small>
+   <small>သင့် Telegram Channel သို့မဟုတ် Group ကို Premium Services နှင့် ချိတ်ဆက်ပါ။</small>
   </span>
 
   <i data-lucide="chevron-right"></i>
 
  </button>
 
+ <!-- FOUR STAT BOXES UNDER CHANNEL BUTTON -->
+
+ <div class="stats">
+
+  <div class="card stat-card">
+   <div class="stat-icon"><i data-lucide="users-round"></i></div>
+   <div class="stat-number" id="userCount">0</div>
+   <div class="stat-name">အသုံးပြုသူ စုစုပေါင်း</div>
+  </div>
+
+  <div class="card stat-card">
+   <div class="stat-icon"><i data-lucide="audio-waveform"></i></div>
+   <div class="stat-number" id="adCount">0</div>
+   <div class="stat-name">ကြော်ငြာ စုစုပေါင်း</div>
+  </div>
+
+  <div class="card stat-card">
+   <div class="stat-icon"><i data-lucide="radio-tower"></i></div>
+   <div class="stat-number" id="channelCount">0</div>
+   <div class="stat-name">Channel စုစုပေါင်း</div>
+  </div>
+
+  <div class="card stat-card">
+   <div class="stat-icon"><i data-lucide="users-round"></i></div>
+   <div class="stat-number" id="groupCount">0</div>
+   <div class="stat-name">Group စုစုပေါင်း</div>
+  </div>
+
+ </div>
+
  <div class="income-heading">
-  <h2>ဝင်ငွေ ရှာနိုင်သည့် နည်းလမ်းများ</h2>
+  <h2>Premium Services မှ ဝင်ငွေရှာနိုင်သည့်နည်းလမ်းများ</h2>
   <p>သင့်အတွက် သင့်တော်သော ဝင်ငွေရရှိနိုင်မည့် နည်းလမ်းကို ရွေးချယ်ပါ။</p>
  </div>
 
@@ -1441,23 +1501,23 @@ button:active{transform:scale(.96)}
      <div class="income-metrics">
 
       <div class="metric">
-       <strong>2 Ks</strong>
-       <small>အရည်အချင်းပြည့်မီသော View တစ်ခုအတွက်</small>
+       <strong>2 Kyats</strong>
+       <small>အရည်အချင်းပြည့်မီသော View တစ်ခုအတွက် 2 Kyats ရရှိမည်။</small>
       </div>
 
       <div class="metric">
-       <strong>500</strong>
-       <small>ကြော်ငြာတစ်ပုဒ်အတွက် အများဆုံး View</small>
+       <strong>500 Views</strong>
+       <small>ကြော်ငြာတစ်ပုဒ်အတွက် အများဆုံး View 500 ထိသာ သတ်မှတ်မည်။</small>
       </div>
 
       <div class="metric">
        <strong>1,000 Ks</strong>
-       <small>ကြော်ငြာတစ်ပုဒ်မှ အများဆုံးရရှိနိုင်ငွေ</small>
+       <small>ကြော်ငြာတစ်ပုဒ်မှ အများဆုံးရရှိနိုင်ငွေမှာ 1,000 Kyats ဖြစ်သည်။</small>
       </div>
 
       <div class="metric highlight">
-       <strong>3,000 Ks</strong>
-       <small>တစ်ရက် အများဆုံးရရှိနိုင်ငွေ</small>
+       <strong>3 Ads</strong>
+       <small>Channel / Group တစ်ခုသည် တစ်ရက်လျှင် ကြော်ငြာ 3 ပုဒ် လက်ခံနိုင်သည်။</small>
       </div>
 
      </div>
@@ -1480,7 +1540,7 @@ button:active{transform:scale(.96)}
 
      <ul class="income-list">
       <li><i data-lucide="shield-check"></i><span>Channel / Group တစ်ခုစီတွင် အနည်းဆုံး Member 500 ရှိရမည်။</span></li>
-      <li><i data-lucide="shield-check"></i><span>သက်ဆိုင်ရာ Bot Administrator ခွင့်ပြုချက် လိုအပ်နိုင်သည်။</span></li>
+      <li><i data-lucide="shield-check"></i><span>သင့် Channel / Group တွင် Bot Admin ခွင့်ပြုချက် လိုအပ်နိုင်သည်။</span></li>
       <li><i data-lucide="shield-check"></i><span>ကြော်ငြာများကို သတ်မှတ်ထားသည့် စည်းမျဉ်းအတိုင်း လက်ခံပေးရမည်။</span></li>
      </ul>
 
@@ -1549,34 +1609,6 @@ button:active{transform:scale(.96)}
 
     </div>
    </div>
-  </div>
-
- </div>
-
- <div class="stats">
-
-  <div class="card stat-card">
-   <div class="stat-icon"><i data-lucide="users-round"></i></div>
-   <div class="stat-number" id="userCount">0</div>
-   <div class="stat-name">အသုံးပြုသူ စုစုပေါင်း</div>
-  </div>
-
-  <div class="card stat-card">
-   <div class="stat-icon"><i data-lucide="audio-waveform"></i></div>
-   <div class="stat-number" id="adCount">0</div>
-   <div class="stat-name">ကြော်ငြာ စုစုပေါင်း</div>
-  </div>
-
-  <div class="card stat-card">
-   <div class="stat-icon"><i data-lucide="radio-tower"></i></div>
-   <div class="stat-number" id="channelCount">0</div>
-   <div class="stat-name">Channel စုစုပေါင်း</div>
-  </div>
-
-  <div class="card stat-card">
-   <div class="stat-icon"><i data-lucide="users-round"></i></div>
-   <div class="stat-number" id="groupCount">0</div>
-   <div class="stat-name">Group စုစုပေါင်း</div>
   </div>
 
  </div>
@@ -1944,7 +1976,6 @@ setTheme(storageGet("premiumServicesTheme","light"));
 if(tg){
 
  try{
-
   tg.ready();
   tg.expand();
 
@@ -1992,10 +2023,8 @@ function showPage(id){
 
  title.textContent=names[id]||"PREMIUM SERVICES";
 
- /* Replay slide animation on every page change */
- header.classList.remove("replay");
+ header.style.animation="none";
  void header.offsetWidth;
- header.classList.add("replay");
  header.style.animation="titleSlide .65s cubic-bezier(.2,.8,.2,1) both";
 
  document.getElementById("sidebar").classList.remove("open");
@@ -2003,12 +2032,10 @@ function showPage(id){
  document.getElementById("menuBtn").classList.remove("open");
 
  if(tg&&tg.BackButton){
-
   try{
    if(id==="dashboard")tg.BackButton.hide();
    else tg.BackButton.show();
   }catch(e){}
-
  }
 
  icons();
@@ -2064,6 +2091,10 @@ function animateCount(element,target){
 
  if(!element)return;
 
+ if(element._countFrame){
+  cancelAnimationFrame(element._countFrame);
+ }
+
  const end=Math.max(0,Number(target)||0);
  const duration=1100;
  const startTime=performance.now();
@@ -2079,14 +2110,15 @@ function animateCount(element,target){
   element.textContent=current.toLocaleString();
 
   if(progress<1){
-   requestAnimationFrame(update);
+   element._countFrame=requestAnimationFrame(update);
   }else{
    element.textContent=end.toLocaleString();
+   element._countFrame=null;
   }
 
  }
 
- requestAnimationFrame(update);
+ element._countFrame=requestAnimationFrame(update);
 
 }
 
@@ -2129,9 +2161,7 @@ async function apiPost(path,body){
 }
 
 function getInitData(){
-
  return tg&&typeof tg.initData==="string"?tg.initData:"";
-
 }
 
 /* AUTHENTICATION */
@@ -2165,6 +2195,7 @@ async function authenticateMiniApp(){
 
   }
 
+  render();
   return true;
 
  }catch(error){
@@ -2319,11 +2350,6 @@ function render(){
 
  document.getElementById("totalEarned").textContent=
   walletBalance.toLocaleString()+" Ks";
-
- /*
-  * Channel / Group counts use the actual loaded connection list.
-  * Platform-wide user and ad totals remain zero until a stats API is added.
-  */
 
  const userTotal=currentUser?1:0;
  const adTotal=0;
