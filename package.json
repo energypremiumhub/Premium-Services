@@ -1,0 +1,18 @@
+
+{
+  "name": "premium-services-backend",
+  "version": "1.0.0",
+  "description": "PREMIUM SERVICES Telegram Mini App Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}
