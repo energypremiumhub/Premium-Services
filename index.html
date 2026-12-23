@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -193,26 +192,55 @@ button:active{transform:scale(.97)}
  gap:11px;
  align-items:center;
  padding:5px;
+ min-width:0;
 }
 
 .avatar{
- width:38px;
- height:38px;
- border-radius:13px;
+ width:42px;
+ height:42px;
+ flex-shrink:0;
+ border-radius:14px;
  background:linear-gradient(135deg,#2878ff,#8055f6);
  display:grid;
  place-items:center;
  color:white;
  font-weight:800;
+ overflow:hidden;
+ position:relative;
 }
 
-.user strong{font-size:11px}
+.avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:none;
+ position:absolute;
+ inset:0;
+}
+
+.avatar img.visible{display:block}
+
+.user-info{
+ min-width:0;
+ flex:1;
+}
+
+.user strong{
+ font-size:11px;
+ display:block;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
 
 .user small{
  display:block;
  color:var(--muted);
  font-size:10px;
  margin-top:4px;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
 }
 
 /* MAIN */
@@ -302,7 +330,7 @@ button:active{transform:scale(.97)}
  border:2px solid white;
 }
 
-/* HAMBURGER - NO SQUARE FRAME */
+/* HAMBURGER */
 
 .menu-btn{
  display:none;
@@ -412,6 +440,45 @@ button:active{transform:scale(.97)}
  from{opacity:0;transform:translateY(12px)}
  to{opacity:1;transform:translateY(0)}
 }
+
+/* AUTH GATE */
+
+#appGate{
+ display:none;
+ min-height:65vh;
+ align-items:center;
+ justify-content:center;
+}
+
+#appGate.show{display:flex}
+
+.auth-card{
+ width:100%;
+ max-width:430px;
+ padding:30px;
+ text-align:center;
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:22px;
+ box-shadow:var(--shadow);
+}
+
+.auth-logo{
+ width:65px;
+ height:65px;
+ margin:0 auto 18px;
+ border-radius:20px;
+ display:grid;
+ place-items:center;
+ color:#fff;
+ background:linear-gradient(135deg,#2878ff,#8055f6,#16c8c8);
+}
+
+.auth-logo svg{width:30px;height:30px}
+
+.auth-card h2{font-size:17px;margin-bottom:10px}
+.auth-card p{font-size:11px;color:var(--muted);line-height:2;margin-bottom:18px}
+.auth-status{font-size:10px;color:var(--muted);margin-top:14px}
 
 /* CARDS */
 
@@ -615,9 +682,7 @@ button:active{transform:scale(.97)}
 }
 
 .telegram-main-btn:focus,
-.telegram-main-btn:focus-visible{
- outline:none;
-}
+.telegram-main-btn:focus-visible{outline:none}
 
 [data-theme="dark"] .telegram-main-btn{
  border-color:#40516e;
@@ -680,9 +745,7 @@ button:active{transform:scale(.97)}
  box-shadow:0 12px 30px #2878ff18;
 }
 
-[data-theme="dark"] .income-card{
- border-color:#3a4b68;
-}
+[data-theme="dark"] .income-card{border-color:#3a4b68}
 
 .income-card.open{
  border-color:#9dbdff;
@@ -783,9 +846,7 @@ button:active{transform:scale(.97)}
  box-shadow:0 4px 13px #29467508;
 }
 
-[data-theme="dark"] .metric{
- border-color:#3b4b66;
-}
+[data-theme="dark"] .metric{border-color:#3b4b66}
 
 .metric strong{
  display:block;
@@ -890,7 +951,6 @@ button:active{transform:scale(.97)}
 .campaign-box small{font-size:9px;color:var(--blue);display:block;margin-top:9px;font-weight:700}
 
 .campaign-steps{display:grid;gap:10px}
-
 .campaign-step{display:flex;gap:10px;align-items:flex-start}
 
 .step-number{
@@ -959,14 +1019,7 @@ button:active{transform:scale(.97)}
 }
 
 .stat-icon svg{width:20px;height:20px}
-
-.stat-number{
- font-size:25px;
- font-weight:800;
- margin-top:15px;
- font-variant-numeric:tabular-nums;
-}
-
+.stat-number{font-size:25px;font-weight:800;margin-top:15px;font-variant-numeric:tabular-nums}
 .stat-name{font-size:10px;color:var(--muted);margin-top:5px}
 
 /* LOWER DASHBOARD */
@@ -1000,6 +1053,7 @@ button:active{transform:scale(.97)}
  justify-content:space-between;
  padding:13px 0;
  border-bottom:1px solid var(--line);
+ gap:10px;
 }
 
 .quick:last-child{border:0}
@@ -1053,6 +1107,7 @@ button:active{transform:scale(.97)}
  display:flex;
  align-items:center;
  justify-content:space-between;
+ gap:10px;
  background:var(--soft);
  border:1px solid var(--line);
  border-radius:13px;
@@ -1069,6 +1124,7 @@ button:active{transform:scale(.97)}
  border-radius:20px;
  padding:6px 10px;
  font-size:9px;
+ white-space:nowrap;
 }
 
 .detail-stat-grid{
@@ -1271,11 +1327,7 @@ button:active{transform:scale(.97)}
 }
 
 @media(max-width:600px){
- .stats{
-  grid-template-columns:repeat(2,1fr);
-  gap:9px;
- }
-
+ .stats{grid-template-columns:repeat(2,1fr);gap:9px}
  .connect-grid{grid-template-columns:1fr}
  .card{padding:15px}
  .topbar h1{font-size:17px}
@@ -1354,10 +1406,13 @@ button:active{transform:scale(.97)}
 
  <div class="sidebar-bottom">
   <div class="user">
-   <div class="avatar" id="userAvatar">P</div>
-   <div>
+   <div class="avatar" id="userAvatar">
+    <span id="userInitial">P</span>
+    <img id="userPhoto" alt="Telegram profile photo">
+   </div>
+   <div class="user-info">
     <strong id="userName">PREMIUM USER</strong>
-    <small>Publisher Account</small>
+    <small id="userUsername">Publisher Account</small>
    </div>
   </div>
  </div>
@@ -1398,74 +1453,65 @@ button:active{transform:scale(.97)}
 
 </header>
 
+<!-- AUTHENTICATION GATE -->
+
+<section id="appGate">
+ <div class="auth-card">
+  <div class="auth-logo"><i data-lucide="shield-check"></i></div>
+  <h2 id="authTitle">Telegram Account စစ်ဆေးနေသည်</h2>
+  <p id="authDescription">သင့် Telegram Account ကို အတည်ပြုပြီးမှ Dashboard ကို ဝင်ရောက်အသုံးပြုနိုင်ပါမည်။</p>
+  <button class="primary" id="openTelegramBtn" onclick="openTelegramApp()" style="display:none">Telegram Bot ဖွင့်ရန်</button>
+  <div class="auth-status" id="authStatus">စစ်ဆေးနေပါသည်...</div>
+ </div>
+</section>
+
 <!-- DASHBOARD -->
 
 <section class="page active" id="dashboard">
 
  <div class="wallet-preview">
-
   <div class="wallet-content">
    <div class="wallet-label">
     <i data-lucide="wallet"></i>
     PREMIUM WALLET · လက်ကျန်ငွေ
    </div>
-
    <h2 id="dashboardBalance">0 Ks</h2>
-
    <div class="wallet-caption">YOUR EARNINGS AT A GLANCE</div>
   </div>
-
-  <div class="wallet-icon">
-   <i data-lucide="wallet"></i>
-  </div>
-
+  <div class="wallet-icon"><i data-lucide="wallet"></i></div>
   <div class="wallet-shine"></div>
-
  </div>
 
  <button class="telegram-main-btn" onclick="go('connect')">
-
-  <span class="telegram-main-icon">
-   <i data-lucide="plus-circle"></i>
-  </span>
-
+  <span class="telegram-main-icon"><i data-lucide="plus-circle"></i></span>
   <span class="telegram-main-text">
    <strong>Channel / Group ထည့်ရန်</strong>
    <small>သင့် Telegram Channel သို့မဟုတ် Group ကို Premium Services နှင့် ချိတ်ဆက်ပါ။</small>
   </span>
-
   <i data-lucide="chevron-right"></i>
-
  </button>
 
- <!-- FOUR STAT BOXES UNDER CHANNEL BUTTON -->
-
  <div class="stats">
-
   <div class="card stat-card">
    <div class="stat-icon"><i data-lucide="users-round"></i></div>
    <div class="stat-number" id="userCount">0</div>
    <div class="stat-name">အသုံးပြုသူ စုစုပေါင်း</div>
   </div>
-
   <div class="card stat-card">
    <div class="stat-icon"><i data-lucide="audio-waveform"></i></div>
    <div class="stat-number" id="adCount">0</div>
    <div class="stat-name">ကြော်ငြာ စုစုပေါင်း</div>
   </div>
-
   <div class="card stat-card">
    <div class="stat-icon"><i data-lucide="radio-tower"></i></div>
    <div class="stat-number" id="channelCount">0</div>
    <div class="stat-name">Channel စုစုပေါင်း</div>
   </div>
-
   <div class="card stat-card">
    <div class="stat-icon"><i data-lucide="users-round"></i></div>
    <div class="stat-number" id="groupCount">0</div>
    <div class="stat-name">Group စုစုပေါင်း</div>
   </div>
-
  </div>
 
  <div class="income-heading">
@@ -1474,52 +1520,27 @@ button:active{transform:scale(.97)}
  </div>
 
  <div class="income-card" id="adsIncomeCard">
-
   <button class="income-trigger" onclick="toggleIncome('adsIncomeCard')">
-
-   <span class="income-icon ads-icon">
-    <i data-lucide="megaphone"></i>
-   </span>
-
+   <span class="income-icon ads-icon"><i data-lucide="megaphone"></i></span>
    <span class="income-info">
     <strong>Ads မှ ဝင်ငွေရှာခြင်း</strong>
     <small>သင့် Channel / Group တွင် ကြော်ငြာလက်ခံပြီး ဝင်ငွေရယူပါ။</small>
    </span>
-
    <i class="income-chevron" data-lucide="chevron-down"></i>
-
   </button>
 
   <div class="income-content">
    <div class="income-inner">
     <div class="income-details">
-
      <p class="income-intro">
       သင့်ရဲ့ Telegram Channel သို့မဟုတ် Group ကို PREMIUM SERVICES နဲ့ ချိတ်ဆက်ပြီး ကြော်ငြာများကို လက်ခံပေးခြင်းဖြင့် ဝင်ငွေရှာနိုင်ပါပြီ။
      </p>
 
      <div class="income-metrics">
-
-      <div class="metric">
-       <strong>2 Kyats</strong>
-       <small>အရည်အချင်းပြည့်မီသော View တစ်ခုအတွက် 2 Kyats ရရှိမည်။</small>
-      </div>
-
-      <div class="metric">
-       <strong>500 Views</strong>
-       <small>ကြော်ငြာတစ်ပုဒ်အတွက် အများဆုံး View 500 ထိသာ သတ်မှတ်မည်။</small>
-      </div>
-
-      <div class="metric">
-       <strong>1,000 Ks</strong>
-       <small>ကြော်ငြာတစ်ပုဒ်မှ အများဆုံးရရှိနိုင်ငွေမှာ 1,000 Kyats ဖြစ်သည်။</small>
-      </div>
-
-      <div class="metric highlight">
-       <strong>3 Ads</strong>
-       <small>Channel / Group တစ်ခုသည် တစ်ရက်လျှင် ကြော်ငြာ 3 ပုဒ် လက်ခံနိုင်သည်။</small>
-      </div>
-
+      <div class="metric"><strong>2 Kyats</strong><small>အရည်အချင်းပြည့်မီသော View တစ်ခုအတွက် 2 Kyats ရရှိမည်။</small></div>
+      <div class="metric"><strong>500 Views</strong><small>ကြော်ငြာတစ်ပုဒ်အတွက် အများဆုံး View 500 ထိသာ သတ်မှတ်မည်။</small></div>
+      <div class="metric"><strong>1,000 Ks</strong><small>ကြော်ငြာတစ်ပုဒ်မှ အများဆုံးရရှိနိုင်ငွေမှာ 1,000 Kyats ဖြစ်သည်။</small></div>
+      <div class="metric highlight"><strong>3 Ads</strong><small>Channel / Group တစ်ခုသည် တစ်ရက်လျှင် ကြော်ငြာ 3 ပုဒ် လက်ခံနိုင်သည်။</small></div>
      </div>
 
      <div class="max-earning">
@@ -1528,7 +1549,6 @@ button:active{transform:scale(.97)}
      </div>
 
      <h3 class="detail-heading">ဝင်ငွေရရှိပုံ</h3>
-
      <ul class="income-list">
       <li><i data-lucide="check-circle-2"></i><span>တစ်ရက်လျှင် ကြော်ငြာ 3 ပုဒ်အထိ လက်ခံနိုင်မည်။</span></li>
       <li><i data-lucide="check-circle-2"></i><span>ကြော်ငြာတစ်ပုဒ်တွင် အရည်အချင်းပြည့်မီသော View 500 အထိ တွက်ချက်မည်။</span></li>
@@ -1537,7 +1557,6 @@ button:active{transform:scale(.97)}
      </ul>
 
      <h3 class="detail-heading">ချိတ်ဆက်ရန် လိုအပ်ချက်များ</h3>
-
      <ul class="income-list">
       <li><i data-lucide="shield-check"></i><span>Channel / Group တစ်ခုစီတွင် အနည်းဆုံး Member 500 ရှိရမည်။</span></li>
       <li><i data-lucide="shield-check"></i><span>သင့် Channel / Group တွင် Bot Admin ခွင့်ပြုချက် လိုအပ်နိုင်သည်။</span></li>
@@ -1548,40 +1567,29 @@ button:active{transform:scale(.97)}
       <strong>သတိပြုရန်</strong><br>
       3,000 Ks သည် ကြော်ငြာ 3 ပုဒ်စလုံးတွင် View 500 စီ ရရှိမှသာ ရနိုင်သည့် အများဆုံးဝင်ငွေဖြစ်သည်။ အမှန်တကယ်ရရှိငွေသည် အတည်ပြုထားသော View အရေအတွက်ပေါ် မူတည်မည်။
      </div>
-
     </div>
    </div>
   </div>
-
  </div>
 
  <div class="income-card" id="boostIncomeCard">
-
   <button class="income-trigger" onclick="toggleIncome('boostIncomeCard')">
-
-   <span class="income-icon boost-icon">
-    <i data-lucide="users-round"></i>
-   </span>
-
+   <span class="income-icon boost-icon"><i data-lucide="users-round"></i></span>
    <span class="income-info">
     <strong>Boosting Campaign မှ ဝင်ငွေရှာခြင်း</strong>
     <small>Member အသစ်များ ရရှိအောင် ကူညီပြီး ဆုကြေးရယူပါ။</small>
    </span>
-
    <i class="income-chevron" data-lucide="chevron-down"></i>
-
   </button>
 
   <div class="income-content">
    <div class="income-inner">
     <div class="income-details">
-
      <p class="income-intro">
       PREMIUM SERVICES ရဲ့ Boosting Campaign များတွင် ပါဝင်ပြီး သတ်မှတ်ထားသော Telegram Channel / Group များသို့ Member အသစ်များ ဖိတ်ခေါ်ပေးကာ ဆုကြေးရယူနိုင်ပါသည်။
      </p>
 
      <h3 class="detail-heading">ရရှိနိုင်သော Campaign များ</h3>
-
      <div class="campaign-grid">
       <div class="campaign-box"><strong>50</strong><span>Member Campaign</span><small>50 Members ပြည့်ရန်</small></div>
       <div class="campaign-box"><strong>100</strong><span>Member Campaign</span><small>100 Members ပြည့်ရန်</small></div>
@@ -1590,7 +1598,6 @@ button:active{transform:scale(.97)}
      </div>
 
      <h3 class="detail-heading">ဘယ်လိုဝင်ငွေရမလဲ?</h3>
-
      <div class="campaign-steps">
       <div class="campaign-step"><span class="step-number">1</span><p>ရရှိနိုင်သော Campaign များထဲမှ မိမိပါဝင်လိုသော Campaign ကို ရွေးချယ်ပါ။</p></div>
       <div class="campaign-step"><span class="step-number">2</span><p>Campaign အတွက် သတ်မှတ်ထားသော Invite Link ကို ရယူပါ။</p></div>
@@ -1606,15 +1613,12 @@ button:active{transform:scale(.97)}
      <div class="income-warning">
       Member အတုများ၊ ထပ်ခါထပ်ခါ Join / Leave လုပ်ခြင်းများနှင့် မမှန်ကန်သော လုပ်ဆောင်ချက်များကို အတည်ပြုမည်မဟုတ်ပါ။ အမှန်တကယ်ဝင်ရောက်ပြီး သတ်မှတ်ချက်ပြည့်မီသော Member များကိုသာ ထည့်တွက်မည်။
      </div>
-
     </div>
    </div>
   </div>
-
  </div>
 
  <div class="columns">
-
   <div class="card">
    <div class="heading">
     <h2>ချိတ်ဆက်ထားသော အကောင့်များ</h2>
@@ -1624,37 +1628,20 @@ button:active{transform:scale(.97)}
   </div>
 
   <div class="card">
-
-   <div class="heading">
-    <h2>အမြန်လုပ်ဆောင်ရန်</h2>
-   </div>
-
+   <div class="heading"><h2>အမြန်လုပ်ဆောင်ရန်</h2></div>
    <div class="quick">
-    <div>
-     <strong>Channel / Group ချိတ်ဆက်ရန်</strong>
-     <small>Telegram အကောင့် ထည့်ပါ</small>
-    </div>
+    <div><strong>Channel / Group ချိတ်ဆက်ရန်</strong><small>Telegram အကောင့် ထည့်ပါ</small></div>
     <button class="secondary" onclick="go('connect')">ဖွင့်ရန်</button>
    </div>
-
    <div class="quick">
-    <div>
-     <strong>Wallet ကြည့်ရန်</strong>
-     <small>လက်ကျန်ငွေ ကြည့်ပါ</small>
-    </div>
+    <div><strong>Wallet ကြည့်ရန်</strong><small>လက်ကျန်ငွေ ကြည့်ပါ</small></div>
     <button class="secondary" onclick="go('wallet')">ဖွင့်ရန်</button>
    </div>
-
    <div class="quick">
-    <div>
-     <strong>ဆက်တင်များ</strong>
-     <small>Theme ပြောင်းရန်</small>
-    </div>
+    <div><strong>ဆက်တင်များ</strong><small>Theme ပြောင်းရန်</small></div>
     <button class="secondary" onclick="go('settings')">ဖွင့်ရန်</button>
    </div>
-
   </div>
-
  </div>
 
 </section>
@@ -1662,7 +1649,6 @@ button:active{transform:scale(.97)}
 <!-- CONNECT -->
 
 <section class="page" id="connect">
-
  <div class="card" style="margin-bottom:19px">
   <div class="heading"><h2>Telegram ချိတ်ဆက်ရန်</h2></div>
   <p style="font-size:10px;color:var(--muted);line-height:2;margin-bottom:15px">
@@ -1673,43 +1659,36 @@ button:active{transform:scale(.97)}
 
  <div class="card" style="margin-bottom:19px">
   <div class="heading"><h2>Connection Code အတည်ပြုရန်</h2></div>
-
   <div class="code-input-row">
    <input id="connectionCode" placeholder="Connection Code ထည့်ပါ" autocomplete="off" maxlength="20">
    <button class="primary" id="verifyBtn" onclick="verifyConnection()">အတည်ပြုမယ်</button>
   </div>
-
   <p id="verifyMessage" style="font-size:10px;margin-top:10px;color:var(--muted)"></p>
  </div>
 
  <div class="connect-grid">
-
   <div class="card connect-card">
    <div class="connect-art"><i data-lucide="radio-tower"></i></div>
    <h3>Telegram Channel</h3>
    <p>သင့်ရဲ့ Channel ကို ချိတ်ဆက်ရန် သတ်မှတ်ထားသော ချိတ်ဆက်မှုအဆင့်များကို လိုက်နာပါ။</p>
    <button class="primary" onclick="openBot('channel')">＋ Channel ချိတ်ဆက်မယ်</button>
   </div>
-
   <div class="card connect-card">
    <div class="connect-art"><i data-lucide="users-round"></i></div>
    <h3>Telegram Group</h3>
    <p>သင့်ရဲ့ Group ကို ချိတ်ဆက်ရန် သတ်မှတ်ထားသော ချိတ်ဆက်မှုအဆင့်များကို လိုက်နာပါ။</p>
    <button class="primary" onclick="openBot('group')">＋ Group ချိတ်ဆက်မယ်</button>
   </div>
-
  </div>
 
  <div class="notice">
   ⓘ Telegram ချိတ်ဆက်မှု Backend ကို အသုံးပြုနိုင်သည့်အခါ Bot မှတစ်ဆင့် ချိတ်ဆက်မှုကို ဆက်လက်လုပ်ဆောင်နိုင်ပါမည်။
  </div>
-
 </section>
 
 <!-- CHANNELS -->
 
 <section class="page" id="channels">
-
  <div id="channelListView">
   <div class="heading">
    <h2>ကျွန်ုပ်၏ Channel များ</h2>
@@ -1720,173 +1699,124 @@ button:active{transform:scale(.97)}
 
  <div id="channelDetailView" style="display:none">
   <button class="back-link" onclick="closeChannelDetail()">← Channel စာရင်းသို့ ပြန်သွားရန်</button>
-
   <div class="card">
-
    <div class="heading">
     <h2 id="detailChannelTitle">Channel အသေးစိတ်</h2>
     <span class="tag">ချိတ်ဆက်ပြီး</span>
    </div>
-
    <p id="detailChannelUsername" style="font-size:10px;color:var(--muted)"></p>
-
    <div class="detail-stat-grid">
     <div class="detail-stat"><small>Channel Members</small><strong id="detailMembers">မရရှိသေး</strong></div>
     <div class="detail-stat"><small>Post Views</small><strong id="detailViews">မရရှိသေး</strong></div>
     <div class="detail-stat"><small>View တစ်ခုအတွက်</small><strong>2 Ks</strong></div>
     <div class="detail-stat"><small>တစ်ပုဒ် အများဆုံး</small><strong>1,000 Ks</strong></div>
    </div>
-
    <div class="wallet-balance">
     <small>အတည်ပြုထားသော တစ်ရက်ဝင်ငွေ</small>
     <h2 id="detailDailyEarning">Backend စစ်ဆေးရန်လိုအပ်</h2>
     <p>အများဆုံး 3 Ads × 500 Views × 2 Ks = 3,000 Ks</p>
    </div>
-
    <p class="muted-note">
     မှတ်ချက် - အမှန်တကယ် View နှင့် ဝင်ငွေကို ပြသရန် View စစ်ဆေးရေး Backend နှင့် Database လိုအပ်ပါသည်။
    </p>
-
   </div>
  </div>
-
 </section>
 
 <!-- GROUPS -->
 
 <section class="page" id="groups">
-
  <div class="heading">
   <h2>ကျွန်ုပ်၏ Group များ</h2>
   <button class="primary" onclick="go('connect')">＋ အသစ်ထည့်ရန်</button>
  </div>
-
  <div class="card" id="groupList"></div>
-
 </section>
 
 <!-- ADS -->
 
 <section class="page" id="ads">
-
  <div class="card empty">
   <div class="empty-icon"><i data-lucide="audio-waveform"></i></div>
   <h3>ကြော်ငြာစင်တာ</h3>
   <p>ကြော်ငြာစနစ်ကို နောက်အဆင့်တွင် ဖွင့်လှစ်ပါမည်။</p>
  </div>
-
 </section>
 
 <!-- WALLET -->
 
 <section class="page" id="wallet">
-
  <div class="heading">
   <h2>My Wallet</h2>
   <span>Premium Earnings</span>
  </div>
-
  <div class="wallet-balance">
   <small>လက်ရှိထုတ်ယူနိုင်သော လက်ကျန်ငွေ</small>
   <h2 id="walletBalance">0 Ks</h2>
   <p>PREMIUM SERVICES · YOUR WALLET</p>
   <div class="wallet-shine"></div>
  </div>
-
  <div class="card">
-
-  <div class="wallet-row">
-   <span>စုစုပေါင်းရရှိငွေ</span>
-   <strong id="totalEarned">0 Ks</strong>
-  </div>
-
-  <div class="wallet-row">
-   <span>ထုတ်ယူပြီးငွေ</span>
-   <strong id="withdrawnAmount">0 Ks</strong>
-  </div>
-
-  <div class="wallet-row">
-   <span>စစ်ဆေးဆဲငွေ</span>
-   <strong id="pendingAmount">0 Ks</strong>
-  </div>
-
-  <div class="wallet-row">
-   <span>အနည်းဆုံးထုတ်ယူနိုင်သည့်ငွေ</span>
-   <strong id="minimumWithdraw">မသတ်မှတ်ရသေး</strong>
-  </div>
-
+  <div class="wallet-row"><span>စုစုပေါင်းရရှိငွေ</span><strong id="totalEarned">0 Ks</strong></div>
+  <div class="wallet-row"><span>ထုတ်ယူပြီးငွေ</span><strong id="withdrawnAmount">0 Ks</strong></div>
+  <div class="wallet-row"><span>စစ်ဆေးဆဲငွေ</span><strong id="pendingAmount">0 Ks</strong></div>
+  <div class="wallet-row"><span>အနည်းဆုံးထုတ်ယူနိုင်သည့်ငွေ</span><strong id="minimumWithdraw">မသတ်မှတ်ရသေး</strong></div>
   <p class="muted-note">
    Wallet လက်ကျန်ငွေကို အမှန်တကယ်တွက်ချက်ရန် Backend နှင့် Database ချိတ်ဆက်ရန် လိုအပ်ပါသည်။
   </p>
-
  </div>
-
 </section>
 
 <!-- ACTIVITY -->
 
 <section class="page" id="activity">
-
  <div class="card">
   <div class="heading"><h2>လုပ်ဆောင်မှုမှတ်တမ်း</h2></div>
-
   <div class="empty">
    <div class="empty-icon"><i data-lucide="activity"></i></div>
    <h3>မှတ်တမ်း မရှိသေးပါ</h3>
    <p>သင့်ရဲ့ လုပ်ဆောင်မှုများ ဒီနေရာမှာ ပေါ်လာပါမယ်။</p>
   </div>
-
  </div>
-
 </section>
 
 <!-- SETTINGS -->
 
 <section class="page" id="settings">
-
  <div class="card">
-
   <div class="heading">
    <h2>ဆက်တင်များ</h2>
    <span>Settings</span>
   </div>
 
   <div class="setting-option">
-
    <div>
     <strong>Appearance / Theme</strong>
     <small>သင်နှစ်သက်ရာ အရောင်ပုံစံကို ရွေးချယ်ပါ။</small>
    </div>
-
    <div class="theme-switch">
     <button class="theme-choice" id="lightThemeBtn" onclick="setTheme('light')">
      <i data-lucide="sun"></i> Light
     </button>
-
     <button class="theme-choice" id="darkThemeBtn" onclick="setTheme('dark')">
      <i data-lucide="moon"></i> Dark
     </button>
    </div>
-
   </div>
 
   <div class="quick">
    <strong>ပလက်ဖောင်း</strong>
    <span>PREMIUM SERVICES</span>
   </div>
-
   <div class="quick">
    <strong>Telegram Bot</strong>
-   <span>@EnergysServicesBot</span>
+   <span>@PreServicesBot</span>
   </div>
-
   <div class="quick">
    <strong>Mini App</strong>
-   <span>အသင့်ပြင်ဆင်ထားသည်</span>
+   <span>Telegram Authentication လိုအပ်သည်</span>
   </div>
-
  </div>
-
 </section>
 
 </main>
@@ -1897,14 +1827,18 @@ button:active{transform:scale(.97)}
 "use strict";
 
 const API="https://earn-hub-backend.onrender.com";
-const BOT="https://t.me/EnergysServicesBot";
+const BOT="https://t.me/PreServicesBot";
 
 const tg=window.Telegram?.WebApp || null;
 
 let connections=[];
 let walletBalance=0;
 let currentUser=null;
+let isAuthenticated=false;
 let toastTimer=null;
+let authRequestRunning=false;
+
+/* STORAGE */
 
 function storageGet(key,fallback=null){
  try{
@@ -1917,6 +1851,8 @@ function storageSet(key,value){
  try{localStorage.setItem(key,value)}catch(e){}
 }
 
+/* SAFE TEXT */
+
 function safe(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;",
@@ -1927,6 +1863,8 @@ function safe(v){
  }[c]));
 }
 
+/* TOAST */
+
 function toast(message){
  const el=document.getElementById("toast");
  el.textContent=message;
@@ -1934,6 +1872,8 @@ function toast(message){
  clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>el.classList.remove("show"),2800);
 }
+
+/* ICONS */
 
 function icons(){
  if(window.lucide)window.lucide.createIcons();
@@ -1956,9 +1896,7 @@ function setTheme(theme){
 
  const meta=document.querySelector('meta[name="theme-color"]');
 
- if(meta){
-  meta.content=theme==="dark"?"#101522":"#f5f7fc";
- }
+ if(meta)meta.content=theme==="dark"?"#101522":"#f5f7fc";
 
  if(tg){
   try{
@@ -1974,18 +1912,95 @@ setTheme(storageGet("premiumServicesTheme","light"));
 /* TELEGRAM WEB APP */
 
 if(tg){
-
  try{
   tg.ready();
   tg.expand();
 
   if(tg.BackButton){
-   tg.BackButton.onClick(()=>go("dashboard"));
+   tg.BackButton.onClick(()=>{
+    if(isAuthenticated)go("dashboard");
+   });
    tg.BackButton.hide();
   }
-
  }catch(e){
   console.warn("Telegram WebApp setup:",e);
+ }
+}
+
+/* AUTH SCREEN */
+
+function showAuthGate(title,description,status,showButton=false){
+
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+
+ document.getElementById("appGate").classList.add("show");
+
+ document.getElementById("authTitle").textContent=title;
+ document.getElementById("authDescription").textContent=description;
+ document.getElementById("authStatus").textContent=status;
+ document.getElementById("openTelegramBtn").style.display=showButton?"inline-block":"none";
+
+ icons();
+}
+
+function hideAuthGate(){
+ document.getElementById("appGate").classList.remove("show");
+}
+
+/* TELEGRAM PROFILE DISPLAY
+   SDK profile data is only for display.
+   Authentication is performed by backend using initData.
+*/
+
+function updateTelegramProfile(validatedUser){
+
+ const sdkUser=tg?.initDataUnsafe?.user || {};
+
+ const backendUser=validatedUser && typeof validatedUser==="object"
+  ?validatedUser:{};
+
+ currentUser=backendUser;
+
+ const firstName=backendUser.first_name||sdkUser.first_name||"PREMIUM USER";
+ const lastName=backendUser.last_name||sdkUser.last_name||"";
+ const fullName=(firstName+" "+lastName).trim();
+
+ const username=backendUser.username||sdkUser.username||"";
+
+ const photoUrl=
+  backendUser.photo_url||
+  backendUser.photoUrl||
+  sdkUser.photo_url||
+  "";
+
+ const nameElement=document.getElementById("userName");
+ const usernameElement=document.getElementById("userUsername");
+ const initialElement=document.getElementById("userInitial");
+ const photoElement=document.getElementById("userPhoto");
+
+ nameElement.textContent=fullName;
+ usernameElement.textContent=username?"@"+String(username).replace(/^@/,""):"Publisher Account";
+
+ initialElement.textContent=(firstName.charAt(0)||"P").toUpperCase();
+
+ photoElement.classList.remove("visible");
+ photoElement.removeAttribute("src");
+
+ if(photoUrl){
+
+  photoElement.onload=()=>{
+   photoElement.classList.add("visible");
+  };
+
+  photoElement.onerror=()=>{
+   photoElement.classList.remove("visible");
+   photoElement.removeAttribute("src");
+  };
+
+  photoElement.src=photoUrl;
+
  }
 
 }
@@ -2004,6 +2019,16 @@ const names={
 };
 
 function showPage(id){
+
+ if(!isAuthenticated){
+  showAuthGate(
+   "Telegram Account လိုအပ်သည်",
+   "Dashboard အသုံးပြုရန် Telegram Bot မှတစ်ဆင့် ဝင်ရောက်ပါ။",
+   "Account အတည်ပြုရန် လိုအပ်သည်။",
+   true
+  );
+  return;
+ }
 
  const target=document.getElementById(id);
  if(!target)return;
@@ -2039,7 +2064,6 @@ function showPage(id){
  }
 
  icons();
-
 }
 
 function go(id){
@@ -2056,6 +2080,8 @@ document.querySelectorAll(".nav").forEach(button=>{
 
 function toggleMenu(){
 
+ if(!isAuthenticated)return;
+
  const sidebar=document.getElementById("sidebar");
  const overlay=document.getElementById("overlay");
  const menuBtn=document.getElementById("menuBtn");
@@ -2063,12 +2089,13 @@ function toggleMenu(){
  sidebar.classList.toggle("open");
  overlay.classList.toggle("show");
  menuBtn.classList.toggle("open");
-
 }
 
 /* INCOME ACCORDION */
 
 function toggleIncome(id){
+
+ if(!isAuthenticated)return;
 
  const card=document.getElementById(id);
  if(!card)return;
@@ -2082,7 +2109,6 @@ function toggleIncome(id){
  if(!wasOpen)card.classList.add("open");
 
  icons();
-
 }
 
 /* COUNT-UP ANIMATION */
@@ -2091,9 +2117,7 @@ function animateCount(element,target){
 
  if(!element)return;
 
- if(element._countFrame){
-  cancelAnimationFrame(element._countFrame);
- }
+ if(element._countFrame)cancelAnimationFrame(element._countFrame);
 
  const end=Math.max(0,Number(target)||0);
  const duration=1100;
@@ -2115,14 +2139,16 @@ function animateCount(element,target){
    element.textContent=end.toLocaleString();
    element._countFrame=null;
   }
-
  }
 
  element._countFrame=requestAnimationFrame(update);
-
 }
 
 /* BOT */
+
+function openTelegramApp(){
+ openBot("start");
+}
 
 function openBot(type){
 
@@ -2133,7 +2159,6 @@ function openBot(type){
  }else{
   window.open(url,"_blank","noopener,noreferrer");
  }
-
 }
 
 /* API REQUEST */
@@ -2157,8 +2182,9 @@ async function apiPost(path,body){
  }
 
  return data;
-
 }
+
+/* TELEGRAM INIT DATA */
 
 function getInitData(){
  return tg&&typeof tg.initData==="string"?tg.initData:"";
@@ -2168,42 +2194,79 @@ function getInitData(){
 
 async function authenticateMiniApp(){
 
+ if(authRequestRunning)return false;
+
+ authRequestRunning=true;
+
  const initData=getInitData();
 
  if(!initData){
 
+  isAuthenticated=false;
+
   document.getElementById("userName").textContent="Telegram မှ ဖွင့်ပါ";
+  document.getElementById("userUsername").textContent="Publisher Account";
 
-  toast("Telegram Bot မှတစ်ဆင့် Mini App ကို ဖွင့်ပါ။");
+  showAuthGate(
+   "Telegram မှတစ်ဆင့် ဖွင့်ပါ",
+   "PREMIUM SERVICES ကို အသုံးပြုရန် @PreServicesBot မှတစ်ဆင့် Mini App ကို ဖွင့်ပေးပါ။",
+   "Telegram Authentication Data မရရှိပါ။",
+   true
+  );
 
+  authRequestRunning=false;
   return false;
-
  }
+
+ showAuthGate(
+  "Account စစ်ဆေးနေသည်",
+  "သင့် Telegram Account ကို Backend မှ အတည်ပြုနေပါသည်။",
+  "စစ်ဆေးနေပါသည်...",
+  false
+ );
 
  try{
 
   const data=await apiPost("/api/telegram/auth",{initData});
 
-  currentUser=data.user||null;
-
-  if(currentUser){
-
-   const firstName=currentUser.first_name||"PREMIUM USER";
-
-   document.getElementById("userName").textContent=firstName;
-   document.getElementById("userAvatar").textContent=firstName.charAt(0).toUpperCase();
-
+  if(data.authenticated===false||data.success===false){
+   throw new Error(data.message||"Telegram Account အတည်ပြုမရပါ။");
   }
 
-  render();
+  if(!data.user||typeof data.user!=="object"){
+   throw new Error("Backend မှ Telegram User အချက်အလက် မရရှိပါ။");
+  }
+
+  updateTelegramProfile(data.user);
+
+  isAuthenticated=true;
+
+  hideAuthGate();
+
+  showPage("dashboard");
+
   return true;
 
  }catch(error){
 
   console.error("Telegram authentication:",error);
-  toast("Telegram Account စစ်ဆေးမှု မအောင်မြင်ပါ။");
+
+  isAuthenticated=false;
+  currentUser=null;
+  connections=[];
+
+  showAuthGate(
+   "Account အတည်ပြုမှု မအောင်မြင်ပါ",
+   "Telegram Account ကို စစ်ဆေး၍မရပါ။ Bot မှတစ်ဆင့် ပြန်ဖွင့်ပါ သို့မဟုတ် Backend ကို စစ်ဆေးပါ။",
+   error.message||"Authentication Failed",
+   true
+  );
 
   return false;
+
+ }finally{
+
+  authRequestRunning=false;
 
  }
 
@@ -2213,12 +2276,16 @@ async function authenticateMiniApp(){
 
 async function loadConnections(){
 
+ if(!isAuthenticated)return;
+
  const initData=getInitData();
  if(!initData)return;
 
  try{
 
   const data=await apiPost("/api/connections/list",{initData});
+
+  if(!isAuthenticated)return;
 
   connections=Array.isArray(data.connections)?data.connections:[];
 
@@ -2242,7 +2309,6 @@ function empty(icon,title,description){
   <h3>${safe(title)}</h3>
   <p>${safe(description)}</p>
  </div>`;
-
 }
 
 /* CONNECTION ITEM */
@@ -2259,12 +2325,13 @@ function itemHTML(x){
   </div>
   <span class="tag">ချိတ်ဆက်ပြီး</span>
  </div>`;
-
 }
 
 /* CHANNEL DETAIL */
 
 function openChannelDetail(id){
+
+ if(!isAuthenticated)return;
 
  const channel=connections.find(x=>
   String(x.id)===String(id)&&x.type==="channel"
@@ -2293,19 +2360,19 @@ function openChannelDetail(id){
   "Backend စစ်ဆေးရန်လိုအပ်";
 
  icons();
-
 }
 
 function closeChannelDetail(){
 
  document.getElementById("channelDetailView").style.display="none";
  document.getElementById("channelListView").style.display="block";
-
 }
 
 /* RENDER */
 
 function render(){
+
+ if(!isAuthenticated)return;
 
  const channels=connections.filter(x=>x.type==="channel");
  const groups=connections.filter(x=>x.type==="group");
@@ -2362,12 +2429,16 @@ function render(){
  animateCount(document.getElementById("groupCount"),groupTotal);
 
  icons();
-
 }
 
 /* VERIFY CONNECTION */
 
 async function verifyConnection(){
+
+ if(!isAuthenticated){
+  toast("အရင်ဆုံး Telegram Account အတည်ပြုပါ။");
+  return;
+ }
 
  const code=document.getElementById("connectionCode").value.trim();
  const msg=document.getElementById("verifyMessage");
@@ -2402,7 +2473,6 @@ async function verifyConnection(){
   }
 
   document.getElementById("connectionCode").value="";
-
   msg.textContent="အောင်မြင်စွာ ချိတ်ဆက်ပြီးပါပြီ။";
 
   toast("Telegram ချိတ်ဆက်မှု အောင်မြင်ပါသည်။");
@@ -2422,12 +2492,18 @@ async function verifyConnection(){
 
 }
 
-/* START */
+/* START APP */
 
 async function startApp(){
 
  icons();
- render();
+
+ showAuthGate(
+  "Telegram Account စစ်ဆေးနေသည်",
+  "Dashboard အသုံးပြုရန် သင့် Telegram Account ကို အတည်ပြုနေပါသည်။",
+  "စစ်ဆေးနေပါသည်...",
+  false
+ );
 
  const authenticated=await authenticateMiniApp();
 
