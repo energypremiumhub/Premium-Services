@@ -25,6 +25,7 @@ button,input,select{font:inherit}button{border:0;cursor:pointer}
 .header-btn{width:42px;height:42px;border-radius:14px;background:white;color:#666;box-shadow:var(--shadow);position:relative;display:grid;place-items:center;transition:var(--transition);flex-shrink:0}
 .header-btn:active{transform:scale(.92)}
 .online-dot{position:absolute;right:4px;top:4px;width:8px;height:8px;background:#20c77a;border:2px solid white;border-radius:50%}
+body.profile-open .header{display:none}
 .page{display:none}.page.active{display:block;animation:pageEnter .35s ease both}
 @keyframes pageEnter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
@@ -37,9 +38,9 @@ button,input,select{font:inherit}button{border:0;cursor:pointer}
 .section-heading{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 13px}
 .section-heading h2{font-size:13px;font-weight:900}.section-heading span{font-size:10px;color:var(--muted)}
 .page-title{padding:10px 2px 18px}.page-title h1{font-size:21px;font-weight:900}.page-title p{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.8}
-.wallet-card{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;min-height:180px;padding:21px;color:white;background:linear-gradient(125deg,#382d77,#242033 55%,#19172d);box-shadow:0 9px 25px #5141d922;animation:cardReveal .55s ease both;transition:transform .2s ease,box-shadow .2s ease;cursor:default}
+.wallet-card{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;min-height:180px;padding:21px;color:white;background:linear-gradient(125deg,#382d77,#242033 55%,#19172d);box-shadow:0 9px 25px #5141d922;animation:cardReveal .55s ease both;transition:transform .2s ease,box-shadow .2s ease;cursor:default;touch-action:pan-y;user-select:none}
 .wallet-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,#a99aff66,transparent 42%),radial-gradient(circle at 90% 90%,#6852db77,transparent 45%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.wallet-card:active{transform:scale(.985);box-shadow:0 5px 16px #5141c433}
+.wallet-card:active,.wallet-card.is-pressed{transform:scale(.975);box-shadow:0 5px 16px #5141c433}
 .wallet-top{display:flex;justify-content:space-between;align-items:center}
 .wallet-label{font-size:10px;font-weight:800;letter-spacing:1px;color:#ffffffdf}
 .wallet-symbol{width:38px;height:38px;border-radius:13px;background:#ffffff25;border:1px solid #ffffff55;display:grid;place-items:center}
@@ -66,8 +67,8 @@ button,input,select{font:inherit}button{border:0;cursor:pointer}
 .earning-arrow{color:#999;transition:transform .25s}.earning-toggle.open .earning-arrow{transform:rotate(180deg)}
 .earning-content{display:none;padding-top:11px;animation:cardReveal .3s ease}.earning-content.show{display:block}
 .reward-main{background:linear-gradient(120deg,#7659ef,#5940cb);border-radius:19px;padding:19px;color:white;box-shadow:0 8px 20px #7557ef30}
-.reward-main .reward-amount{font-size:29px;font-weight:900}.reward-main .reward-caption{font-size:11px;font-weight:700;margin-top:5px}
-.reward-main small{display:block;font-size:9px;color:#ffffffc9;margin-top:9px}
+.reward-main .reward-amount{font-size:21px;font-weight:900}.reward-main .reward-caption{font-size:11px;font-weight:700;margin-top:5px}
+.reward-main small{display:block;font-size:9px;color:#ffffffc9;margin-top:9px;line-height:1.8}
 .requirement-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
 .requirement{background:white;border:1px solid var(--border);border-radius:16px;padding:13px;min-height:103px;box-shadow:var(--shadow)}
 .requirement strong{display:block;font-size:15px;font-weight:900;color:var(--accent)}
@@ -177,9 +178,9 @@ button,input,select{font:inherit}button{border:0;cursor:pointer}
   </button>
   <div class="earning-content" id="earningContent">
    <div class="reward-main">
-    <div class="reward-amount">1 Point / View</div>
-    <div class="reward-caption">View တစ်ခုလျှင် 1 Point ရရှိမည်။</div>
-    <small>ကြော်ငြာတစ်ခုလျှင် View 500 အထိသာ Reward ရရှိမည်။ 24 နာရီပြည့်ချိန် View ကိုတွက်ချက်မည်။</small>
+    <div class="reward-amount">View / Reward စနစ် မဖွင့်ရသေးပါ</div>
+    <div class="reward-caption">လက်ရှိတွင် ကြော်ငြာကို Channel သို့ တင်နိုင်ပါသည်။</div>
+    <small>View အရေအတွက်နှင့် Reward တွက်ချက်မှုကို Backend စနစ် မတည်ဆောက်ရသေးသဖြင့် Points များ မတွက်ချက်သေးပါ။</small>
    </div>
    <div class="requirement-grid">
     <div class="requirement"><strong>500 Subscribers</strong><p>ကြော်ငြာလက်ခံရန် Channel တွင် အနည်းဆုံး Subscribers 500 ရှိရမည်။ Channel ချိတ်ဆက်ရန် မလိုအပ်ပါ။</p></div>
@@ -268,13 +269,13 @@ button,input,select{font:inherit}button{border:0;cursor:pointer}
 <div class="modal-bg" id="connectBg" onclick="closeConnectOutside(event)">
  <div class="modal">
   <div class="modal-head"><h3>📢 Connect Channel</h3><button class="close-modal" onclick="closeConnect()"><i class="fa-solid fa-xmark"></i></button></div>
-  <p>Public Channel Link ထည့်ပါ။ လိုအပ်ချက်များကို Telegram API ဖြင့် အဆင့်လိုက် စစ်ဆေးပါမည်။</p>
+  <p>Public Channel Link ထည့်ပါ။ Telegram API ဖြင့် လိုအပ်ချက်များကို စစ်ဆေးပါမည်။</p>
   <form id="connectForm" onsubmit="submitConnect(event)">
    <div class="form-group"><label>Public Channel Link</label><input class="form-control" id="connectLink" type="text" placeholder="https://t.me/yourchannel" autocomplete="off" required></div>
    <div class="verify-list" id="verifyList">
-    <div class="verify-step" id="step-public"><span class="verify-icon"><i class="fa-solid fa-earth-asia"></i></span><span>Public Channel</span><span class="verify-status">စောင့်ဆိုင်းနေသည်</span></div>
-    <div class="verify-step" id="step-bot"><span class="verify-icon"><i class="fa-solid fa-robot"></i></span><span>Bot Admin + Post Permission</span><span class="verify-status">စောင့်ဆိုင်းနေသည်</span></div>
-    <div class="verify-step" id="step-owner"><span class="verify-icon"><i class="fa-solid fa-user-shield"></i></span><span>သင်ကိုယ်တိုင် Admin ဖြစ်ခြင်း</span><span class="verify-status">စောင့်ဆိုင်းနေသည်</span></div>
+    <div class="verify-step" id="step-public"><span class="verify-icon"><i class="fa-solid fa-earth-asia"></i></span><span>Public Channel</span><span class="verify-status">—</span></div>
+    <div class="verify-step" id="step-bot"><span class="verify-icon"><i class="fa-solid fa-robot"></i></span><span>Bot Admin + Post Permission</span><span class="verify-status">—</span></div>
+    <div class="verify-step" id="step-owner"><span class="verify-icon"><i class="fa-solid fa-user-shield"></i></span><span>သင်ကိုယ်တိုင် Admin ဖြစ်ခြင်း</span><span class="verify-status">—</span></div>
    </div>
    <div class="form-error" id="connectError"></div>
    <button class="modal-main-btn" id="connectSubmit" type="submit"><i class="fa-solid fa-magnifying-glass"></i> စစ်ဆေးမည်</button>
@@ -319,52 +320,58 @@ button,input,select{font:inherit}button{border:0;cursor:pointer}
 <div class="toast" id="toast"></div>
 
 <script>
-const tg=window.Telegram?.WebApp;
-const API_URL="https://premium-services.onrender.com";
+const tg = window.Telegram?.WebApp;
+const API_URL = "https://premium-services.onrender.com";
 
-let accountData={balance:0,channels:[],globalStats:{},completedWithdrawals:0};
-let selectedPayment="";
-let verifiedLink="";
-let channelVerified=false;
-let loadingAccount=false;
-let refreshQueued=false;
-let toastTimer=null;
-let profilePhotoUrl="";
+let accountData = {
+ balance:0,
+ channels:[],
+ globalStats:{},
+ completedWithdrawals:0
+};
 
-if(tg){
+let selectedPayment = "";
+let verifiedLink = "";
+let channelVerified = false;
+let loadingAccount = false;
+let refreshQueued = false;
+let toastTimer = null;
+
+if (tg) {
  tg.ready();
  tg.expand();
- try{tg.setHeaderColor("#f8f8fa");tg.setBackgroundColor("#f8f8fa");}catch(e){}
- refreshTelegramProfile();
+ try {
+  tg.setHeaderColor("#f8f8fa");
+  tg.setBackgroundColor("#f8f8fa");
+ } catch(e) {}
 }
 
-function refreshTelegramProfile(){
- const user=tg?.initDataUnsafe?.user;
- if(!user)return;
+function refreshTelegramProfile() {
+ const user = tg?.initDataUnsafe?.user;
+ if (!user) return;
 
- const name=[user.first_name,user.last_name].filter(Boolean).join(" ")||"Telegram User";
- const username=user.username?"@"+user.username:"Username မရှိပါ";
+ const name = [user.first_name,user.last_name].filter(Boolean).join(" ") || "Telegram User";
+ const username = user.username ? "@"+user.username : "Username မရှိပါ";
 
- document.getElementById("headerName").textContent=name;
- document.getElementById("headerUsername").textContent=username;
- document.getElementById("telegramName").textContent=name;
- document.getElementById("telegramUsername").textContent=username;
- document.getElementById("telegramId").textContent=user.id||"";
- document.getElementById("profileDisplayName").textContent=name;
- document.getElementById("profileDisplayUsername").textContent=username;
+ document.getElementById("headerName").textContent = name;
+ document.getElementById("headerUsername").textContent = username;
+ document.getElementById("telegramName").textContent = name;
+ document.getElementById("telegramUsername").textContent = username;
+ document.getElementById("telegramId").textContent = user.id || "";
+ document.getElementById("profileDisplayName").textContent = name;
+ document.getElementById("profileDisplayUsername").textContent = username;
 
- if(user.photo_url){
-  profilePhotoUrl=user.photo_url;
-  const url=user.photo_url+(user.photo_url.includes("?")?"&":"?")+"refresh="+Date.now();
+ if (user.photo_url) {
+  const url = user.photo_url + (user.photo_url.includes("?") ? "&" : "?") + "refresh=" + Date.now();
 
-  const makeImage=()=>{
-   const img=document.createElement("img");
-   img.src=url;
-   img.alt="Telegram Profile";
-   img.referrerPolicy="no-referrer";
-   img.onerror=()=>{
-    document.getElementById("profileAvatar").innerHTML='<i class="fa-solid fa-user"></i>';
-    document.getElementById("profileAvatarLarge").innerHTML='<i class="fa-solid fa-user"></i>';
+  const makeImage = () => {
+   const img = document.createElement("img");
+   img.src = url;
+   img.alt = "Telegram Profile";
+   img.referrerPolicy = "no-referrer";
+   img.onerror = () => {
+    document.getElementById("profileAvatar").innerHTML = '<i class="fa-solid fa-user"></i>';
+    document.getElementById("profileAvatarLarge").innerHTML = '<i class="fa-solid fa-user"></i>';
    };
    return img;
   };
@@ -374,124 +381,137 @@ function refreshTelegramProfile(){
  }
 }
 
-function authHeaders(){
+function authHeaders() {
  return {
   "Content-Type":"application/json",
-  "x-telegram-init-data":tg?.initData||""
+  "x-telegram-init-data":tg?.initData || ""
  };
 }
 
-function goPage(pageId){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+function goPage(pageId) {
+ document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
  document.getElementById(pageId)?.classList.add("active");
 
- document.querySelectorAll(".nav-item").forEach(item=>{
+ document.querySelectorAll(".nav-item").forEach(item => {
   item.classList.toggle("active",item.dataset.page===pageId);
  });
 
+ document.body.classList.toggle("profile-open",pageId==="settings");
  window.scrollTo({top:0,behavior:"smooth"});
 
- if(["home","channels","wallet","settings"].includes(pageId)){
+ if (["home","channels","wallet","settings"].includes(pageId)) {
   loadAccount();
  }
 
- if(pageId==="settings")refreshTelegramProfile();
- if(pageId==="ads")loadAds();
+ if (pageId==="settings") refreshTelegramProfile();
+ if (pageId==="ads") {
+  loadAccount().then(loadAds);
+ }
 }
 
-function openBot(){
- const url="https://t.me/PreServicesBot";
- if(tg)tg.openTelegramLink(url);
+function openBot() {
+ const url = "https://t.me/PreServicesBot";
+ if (tg) tg.openTelegramLink(url);
  else window.open(url,"_blank");
 }
 
-function showToast(message){
- const toast=document.getElementById("toast");
- toast.textContent=message;
+function showToast(message) {
+ const toast = document.getElementById("toast");
+ toast.textContent = message;
  toast.classList.add("show");
  clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>toast.classList.remove("show"),3000);
+ toastTimer = setTimeout(() => toast.classList.remove("show"),3000);
 }
 
-function toggleEarning(){
+function toggleEarning() {
  document.getElementById("earningToggle").classList.toggle("open");
  document.getElementById("earningContent").classList.toggle("show");
 }
 
-async function loadAccount(){
- if(!tg?.initData){
-  document.getElementById("accountStatus").textContent="Telegram App မှ ဝင်ပါ";
+/* WALLET PRESS ANIMATION */
+document.querySelectorAll(".wallet-card").forEach(card => {
+ card.addEventListener("pointerdown",() => card.classList.add("is-pressed"));
+ ["pointerup","pointercancel","pointerleave"].forEach(eventName => {
+  card.addEventListener(eventName,() => card.classList.remove("is-pressed"));
+ });
+});
+
+/* ACCOUNT */
+async function loadAccount() {
+ if (!tg?.initData) {
+  document.getElementById("accountStatus").textContent = "Telegram App မှ ဝင်ပါ";
   return;
  }
 
- if(loadingAccount){
-  refreshQueued=true;
+ if (loadingAccount) {
+  refreshQueued = true;
   return;
  }
 
- loadingAccount=true;
+ loadingAccount = true;
 
- try{
-  const response=await fetch(API_URL+"/api/me",{
+ try {
+  const response = await fetch(API_URL+"/api/me",{
    method:"GET",
    headers:authHeaders()
   });
 
-  const result=await response.json();
-  if(!response.ok)throw new Error(result.message||"Account မရရှိပါ");
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.message || "Account မရရှိပါ");
 
-  accountData.balance=Number(result.balance||0);
-  accountData.channels=Array.isArray(result.channels)?result.channels:[];
-  accountData.globalStats=result.globalStats||{};
-  accountData.completedWithdrawals=Number(result.completedWithdrawals||0);
+  accountData.balance = Number(result.balance || 0);
+  accountData.channels = Array.isArray(result.channels) ? result.channels : [];
+  accountData.globalStats = result.globalStats || {};
+  accountData.completedWithdrawals = Number(result.completedWithdrawals || 0);
 
   renderAccount();
 
-  document.getElementById("accountStatus").textContent="Connected";
-  document.getElementById("telegramId").textContent=result.user?.id||"";
-  document.getElementById("telegramName").textContent=result.user?.name||"Telegram User";
- }catch(error){
+  document.getElementById("accountStatus").textContent = "Connected";
+  document.getElementById("telegramId").textContent = result.user?.id || "";
+  document.getElementById("telegramName").textContent = result.user?.name || "Telegram User";
+ } catch(error) {
   console.error("Account:",error);
-  document.getElementById("accountStatus").textContent="Connection Error";
-  showToast(error.message||"Server ချိတ်ဆက်မှု မအောင်မြင်ပါ");
- }finally{
-  loadingAccount=false;
-  if(refreshQueued){
-   refreshQueued=false;
+  document.getElementById("accountStatus").textContent = "Connection Error";
+  showToast(error.message || "Server ချိတ်ဆက်မှု မအောင်မြင်ပါ");
+ } finally {
+  loadingAccount = false;
+  if (refreshQueued) {
+   refreshQueued = false;
    loadAccount();
   }
  }
 }
 
-function renderAccount(){
- const balance=accountData.balance.toLocaleString();
+function renderAccount() {
+ const balance = accountData.balance.toLocaleString();
 
- document.getElementById("homeBalance").textContent=balance;
- document.getElementById("walletBalance").textContent=balance;
- document.getElementById("walletInfoBalance").textContent=balance+" Points";
- document.getElementById("withdrawnTotal").textContent=accountData.completedWithdrawals.toLocaleString()+" Ks";
- document.getElementById("withdrawnPoints").textContent=accountData.completedWithdrawals.toLocaleString()+" Points";
+ document.getElementById("homeBalance").textContent = balance;
+ document.getElementById("walletBalance").textContent = balance;
+ document.getElementById("walletInfoBalance").textContent = balance+" Points";
+ document.getElementById("withdrawnTotal").textContent = accountData.completedWithdrawals.toLocaleString()+" Ks";
+ document.getElementById("withdrawnPoints").textContent = accountData.completedWithdrawals.toLocaleString()+" Points";
 
- const stats=accountData.globalStats||{};
- document.getElementById("globalChannelCount").textContent=Number(stats.channels||0).toLocaleString();
- document.getElementById("acceptedAdCount").textContent=Number(stats.acceptedAds||0).toLocaleString();
- document.getElementById("totalUserCount").textContent=Number(stats.users||0).toLocaleString();
+ const stats = accountData.globalStats || {};
+ document.getElementById("globalChannelCount").textContent = Number(stats.channels||0).toLocaleString();
+ document.getElementById("acceptedAdCount").textContent = Number(stats.acceptedAds||0).toLocaleString();
+ document.getElementById("totalUserCount").textContent = Number(stats.users||0).toLocaleString();
 
- document.getElementById("channelTotal").textContent=accountData.channels.length;
+ document.getElementById("channelTotal").textContent = accountData.channels.length;
  renderChannelList(accountData.channels);
 }
 
-function escapeText(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
+function escapeText(value) {
+ return String(value??"").replace(/[&<>"']/g,c => ({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-function renderChannelList(channels){
- const container=document.getElementById("channelList");
+/* CHANNEL LIST */
+function renderChannelList(channels) {
+ const container = document.getElementById("channelList");
 
- if(!channels.length){
-  container.innerHTML=`
+ if (!channels.length) {
+  container.innerHTML = `
    <div class="empty-state">
     <div class="empty-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
     <h3>Channel မရှိသေးပါ</h3>
@@ -501,13 +521,13 @@ function renderChannelList(channels){
   return;
  }
 
- container.innerHTML=channels.map(chat=>{
-  const photo=chat.photo_file_id
-   ?`<img src="${API_URL}/api/channel-photo/${encodeURIComponent(chat.photo_file_id)}" alt="Channel" onerror="this.style.display='none'">`
-   :`<i class="fa-solid fa-tower-broadcast"></i>`;
+ container.innerHTML = channels.map(chat => {
+  const photo = chat.photo_file_id
+   ? `<img src="${API_URL}/api/channel-photo/${encodeURIComponent(chat.photo_file_id)}" alt="Channel" onerror="this.style.display='none'">`
+   : `<i class="fa-solid fa-tower-broadcast"></i>`;
 
-  const count=Number(chat.member_count||0);
-  const eligible=count>=500;
+  const count = Number(chat.member_count||0);
+  const eligible = count >= 500;
 
   return `
    <div class="chat-item" onclick="openChannelDetail('${escapeText(chat.chat_id)}')">
@@ -520,32 +540,34 @@ function renderChannelList(channels){
       ${count.toLocaleString()} Subscribers · ${eligible?"Ads Eligible":"Need 500 Subscribers"}
      </div>
     </div>
-    <span class="chat-status">● Active</span>
+    <span class="chat-status">● Connected</span>
    </div>`;
  }).join("");
 }
 
 /* CHANNEL DETAILS */
-async function openChannelDetail(chatId){
- const modal=document.getElementById("channelDetailBg");
- const content=document.getElementById("channelDetailContent");
+async function openChannelDetail(chatId) {
+ const modal = document.getElementById("channelDetailBg");
+ const content = document.getElementById("channelDetailContent");
 
- content.innerHTML='<div class="empty-state"><p>Channel အချက်အလက် ရယူနေပါသည်...</p></div>';
+ content.innerHTML = '<div class="empty-state"><p>Channel အချက်အလက် ရယူနေပါသည်...</p></div>';
  modal.classList.add("show");
 
- try{
-  const response=await fetch(API_URL+"/api/channel/"+encodeURIComponent(chatId),{
+ try {
+  const response = await fetch(API_URL+"/api/channel/"+encodeURIComponent(chatId),{
    headers:authHeaders()
   });
 
-  const result=await response.json();
-  if(!response.ok||!result.success)throw new Error(result.message||"Channel မရရှိပါ");
+  const result = await response.json();
+  if (!response.ok || !result.success) {
+   throw new Error(result.message || "Channel မရရှိပါ");
+  }
 
-  const channel=result.channel;
-  const count=Number(channel.member_count||0);
-  const eligible=count>=500;
+  const channel = result.channel;
+  const count = Number(channel.member_count||0);
+  const eligible = count >= 500;
 
-  content.innerHTML=`
+  content.innerHTML = `
    <div style="text-align:center;padding:15px 0">
     <div class="empty-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
     <h3 style="font-size:16px">${escapeText(channel.title||"Telegram Channel")}</h3>
@@ -554,7 +576,7 @@ async function openChannelDetail(chatId){
    <div class="info-card">
     <div class="info-row"><span>Channel ID</span><strong>${escapeText(channel.chat_id)}</strong></div>
     <div class="info-row"><span>Subscribers</span><strong>${count.toLocaleString()}</strong></div>
-    <div class="info-row"><span>Connection</span><strong style="color:#17a66a">Active</strong></div>
+    <div class="info-row"><span>Connection</span><strong style="color:#17a66a">Connected</strong></div>
     <div class="info-row"><span>Ads Eligibility</span><strong style="color:${eligible?"#17a66a":"#d18b25"}">${eligible?"Eligible":"Not Eligible"}</strong></div>
     <div class="info-row"><span>Requirement</span><strong>500 Subscribers</strong></div>
    </div>
@@ -564,249 +586,256 @@ async function openChannelDetail(chatId){
    </button>
    ${channel.username?`<button class="modal-main-btn" style="background:#eef0f7;color:#5140c4;margin-top:9px" onclick="openTelegramChannel('${escapeText(channel.username)}')">Open Channel</button>`:""}
   `;
- }catch(error){
-  content.innerHTML=`<div class="empty-state"><p>${escapeText(error.message)}</p></div>`;
+ } catch(error) {
+  content.innerHTML = `<div class="empty-state"><p>${escapeText(error.message)}</p></div>`;
  }
 }
 
-function openTelegramChannel(username){
- const url="https://t.me/"+username;
- if(tg)tg.openTelegramLink(url);
+function openTelegramChannel(username) {
+ const url = "https://t.me/"+username;
+ if (tg) tg.openTelegramLink(url);
  else window.open(url,"_blank");
 }
 
-async function refreshChannelDetail(chatId){
+async function refreshChannelDetail(chatId) {
  await loadAccount();
  await openChannelDetail(chatId);
 }
 
-function closeChannelDetail(){
+function closeChannelDetail() {
  document.getElementById("channelDetailBg").classList.remove("show");
 }
 
-function closeDetailOutside(event){
- if(event.target.id==="channelDetailBg")closeChannelDetail();
+function closeDetailOutside(event) {
+ if (event.target.id==="channelDetailBg") closeChannelDetail();
 }
 
 /* CONNECT */
-function openConnect(){
+function openConnect() {
  resetVerification();
- document.getElementById("connectLink").value="";
- document.getElementById("connectError").style.display="none";
+ document.getElementById("connectLink").value = "";
+ document.getElementById("connectError").style.display = "none";
  document.getElementById("connectBg").classList.add("show");
 }
 
-function closeConnect(){
+function closeConnect() {
  document.getElementById("connectBg").classList.remove("show");
 }
 
-function closeConnectOutside(event){
- if(event.target.id==="connectBg")closeConnect();
+function closeConnectOutside(event) {
+ if (event.target.id==="connectBg") closeConnect();
 }
 
-function resetVerification(){
- channelVerified=false;
- verifiedLink="";
+function resetVerification() {
+ channelVerified = false;
+ verifiedLink = "";
 
- ["public","bot","owner"].forEach(id=>{
-  const row=document.getElementById("step-"+id);
-  row.className="verify-step";
-  row.querySelector(".verify-status").textContent="စောင့်ဆိုင်းနေသည်";
+ const originalIcons = {
+  public:'<i class="fa-solid fa-earth-asia"></i>',
+  bot:'<i class="fa-solid fa-robot"></i>',
+  owner:'<i class="fa-solid fa-user-shield"></i>'
+ };
 
-  row.querySelector(".verify-icon").innerHTML=
-   id==="bot"?'<i class="fa-solid fa-robot"></i>':
-   id==="public"?'<i class="fa-solid fa-earth-asia"></i>':
-   '<i class="fa-solid fa-user-shield"></i>';
+ ["public","bot","owner"].forEach(id => {
+  const row = document.getElementById("step-"+id);
+  row.className = "verify-step";
+  row.querySelector(".verify-status").textContent = "—";
+  row.querySelector(".verify-icon").innerHTML = originalIcons[id];
  });
 
- const submit=document.getElementById("connectSubmit");
- submit.style.display="block";
- submit.disabled=false;
- submit.innerHTML='<i class="fa-solid fa-magnifying-glass"></i> စစ်ဆေးမည်';
+ const submit = document.getElementById("connectSubmit");
+ submit.style.display = "block";
+ submit.disabled = false;
+ submit.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> စစ်ဆေးမည်';
 
- const confirm=document.getElementById("confirmConnect");
- confirm.style.display="none";
- confirm.disabled=true;
+ const confirm = document.getElementById("confirmConnect");
+ confirm.style.display = "none";
+ confirm.disabled = true;
 }
 
-function setStep(id,status){
- const row=document.getElementById("step-"+id);
- if(!row)return;
+function setStep(id,status) {
+ const row = document.getElementById("step-"+id);
+ if (!row) return;
 
- row.className="verify-step "+status;
+ row.className = "verify-step "+status;
 
- const icon=row.querySelector(".verify-icon");
- const label=row.querySelector(".verify-status");
+ const icon = row.querySelector(".verify-icon");
+ const label = row.querySelector(".verify-status");
 
- if(status==="checking"){
-  icon.innerHTML='<i class="fa-solid fa-spinner"></i>';
-  label.textContent="စစ်ဆေးနေသည်";
- }else if(status==="passed"){
-  icon.innerHTML='<i class="fa-solid fa-check"></i>';
-  label.textContent="အောင်မြင်";
- }else if(status==="failed"){
-  icon.innerHTML='<i class="fa-solid fa-xmark"></i>';
-  label.textContent="မအောင်မြင်";
- }else{
-  label.textContent="စောင့်ဆိုင်းနေသည်";
+ if (status==="checking") {
+  icon.innerHTML = '<i class="fa-solid fa-spinner"></i>';
+  label.textContent = "စစ်ဆေးနေသည်";
+ } else if (status==="passed") {
+  icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+  label.textContent = "အောင်မြင်";
+ } else if (status==="failed") {
+  icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+  label.textContent = "မအောင်မြင်";
+ } else {
+  label.textContent = "—";
  }
 }
 
-async function submitConnect(event){
+async function submitConnect(event) {
  event.preventDefault();
 
- const link=document.getElementById("connectLink").value.trim();
- const button=document.getElementById("connectSubmit");
- const errorBox=document.getElementById("connectError");
+ const link = document.getElementById("connectLink").value.trim();
+ const button = document.getElementById("connectSubmit");
+ const errorBox = document.getElementById("connectError");
 
- errorBox.style.display="none";
+ errorBox.style.display = "none";
  resetVerification();
 
- if(!tg?.initData){
-  errorBox.textContent="Telegram Mini App မှ ဝင်ရောက်ပါ။";
-  errorBox.style.display="block";
+ if (!tg?.initData) {
+  errorBox.textContent = "Telegram Mini App မှ ဝင်ရောက်ပါ။";
+  errorBox.style.display = "block";
   return;
  }
 
- if(!link){
-  errorBox.textContent="Public Channel Link ထည့်ပါ။";
-  errorBox.style.display="block";
+ if (!link) {
+  errorBox.textContent = "Public Channel Link ထည့်ပါ။";
+  errorBox.style.display = "block";
   return;
  }
 
- button.disabled=true;
- button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> စစ်ဆေးနေပါသည်...';
+ button.disabled = true;
+ button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> စစ်ဆေးနေပါသည်...';
 
- try{
-  /* Step 1: Public Channel */
+ try {
   setStep("public","checking");
 
-  const response=await fetch(API_URL+"/api/verify-channel",{
+  const response = await fetch(API_URL+"/api/verify-channel",{
    method:"POST",
    headers:authHeaders(),
    body:JSON.stringify({link})
   });
 
-  const result=await response.json();
+  const result = await response.json();
 
-  if(!response.ok||!result.success){
-   const failed=result.checks?.find(c=>c.status==="failed");
-   if(failed&&["public","bot","owner"].includes(failed.id)){
-    setStep(failed.id,"failed");
-   }else{
+  if (!response.ok || !result.success) {
+   const failed = result.checks?.find(c => c.status==="failed");
+
+   if (failed && ["public","bot","owner"].includes(failed.id)) {
+    const order = ["public","bot","owner"];
+    for (const id of order) {
+     if (id===failed.id) {
+      setStep(id,"failed");
+      break;
+     }
+     setStep(id,"passed");
+    }
+   } else {
     setStep("public","failed");
    }
 
-   throw new Error(result.message||"Channel စစ်ဆေးမှု မအောင်မြင်ပါ။");
+   throw new Error(result.message || "Channel စစ်ဆေးမှု မအောင်မြင်ပါ။");
   }
 
-  /* Backend checkChannel runs these checks in this exact order:
-     public -> bot admin -> user admin.
-     Display each successful check in sequence. */
-  const checks=result.checks||[];
+  const checks = result.checks || [];
 
-  for(const id of ["public","bot","owner"]){
-   setStep(id,"checking");
-   const check=checks.find(c=>c.id===id);
+  for (const id of ["public","bot","owner"]) {
+   const check = checks.find(c => c.id===id);
 
-   if(!check||check.status!=="passed"){
+   if (!check || check.status!=="passed") {
     setStep(id,"failed");
-    throw new Error(result.message||"Channel စစ်ဆေးမှု မအောင်မြင်ပါ။");
+    throw new Error(result.message || "Channel စစ်ဆေးမှု မအောင်မြင်ပါ။");
    }
 
+   setStep(id,"checking");
+   await new Promise(resolve => setTimeout(resolve,220));
    setStep(id,"passed");
   }
 
-  channelVerified=true;
-  verifiedLink=link;
+  channelVerified = true;
+  verifiedLink = link;
 
-  button.style.display="none";
+  button.style.display = "none";
 
-  const confirm=document.getElementById("confirmConnect");
-  confirm.style.display="block";
-  confirm.disabled=false;
+  const confirm = document.getElementById("confirmConnect");
+  confirm.style.display = "block";
+  confirm.disabled = false;
 
   showToast("စစ်ဆေးမှုအားလုံး အောင်မြင်ပါပြီ။");
- }catch(error){
-  errorBox.textContent=error.message||"Server Error";
-  errorBox.style.display="block";
-  button.disabled=false;
-  button.innerHTML='<i class="fa-solid fa-rotate-right"></i> ပြန်စစ်ဆေးမည်';
+ } catch(error) {
+  errorBox.textContent = error.message || "Server Error";
+  errorBox.style.display = "block";
+  button.disabled = false;
+  button.innerHTML = '<i class="fa-solid fa-rotate-right"></i> ပြန်စစ်ဆေးမည်';
  }
 }
 
-async function confirmChannelConnect(){
- if(!channelVerified||!verifiedLink)return;
+async function confirmChannelConnect() {
+ if (!channelVerified || !verifiedLink) return;
 
- const button=document.getElementById("confirmConnect");
- const errorBox=document.getElementById("connectError");
+ const button = document.getElementById("confirmConnect");
+ const errorBox = document.getElementById("connectError");
 
- button.disabled=true;
- button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> ချိတ်ဆက်နေပါသည်...';
- errorBox.style.display="none";
+ button.disabled = true;
+ button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ချိတ်ဆက်နေပါသည်...';
+ errorBox.style.display = "none";
 
- try{
-  const response=await fetch(API_URL+"/api/connect",{
+ try {
+  const response = await fetch(API_URL+"/api/connect",{
    method:"POST",
    headers:authHeaders(),
    body:JSON.stringify({link:verifiedLink})
   });
 
-  const result=await response.json();
-
-  if(!response.ok||!result.success){
-   throw new Error(result.message||"ချိတ်ဆက်မှု မအောင်မြင်ပါ။");
+  const result = await response.json();
+  if (!response.ok || !result.success) {
+   throw new Error(result.message || "ချိတ်ဆက်မှု မအောင်မြင်ပါ။");
   }
 
   closeConnect();
-  showToast(result.message||"Channel ချိတ်ဆက်မှု အောင်မြင်ပါပြီ။");
+  showToast(result.message || "Channel ချိတ်ဆက်မှု အောင်မြင်ပါပြီ။");
 
   await loadAccount();
   goPage("channels");
- }catch(error){
-  errorBox.textContent=error.message||"Server Error";
-  errorBox.style.display="block";
- }finally{
-  button.disabled=false;
-  button.innerHTML='<i class="fa-solid fa-link"></i> Channel ချိတ်ဆက်မည်';
+ } catch(error) {
+  errorBox.textContent = error.message || "Server Error";
+  errorBox.style.display = "block";
+ } finally {
+  button.disabled = false;
+  button.innerHTML = '<i class="fa-solid fa-link"></i> Channel ချိတ်ဆက်မည်';
  }
 }
 
 /* ADS */
-async function loadAds(){
- if(!tg?.initData){
-  document.getElementById("availableAdsList").innerHTML=
+async function loadAds() {
+ if (!tg?.initData) {
+  document.getElementById("availableAdsList").innerHTML =
    '<div class="empty-state"><h3>Telegram App မှ ဝင်ပါ</h3></div>';
   return;
  }
 
- document.getElementById("availableAdsList").innerHTML=
+ document.getElementById("availableAdsList").innerHTML =
   '<div class="empty-state"><p>ကြော်ငြာများ ရှာဖွေနေပါသည်...</p></div>';
 
- try{
-  const response=await fetch(API_URL+"/api/ads",{headers:authHeaders()});
-  const result=await response.json();
+ try {
+  const response = await fetch(API_URL+"/api/ads",{headers:authHeaders()});
+  const result = await response.json();
 
-  if(!response.ok)throw new Error(result.message||"Ads မရရှိပါ");
+  if (!response.ok) throw new Error(result.message || "Ads မရရှိပါ");
 
-  const ads=result.ads||[];
-  const accepted=result.acceptedAds||[];
+  const ads = result.ads || [];
+  const accepted = result.acceptedAds || [];
 
-  document.getElementById("availableAdCount").textContent=ads.length;
-  document.getElementById("completedAdCount").textContent=accepted.length;
+  document.getElementById("availableAdCount").textContent = ads.length;
+  document.getElementById("completedAdCount").textContent = accepted.length;
 
-  const available=document.getElementById("availableAdsList");
+  const available = document.getElementById("availableAdsList");
 
-  if(!ads.length){
-   available.innerHTML=`
+  if (!ads.length) {
+   available.innerHTML = `
     <div class="empty-state">
      <div class="empty-icon"><i class="fa-solid fa-bullhorn"></i></div>
      <h3>ကြော်ငြာ မရှိသေးပါ</h3>
      <p>ကြော်ငြာအသစ်များ ရရှိလာပါက ဒီနေရာတွင် ပြသပါမည်။</p>
     </div>`;
-  }else{
-   available.innerHTML=ads.map(ad=>{
-    const eligibleChannels=(accountData.channels||[]).filter(c=>Number(c.member_count||0)>=500);
+  } else {
+   available.innerHTML = ads.map(ad => {
+    const eligibleChannels = (accountData.channels||[])
+     .filter(c => Number(c.member_count||0)>=500);
 
     return `
      <div class="ad-card">
@@ -817,7 +846,7 @@ async function loadAds(){
        <label>တင်မည့် Channel</label>
        <select class="form-control" id="ad-channel-${Number(ad.id)}">
         <option value="">Channel ရွေးချယ်ပါ</option>
-        ${eligibleChannels.map(c=>`
+        ${eligibleChannels.map(c => `
          <option value="${escapeText(c.chat_id)}">
           ${escapeText(c.title)} (${Number(c.member_count||0).toLocaleString()} Subscribers)
          </option>
@@ -825,18 +854,18 @@ async function loadAds(){
        </select>
       </div>
       ${eligibleChannels.length
-       ?`<button class="ad-btn" onclick="acceptAd(${Number(ad.id)},this)">Channel တွင် ကြော်ငြာတင်မည်</button>`
-       :`<div class="notice">ကြော်ငြာလက်ခံရန် Subscribers 500 ပြည့်သော Channel လိုအပ်ပါသည်။</div>`}
+       ? `<button class="ad-btn" onclick="acceptAd(${Number(ad.id)},this)">Channel တွင် ကြော်ငြာတင်မည်</button>`
+       : `<div class="notice">ကြော်ငြာလက်ခံရန် Subscribers 500 ပြည့်သော Channel လိုအပ်ပါသည်။</div>`}
      </div>`;
    }).join("");
   }
 
-  const acceptedBox=document.getElementById("acceptedAdsList");
+  const acceptedBox = document.getElementById("acceptedAdsList");
 
-  if(!accepted.length){
-   acceptedBox.innerHTML='<div class="empty-state"><p>လက်ခံထားသော ကြော်ငြာ မရှိသေးပါ။</p></div>';
-  }else{
-   acceptedBox.innerHTML=accepted.map(item=>`
+  if (!accepted.length) {
+   acceptedBox.innerHTML = '<div class="empty-state"><p>လက်ခံထားသော ကြော်ငြာ မရှိသေးပါ။</p></div>';
+  } else {
+   acceptedBox.innerHTML = accepted.map(item => `
     <div class="ad-card">
      <h3>${escapeText(item.title||"Accepted Ad")}</h3>
      <p>${escapeText(item.message||"")}</p>
@@ -849,100 +878,102 @@ async function loadAds(){
     </div>
    `).join("");
   }
- }catch(error){
-  document.getElementById("availableAdsList").innerHTML=
+ } catch(error) {
+  document.getElementById("availableAdsList").innerHTML =
    `<div class="empty-state"><p>${escapeText(error.message)}</p></div>`;
  }
 }
 
-async function acceptAd(adId,button){
- const select=document.getElementById("ad-channel-"+adId);
+async function acceptAd(adId,button) {
+ const select = document.getElementById("ad-channel-"+adId);
 
- if(!select||!select.value){
+ if (!select || !select.value) {
   showToast("အရင်ဆုံး Channel ရွေးချယ်ပါ။");
   return;
  }
 
- button.disabled=true;
- button.textContent="တင်နေပါသည်...";
+ button.disabled = true;
+ button.textContent = "တင်နေပါသည်...";
 
- try{
-  const response=await fetch(API_URL+"/api/ads/accept",{
+ try {
+  const response = await fetch(API_URL+"/api/ads/accept",{
    method:"POST",
    headers:authHeaders(),
    body:JSON.stringify({adId,channelId:select.value})
   });
 
-  const result=await response.json();
-  if(!response.ok||!result.success)throw new Error(result.message||"ကြော်ငြာတင်၍ မရပါ။");
+  const result = await response.json();
+  if (!response.ok || !result.success) {
+   throw new Error(result.message || "ကြော်ငြာတင်၍ မရပါ။");
+  }
 
-  showToast(result.message||"ကြော်ငြာတင်ပြီးပါပြီ။");
-  await loadAds();
+  showToast(result.message || "ကြော်ငြာတင်ပြီးပါပြီ။");
   await loadAccount();
- }catch(error){
-  showToast(error.message||"Error");
-  button.disabled=false;
-  button.textContent="ပြန်ကြိုးစားမည်";
+  await loadAds();
+ } catch(error) {
+  showToast(error.message || "Error");
+  button.disabled = false;
+  button.textContent = "ပြန်ကြိုးစားမည်";
  }
 }
 
 /* WITHDRAWAL */
-function togglePaymentOptions(){
+function togglePaymentOptions() {
  document.getElementById("paymentOptions").classList.toggle("show");
 }
 
-function choosePayment(method,button){
- selectedPayment=method;
+function choosePayment(method,button) {
+ selectedPayment = method;
 
- document.getElementById("paymentLabel").textContent=
-  method==="KPay"?"K Pay":"Wave Pay";
+ document.getElementById("paymentLabel").textContent =
+  method==="KPay" ? "K Pay" : "Wave Pay";
 
  document.getElementById("paymentOptions").classList.remove("show");
- document.getElementById("paymentDetails").style.display="block";
+ document.getElementById("paymentDetails").style.display = "block";
 
- document.querySelectorAll(".payment-option").forEach(item=>item.classList.remove("active"));
+ document.querySelectorAll(".payment-option").forEach(item => item.classList.remove("active"));
  button.classList.add("active");
 }
 
-function showWithdrawForm(){
- document.getElementById("withdrawError").style.display="none";
+function showWithdrawForm() {
+ document.getElementById("withdrawError").style.display = "none";
  document.getElementById("withdrawBg").classList.add("show");
 }
 
-function closeWithdraw(){
+function closeWithdraw() {
  document.getElementById("withdrawBg").classList.remove("show");
 }
 
-function closeWithdrawOutside(event){
- if(event.target.id==="withdrawBg")closeWithdraw();
+function closeWithdrawOutside(event) {
+ if (event.target.id==="withdrawBg") closeWithdraw();
 }
 
-function showWithdrawError(message){
- const error=document.getElementById("withdrawError");
- error.textContent=message;
- error.style.display="block";
+function showWithdrawError(message) {
+ const error = document.getElementById("withdrawError");
+ error.textContent = message;
+ error.style.display = "block";
 }
 
-async function submitWithdraw(event){
+async function submitWithdraw(event) {
  event.preventDefault();
 
- const amount=Number(document.getElementById("withdrawAmount").value);
- const name=document.getElementById("accountName").value.trim();
- const number=document.getElementById("accountNumber").value.trim();
- const button=document.getElementById("withdrawSubmit");
+ const amount = Number(document.getElementById("withdrawAmount").value);
+ const name = document.getElementById("accountName").value.trim();
+ const number = document.getElementById("accountNumber").value.trim();
+ const button = document.getElementById("withdrawSubmit");
 
- document.getElementById("withdrawError").style.display="none";
+ document.getElementById("withdrawError").style.display = "none";
 
- if(!tg?.initData)return showWithdrawError("Telegram Mini App မှ ဝင်ရောက်ပါ။");
- if(!Number.isSafeInteger(amount)||amount<500)return showWithdrawError("အနည်းဆုံး 500 Points ထုတ်ယူနိုင်ပါသည်။");
- if(amount>accountData.balance)return showWithdrawError("Wallet လက်ကျန် Points မလုံလောက်ပါ။");
- if(!selectedPayment||!name||!number)return showWithdrawError("ငွေလက်ခံမည့်နည်းလမ်းနှင့် အချက်အလက်များ ဖြည့်ပါ။");
+ if (!tg?.initData) return showWithdrawError("Telegram Mini App မှ ဝင်ရောက်ပါ။");
+ if (!Number.isSafeInteger(amount) || amount<500) return showWithdrawError("အနည်းဆုံး 500 Points ထုတ်ယူနိုင်ပါသည်။");
+ if (amount>accountData.balance) return showWithdrawError("Wallet လက်ကျန် Points မလုံလောက်ပါ။");
+ if (!selectedPayment || !name || !number) return showWithdrawError("ငွေလက်ခံမည့်နည်းလမ်းနှင့် အချက်အလက်များ ဖြည့်ပါ။");
 
- button.disabled=true;
- button.textContent="ပို့နေပါသည်...";
+ button.disabled = true;
+ button.textContent = "ပို့နေပါသည်...";
 
- try{
-  const response=await fetch(API_URL+"/api/withdraw",{
+ try {
+  const response = await fetch(API_URL+"/api/withdraw",{
    method:"POST",
    headers:authHeaders(),
    body:JSON.stringify({
@@ -953,43 +984,45 @@ async function submitWithdraw(event){
    })
   });
 
-  const result=await response.json();
-  if(!response.ok)throw new Error(result.message||"Request မအောင်မြင်ပါ");
+  const result = await response.json();
+  if (!response.ok || !result.success) {
+   throw new Error(result.message || "Request မအောင်မြင်ပါ");
+  }
 
-  accountData.balance=Number(result.balance??accountData.balance-amount);
+  accountData.balance = Number(result.balance ?? accountData.balance-amount);
   renderAccount();
   closeWithdraw();
 
   showToast("Withdrawal Request ပို့ပြီးပါပြီ။ #"+result.requestId);
 
   document.getElementById("withdrawForm").reset();
-  selectedPayment="";
-  document.getElementById("paymentLabel").textContent="ရွေးချယ်ပါ";
-  document.getElementById("paymentDetails").style.display="none";
+  selectedPayment = "";
+  document.getElementById("paymentLabel").textContent = "ရွေးချယ်ပါ";
+  document.getElementById("paymentDetails").style.display = "none";
   document.getElementById("paymentOptions").classList.remove("show");
 
-  document.querySelectorAll(".payment-option").forEach(item=>item.classList.remove("active"));
- }catch(error){
-  showWithdrawError(error.message||"Server Error");
- }finally{
-  button.disabled=false;
-  button.textContent="ငွေထုတ်ရန် တောင်းဆိုမည်";
+  document.querySelectorAll(".payment-option").forEach(item => item.classList.remove("active"));
+ } catch(error) {
+  showWithdrawError(error.message || "Server Error");
+ } finally {
+  button.disabled = false;
+  button.textContent = "ငွေထုတ်ရန် တောင်းဆိုမည်";
  }
 }
 
 /* START */
-document.addEventListener("DOMContentLoaded",()=>{
+document.addEventListener("DOMContentLoaded",() => {
  refreshTelegramProfile();
 
- if(tg?.initData){
+ if (tg?.initData) {
   loadAccount();
- }else{
-  document.getElementById("accountStatus").textContent="Telegram App မှ ဝင်ပါ";
+ } else {
+  document.getElementById("accountStatus").textContent = "Telegram App မှ ဝင်ပါ";
  }
 });
 
-document.addEventListener("visibilitychange",()=>{
- if(!document.hidden){
+document.addEventListener("visibilitychange",() => {
+ if (!document.hidden) {
   refreshTelegramProfile();
   loadAccount();
  }
