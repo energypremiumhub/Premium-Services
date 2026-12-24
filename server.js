@@ -3,69 +3,44 @@ require("dotenv").config();
 
 const path = require("path");
 const fs = require("fs");
-const express = require("express");
 const crypto = require("crypto");
+const express = require("express");
 const Database = require("better-sqlite3");
 
 const app = express();
-
 app.use(express.json({ limit: "100kb" }));
 
 /* CONFIG */
-
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const PORT = process.env.PORT || 3000;
+const WITHDRAW_GROUP_ID = process.env.WITHDRAW_GROUP_ID || "-1005706065061";
+const USER_LOG_GROUP_ID = process.env.USER_LOG_GROUP_ID || "-1005875673443";
+const WEBAPP_URL = process.env.WEBAPP_URL || "https://premium-services.onrender.com";
 
-const WITHDRAW_GROUP_ID =
-  process.env.WITHDRAW_GROUP_ID || "-1005706065061";
-
-const USER_LOG_GROUP_ID =
-  process.env.USER_LOG_GROUP_ID || "-1005875673443";
-
-const WEBAPP_URL =
-  process.env.WEBAPP_URL || "https://premium-services.onrender.com";
+if (!BOT_TOKEN) throw new Error("BOT_TOKEN is required");
 
 /* CORS */
-
 app.use((req, res, next) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader(
-    "Access-Control-Allow-Headers",
-    "Content-Type, x-telegram-init-data"
-  );
-  res.setHeader(
-    "Access-Control-Allow-Methods",
-    "GET, POST, OPTIONS"
-  );
-
-  if (req.method === "OPTIONS") {
-    return res.sendStatus(204);
-  }
-
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, x-telegram-init-data");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  if (req.method === "OPTIONS") return res.sendStatus(204);
   next();
 });
 
-/* DATABASE */
-
+/* DATABASE
+   Render Persistent Disk ကို /var/data မှာ mount လုပ်ပါ။
+   Environment: DB_PATH=/var/data/premium.db
+*/
 const DB_PATH = path.resolve(
-  process.env.DB_PATH ||
-  path.join(__dirname, "data", "premium.db")
+  process.env.DB_PATH || path.join(__dirname, "data", "premium.db")
 );
 
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
 const db = new Database(DB_PATH);
-
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
-
-console.log("Database connected:", DB_PATH);
-
-if (!BOT_TOKEN) {
-  throw new Error("BOT_TOKEN is required");
-}
-
-/* TABLES */
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
@@ -94,6 +69,7 @@ CREATE TABLE IF NOT EXISTS connected_chats (
   title TEXT,
   username TEXT,
   chat_type TEXT NOT NULL,
+  photo_file_id TEXT,
   connected_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -103,26 +79,31 @@ CREATE TABLE IF NOT EXISTS user_logs (
   log_type TEXT NOT NULL,
   created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS accepted_ads (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  telegram_id TEXT NOT NULL,
+  channel_id TEXT,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
 `);
 
-/* MIGRATION */
-
-const columns = db.prepare("PRAGMA table_info(users)").all()
+/* DATABASE MIGRATIONS */
+const chatColumns = db.prepare("PRAGMA table_info(connected_chats)").all()
   .map(column => column.name);
 
-if (!columns.includes("bonus_claimed")) {
-  db.exec(`
-    ALTER TABLE users
-    ADD COLUMN bonus_claimed INTEGER NOT NULL DEFAULT 0
-  `);
+if (!chatColumns.includes("photo_file_id")) {
+  db.exec("ALTER TABLE connected_chats ADD COLUMN photo_file_id TEXT");
 }
 
-/*
-  Existing accounts:
-  If they already have 500+ PTS, don't give another bonus.
-  Otherwise give the one-time 500 PTS bonus.
-*/
+const userColumns = db.prepare("PRAGMA table_info(users)").all()
+  .map(column => column.name);
 
+if (!userColumns.includes("bonus_claimed")) {
+  db.exec("ALTER TABLE users ADD COLUMN bonus_claimed INTEGER NOT NULL DEFAULT 0");
+}
+
+/* Existing users: one-time bonus migration */
 db.exec(`
   UPDATE users
   SET bonus_claimed = 1
@@ -134,20 +115,13 @@ db.exec(`
   WHERE bonus_claimed = 0 AND balance < 500;
 `);
 
-const findUser = db.prepare(
-  "SELECT * FROM users WHERE telegram_id = ?"
-);
+const findUser = db.prepare("SELECT * FROM users WHERE telegram_id = ?");
 
 /* HELPERS */
-
 function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
 }
 
 function delay(ms) {
@@ -155,7 +129,6 @@ function delay(ms) {
 }
 
 /* TELEGRAM API */
-
 async function botApi(method, body = {}) {
   const response = await fetch(
     `https://api.telegram.org/bot${BOT_TOKEN}/${method}`,
@@ -167,11 +140,7 @@ async function botApi(method, body = {}) {
   );
 
   const result = await response.json();
-
-  if (!result.ok) {
-    throw new Error(result.description || `Telegram ${method} failed`);
-  }
-
+  if (!result.ok) throw new Error(result.description || `Telegram ${method} failed`);
   return result.result;
 }
 
@@ -184,20 +153,26 @@ async function sendMessage(chatId, text, extra = {}) {
   });
 }
 
+async function sendPhoto(chatId, photo, caption, extra = {}) {
+  return botApi("sendPhoto", {
+    chat_id: chatId,
+    photo,
+    caption,
+    parse_mode: "HTML",
+    ...extra
+  });
+}
+
 let botInfo = null;
 
 async function getBotInfo() {
-  if (!botInfo) {
-    botInfo = await botApi("getMe");
-  }
+  if (!botInfo) botInfo = await botApi("getMe");
   return botInfo;
 }
 
 /* USER + ONE-TIME BONUS */
-
 function ensureUser(telegramUser) {
   const id = String(telegramUser.id);
-
   const name = [
     telegramUser.first_name,
     telegramUser.last_name
@@ -209,20 +184,13 @@ function ensureUser(telegramUser) {
     VALUES (?, ?, 0, 0)
   `).run(id, name);
 
-  db.prepare(`
-    UPDATE users SET name = ?
-    WHERE telegram_id = ?
-  `).run(name, id);
+  db.prepare("UPDATE users SET name = ? WHERE telegram_id = ?").run(name, id);
 
-  const claimBonus = db.transaction(() => {
-    return db.prepare(`
-      UPDATE users
-      SET balance = balance + 500,
-          bonus_claimed = 1
-      WHERE telegram_id = ?
-        AND bonus_claimed = 0
-    `).run(id).changes;
-  });
+  const claimBonus = db.transaction(() => db.prepare(`
+    UPDATE users
+    SET balance = balance + 500, bonus_claimed = 1
+    WHERE telegram_id = ? AND bonus_claimed = 0
+  `).run(id).changes);
 
   if (claimBonus() > 0) {
     db.prepare(`
@@ -236,22 +204,18 @@ function ensureUser(telegramUser) {
       `👤 ${escapeHtml(name)}`,
       `🆔 <code>${id}</code>`,
       "💰 Bonus: <b>500 PTS</b>"
-    ].join("\n")).catch(err => {
-      console.error("Bonus log:", err.message);
-    });
+    ].join("\n")).catch(err => console.error("Bonus log:", err.message));
   }
 
   return findUser.get(id);
 }
 
 /* MINI APP AUTH */
-
 function verifyTelegramInitData(initData) {
   if (!initData || typeof initData !== "string") return null;
 
   const params = new URLSearchParams(initData);
   const receivedHash = params.get("hash");
-
   if (!receivedHash) return null;
 
   params.delete("hash");
@@ -277,20 +241,12 @@ function verifyTelegramInitData(initData) {
   if (
     received.length !== calculated.length ||
     !crypto.timingSafeEqual(received, calculated)
-  ) {
-    return null;
-  }
+  ) return null;
 
   const authDate = Number(params.get("auth_date"));
   const now = Math.floor(Date.now() / 1000);
 
-  if (
-    !authDate ||
-    now - authDate > 86400 ||
-    authDate > now + 60
-  ) {
-    return null;
-  }
+  if (!authDate || now - authDate > 86400 || authDate > now + 60) return null;
 
   try {
     return JSON.parse(params.get("user"));
@@ -300,9 +256,7 @@ function verifyTelegramInitData(initData) {
 }
 
 function authenticate(req, res, next) {
-  const user = verifyTelegramInitData(
-    req.headers["x-telegram-init-data"]
-  );
+  const user = verifyTelegramInitData(req.headers["x-telegram-init-data"]);
 
   if (!user?.id) {
     return res.status(401).json({
@@ -315,78 +269,15 @@ function authenticate(req, res, next) {
   next();
 }
 
-/* DASHBOARD */
-
-app.get("/api/me", authenticate, (req, res) => {
-  try {
-    const account = ensureUser(req.telegramUser);
-    const id = String(req.telegramUser.id);
-
-    const channels = db.prepare(`
-      SELECT chat_id, title, username, chat_type, connected_at
-      FROM connected_chats
-      WHERE telegram_id = ? AND chat_type = 'channel'
-      ORDER BY id DESC
-    `).all(id);
-
-    const groups = db.prepare(`
-      SELECT chat_id, title, username, chat_type, connected_at
-      FROM connected_chats
-      WHERE telegram_id = ?
-        AND chat_type IN ('group', 'supergroup')
-      ORDER BY id DESC
-    `).all(id);
-
-    res.json({
-      success: true,
-      user: {
-        id,
-        name: account.name
-      },
-      balance: account.balance,
-      unit: "PTS",
-      bonusClaimed: Boolean(account.bonus_claimed),
-      channels,
-      groups
-    });
-
-  } catch (error) {
-    console.error("Dashboard:", error.message);
-    res.status(500).json({
-      success: false,
-      message: "Server Error"
-    });
-  }
-});
-
-/* GET CONNECTED CHATS */
-
-app.get("/api/chats", authenticate, (req, res) => {
-  const chats = db.prepare(`
-    SELECT chat_id, title, username, chat_type, connected_at
-    FROM connected_chats
-    WHERE telegram_id = ?
-    ORDER BY id DESC
-  `).all(String(req.telegramUser.id));
-
-  res.json({ success: true, chats });
-});
-
-/* LINK PARSER */
-
+/* PUBLIC CHANNEL LINK PARSER */
 function parsePublicTelegramLink(value) {
   const input = String(value || "").trim();
 
-  if (/^@[a-zA-Z0-9_]{5,32}$/.test(input)) {
-    return input;
-  }
+  if (/^@[a-zA-Z0-9_]{5,32}$/.test(input)) return input;
 
   let url;
-
   try {
-    url = new URL(
-      input.startsWith("http") ? input : "https://" + input
-    );
+    url = new URL(input.startsWith("http") ? input : "https://" + input);
   } catch {
     throw new Error("Telegram Link မှန်ကန်စွာ ထည့်ပါ။");
   }
@@ -394,7 +285,7 @@ function parsePublicTelegramLink(value) {
   const host = url.hostname.toLowerCase();
 
   if (!["t.me", "www.t.me", "telegram.me", "www.telegram.me"].includes(host)) {
-    throw new Error("Telegram Public Link ကိုသာ ထည့်ပါ။");
+    throw new Error("Telegram Public Channel Link ကိုသာ ထည့်ပါ။");
   }
 
   const parts = url.pathname.split("/").filter(Boolean);
@@ -405,204 +296,303 @@ function parsePublicTelegramLink(value) {
     parts[0] === "joinchat" ||
     parts[0] === "c"
   ) {
-    throw new Error("Private Invite Link မရပါ။ Public Link ကို ထည့်ပါ။");
+    throw new Error("Private Invite Link မရပါ။ Public Channel Link ကို ထည့်ပါ။");
   }
 
-  const username = parts[0];
-
-  if (!/^[a-zA-Z0-9_]{5,32}$/.test(username)) {
-    throw new Error("Public Telegram Username မှားနေပါသည်။");
+  if (!/^[a-zA-Z0-9_]{5,32}$/.test(parts[0])) {
+    throw new Error("Public Channel Username မှားနေပါသည်။");
   }
 
-  return "@" + username;
+  return "@" + parts[0];
 }
 
-/* CONNECT CHANNEL / GROUP BY PUBLIC LINK */
+/* VERIFY CHANNEL
+   Client မှ ပို့သော pass/fail ကို မယုံပါ။
+   Telegram API ကို Backend က တိုက်ရိုက်စစ်ဆေးသည်။
+*/
+async function checkChannel(link, telegramUserId) {
+  const username = parsePublicTelegramLink(link);
 
-app.post("/api/connect", authenticate, async (req, res) => {
-  const user = req.telegramUser;
-  const telegramId = String(user.id);
+  const checks = [
+    { id: "public", label: "Public Channel", status: "checking" },
+    { id: "bot", label: "Bot Admin", status: "pending" },
+    { id: "owner", label: "သင်ကိုယ်တိုင် Admin ဖြစ်ခြင်း", status: "pending" },
+    { id: "members", label: "500 Subscribers", status: "pending" }
+  ];
 
-  const type = String(req.body.type || "").toLowerCase();
-  const link = req.body.link;
+  const fail = (index, message, chat = null) => {
+    checks[index].status = "failed";
+    return { success: false, checks, message, chat };
+  };
 
-  if (!["channel", "group"].includes(type)) {
-    return res.status(400).json({
-      success: false,
-      message: "Channel / Group အမျိုးအစား ရွေးချယ်မှု မှားနေပါသည်။"
-    });
-  }
-
-  let username;
+  let chat;
 
   try {
-    username = parsePublicTelegramLink(link);
+    chat = await botApi("getChat", { chat_id: username });
   } catch (error) {
-    return res.status(400).json({
-      success: false,
-      message: error.message
-    });
+    return fail(0, "Channel ကို ရှာမတွေ့ပါ။ Public Link မှန်မမှန် စစ်ပါ။");
   }
 
+  if (chat.type !== "channel" || !chat.username) {
+    return fail(0, "ဒီ Link က Public Channel မဟုတ်ပါ။");
+  }
+
+  checks[0].status = "passed";
+  checks[1].status = "checking";
+
+  let botMember;
   try {
-    ensureUser(user);
-
-    const chat = await botApi("getChat", {
-      chat_id: username
-    });
-
-    if (type === "channel") {
-      if (chat.type !== "channel") {
-        return res.status(400).json({
-          success: false,
-          message: "ဒီ Link က Public Channel မဟုတ်ပါ။"
-        });
-      }
-
-      if (!chat.username) {
-        return res.status(400).json({
-          success: false,
-          message: "Public Channel ဖြစ်မှ ချိတ်ဆက်နိုင်ပါသည်။"
-        });
-      }
-    }
-
-    if (type === "group") {
-      if (
-        chat.type !== "supergroup" ||
-        !chat.username
-      ) {
-        return res.status(400).json({
-          success: false,
-          message: "Public Group Link ကိုသာ ချိတ်ဆက်နိုင်ပါသည်။"
-        });
-      }
-    }
-
-    /* CHECK BOT ADMIN */
-
     const me = await getBotInfo();
-
-    const botMember = await botApi("getChatMember", {
+    botMember = await botApi("getChatMember", {
       chat_id: chat.id,
       user_id: me.id
     });
+  } catch {
+    return fail(1, "Bot ကို Channel ထဲ Admin အရင်ထည့်ပေးပါ။", chat);
+  }
 
-    if (!["administrator", "creator"].includes(botMember.status)) {
-      return res.status(400).json({
-        success: false,
-        message: "Bot ကို Channel / Group ထဲ Admin အရင်ပေးပါ။"
-      });
-    }
+  if (
+    !["administrator", "creator"].includes(botMember.status) ||
+    (botMember.status !== "creator" && !botMember.can_post_messages)
+  ) {
+    return fail(1, "Bot ကို Admin ပေးပြီး Post Messages Permission ဖွင့်ပေးပါ။", chat);
+  }
 
-    /* CHECK BOT PERMISSIONS */
+  checks[1].status = "passed";
+  checks[2].status = "checking";
 
-    if (
-      type === "channel" &&
-      botMember.status !== "creator" &&
-      !botMember.can_post_messages
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "Bot ကို Post Messages Permission ပေးပါ။"
-      });
-    }
-
-    /* CHECK CURRENT USER ADMIN */
-
-    const userMember = await botApi("getChatMember", {
+  let userMember;
+  try {
+    userMember = await botApi("getChatMember", {
       chat_id: chat.id,
-      user_id: user.id
+      user_id: telegramUserId
     });
+  } catch {
+    return fail(2, "သင့် Telegram Account ကို Channel Admin အဖြစ် မစစ်ဆေးနိုင်ပါ။", chat);
+  }
 
-    if (!["administrator", "creator"].includes(userMember.status)) {
-      return res.status(403).json({
-        success: false,
-        message: "သင်ကိုယ်တိုင် ဒီ Channel / Group ရဲ့ Admin ဖြစ်ရပါမယ်။"
-      });
+  if (!["administrator", "creator"].includes(userMember.status)) {
+    return fail(2, "သင်ကိုယ်တိုင် ဒီ Channel ရဲ့ Admin ဖြစ်ရပါမယ်။", chat);
+  }
+
+  checks[2].status = "passed";
+  checks[3].status = "checking";
+
+  let memberCount;
+  try {
+    memberCount = await botApi("getChatMemberCount", { chat_id: chat.id });
+  } catch {
+    return fail(3, "Subscriber အရေအတွက်ကို စစ်ဆေး၍မရပါ။", chat);
+  }
+
+  if (Number(memberCount) < 500) {
+    return fail(3, `Subscriber ${Number(memberCount).toLocaleString()} ဦးသာရှိပါသည်။ အနည်းဆုံး 500 ဦးလိုအပ်ပါသည်။`, chat);
+  }
+
+  checks[3].status = "passed";
+
+  return {
+    success: true,
+    checks,
+    chat: {
+      id: String(chat.id),
+      title: chat.title || "Telegram Channel",
+      username: chat.username,
+      member_count: Number(memberCount),
+      photo_file_id: chat.photo?.small_file_id || null
     }
+  };
+}
 
-    /* PREVENT CONNECTING ANOTHER USER'S CHAT */
+/* CHANNEL VERIFY ENDPOINT */
+app.post("/api/verify-channel", authenticate, async (req, res) => {
+  try {
+    ensureUser(req.telegramUser);
+    const result = await checkChannel(req.body.link, String(req.telegramUser.id));
+
+    if (!result.success) {
+      return res.status(400).json(result);
+    }
 
     const existing = db.prepare(`
-      SELECT telegram_id
-      FROM connected_chats
-      WHERE chat_id = ?
-    `).get(String(chat.id));
+      SELECT telegram_id FROM connected_chats WHERE chat_id = ?
+    `).get(result.chat.id);
 
-    if (existing && existing.telegram_id !== telegramId) {
+    if (existing && existing.telegram_id !== String(req.telegramUser.id)) {
       return res.status(409).json({
         success: false,
-        message: "ဒီ Channel / Group ကို အခြား Account တစ်ခုနဲ့ ချိတ်ထားပြီးပါပြီ။"
+        checks: result.checks,
+        message: "ဒီ Channel ကို အခြား Account တစ်ခုနဲ့ ချိတ်ထားပြီးပါပြီ။"
       });
     }
 
-    /* SAVE CONNECTION */
-
-    db.prepare(`
-      INSERT INTO connected_chats
-      (telegram_id, chat_id, title, username, chat_type)
-      VALUES (?, ?, ?, ?, ?)
-      ON CONFLICT(chat_id) DO UPDATE SET
-        title = excluded.title,
-        username = excluded.username,
-        chat_type = excluded.chat_type
-      WHERE connected_chats.telegram_id = excluded.telegram_id
-    `).run(
-      telegramId,
-      String(chat.id),
-      chat.title || "Telegram Chat",
-      chat.username || null,
-      chat.type
-    );
-
-    const label = type === "channel" ? "Channel" : "Group";
-
-    sendMessage(USER_LOG_GROUP_ID, [
-      "🔗 <b>NEW TELEGRAM CONNECTION</b>",
-      "",
-      `👤 User: <code>${telegramId}</code>`,
-      `📌 Type: ${label}`,
-      `📢 Name: ${escapeHtml(chat.title || "")}`,
-      `🔗 Username: @${escapeHtml(chat.username || "")}`,
-      `🆔 Chat ID: <code>${chat.id}</code>`
-    ].join("\n")).catch(err => {
-      console.error("Connection log:", err.message);
-    });
-
-    return res.json({
-      success: true,
-      message: `${label} ချိတ်ဆက်မှု အောင်မြင်ပါပြီ။`,
-      chat: {
-        chat_id: String(chat.id),
-        title: chat.title,
-        username: chat.username,
-        chat_type: chat.type
-      }
-    });
-
+    res.json(result);
   } catch (error) {
-    console.error("Connect API:", error.message);
-
-    let message = "ချိတ်ဆက်မှု မအောင်မြင်ပါ။ Bot Admin Permission ကို စစ်ပါ။";
-
-    if (/chat not found/i.test(error.message)) {
-      message = "Channel / Group ကို Bot က ရှာမတွေ့ပါ။ Public Link မှန်မမှန် စစ်ပါ။";
-    } else if (/user not found/i.test(error.message)) {
-      message = "သင့် Telegram Account ကို Chat ထဲမှာ မတွေ့ပါ။";
-    } else if (/not enough rights|forbidden/i.test(error.message)) {
-      message = "Bot မှာ လိုအပ်တဲ့ Admin Permission မရှိပါ။";
-    }
-
     res.status(400).json({
       success: false,
-      message
+      message: error.message || "Channel စစ်ဆေးမှု မအောင်မြင်ပါ။"
     });
   }
 });
 
-/* WITHDRAWAL */
+/* CONNECT CHANNEL
+   Save မလုပ်ခင် အဆင့်အားလုံးကို နောက်တစ်ကြိမ် ပြန်စစ်သည်။
+*/
+app.post("/api/connect", authenticate, async (req, res) => {
+  const telegramId = String(req.telegramUser.id);
 
+  try {
+    ensureUser(req.telegramUser);
+
+    const result = await checkChannel(req.body.link, telegramId);
+
+    if (!result.success) {
+      return res.status(400).json(result);
+    }
+
+    const chat = result.chat;
+
+    const existing = db.prepare(`
+      SELECT telegram_id FROM connected_chats WHERE chat_id = ?
+    `).get(chat.id);
+
+    if (existing && existing.telegram_id !== telegramId) {
+      return res.status(409).json({
+        success: false,
+        message: "ဒီ Channel ကို အခြား Account တစ်ခုနဲ့ ချိတ်ထားပြီးပါပြီ။"
+      });
+    }
+
+    db.prepare(`
+      INSERT INTO connected_chats
+      (telegram_id, chat_id, title, username, chat_type, photo_file_id)
+      VALUES (?, ?, ?, ?, 'channel', ?)
+      ON CONFLICT(chat_id) DO UPDATE SET
+        title = excluded.title,
+        username = excluded.username,
+        photo_file_id = excluded.photo_file_id
+      WHERE connected_chats.telegram_id = excluded.telegram_id
+    `).run(
+      telegramId,
+      chat.id,
+      chat.title,
+      chat.username,
+      chat.photo_file_id
+    );
+
+    const link = `https://t.me/${chat.username}`;
+
+    const caption = [
+      "🔗 <b>NEW CHANNEL CONNECTED</b>",
+      "",
+      `👤 User ID: <code>${telegramId}</code>`,
+      `📢 Channel: <b>${escapeHtml(chat.title)}</b>`,
+      `🔗 Link: https://t.me/${escapeHtml(chat.username)}`,
+      `👥 Subscribers: <b>${chat.member_count.toLocaleString()}</b>`,
+      `🆔 Chat ID: <code>${chat.id}</code>`,
+      "",
+      "🟢 Status: CONNECTED"
+    ].join("\n");
+
+    /* ချိတ်ဆက်မှုကို User Records Group မှာ ပုံနဲ့တင်မည် */
+    if (chat.photo_file_id) {
+      sendPhoto(USER_LOG_GROUP_ID, chat.photo_file_id, caption)
+        .catch(async error => {
+          console.error("Channel photo log:", error.message);
+          try { await sendMessage(USER_LOG_GROUP_ID, caption); } catch {}
+        });
+    } else {
+      sendMessage(USER_LOG_GROUP_ID, caption)
+        .catch(error => console.error("Channel log:", error.message));
+    }
+
+    db.prepare(`
+      INSERT INTO user_logs (telegram_id, log_type)
+      VALUES (?, 'CHANNEL_CONNECTED')
+    `).run(telegramId);
+
+    res.json({
+      success: true,
+      message: "Channel ချိတ်ဆက်မှု အောင်မြင်ပါပြီ။",
+      chat
+    });
+
+  } catch (error) {
+    console.error("Connect API:", error.message);
+    res.status(400).json({
+      success: false,
+      message: error.message || "Channel ချိတ်ဆက်မှု မအောင်မြင်ပါ။"
+    });
+  }
+});
+
+/* DASHBOARD + GLOBAL STATS */
+app.get("/api/me", authenticate, (req, res) => {
+  try {
+    const account = ensureUser(req.telegramUser);
+    const id = String(req.telegramUser.id);
+
+    const channels = db.prepare(`
+      SELECT chat_id, title, username, chat_type, photo_file_id, connected_at
+      FROM connected_chats
+      WHERE telegram_id = ? AND chat_type = 'channel'
+      ORDER BY id DESC
+    `).all(id);
+
+    const globalStats = {
+      channels: db.prepare(`
+        SELECT COUNT(*) AS total FROM connected_chats WHERE chat_type = 'channel'
+      `).get().total,
+      acceptedAds: db.prepare(`
+        SELECT COUNT(*) AS total FROM accepted_ads
+      `).get().total,
+      users: db.prepare(`
+        SELECT COUNT(*) AS total FROM users
+      `).get().total
+    };
+
+    res.json({
+      success: true,
+      user: { id, name: account.name },
+      balance: account.balance,
+      unit: "PTS",
+      bonusClaimed: Boolean(account.bonus_claimed),
+      channels,
+      globalStats
+    });
+  } catch (error) {
+    console.error("Dashboard:", error.message);
+    res.status(500).json({ success: false, message: "Server Error" });
+  }
+});
+
+/* CHANNEL PHOTO PROXY
+   Bot Token ကို Frontend ဆီ မပို့ဘဲ Server ကနေ ပုံပြန်ပို့သည်။
+*/
+app.get("/api/channel-photo/:fileId", async (req, res) => {
+  try {
+    const fileId = String(req.params.fileId || "");
+    if (fileId.length > 500) return res.sendStatus(400);
+
+    const file = await botApi("getFile", { file_id: fileId });
+    if (!file.file_path) return res.sendStatus(404);
+
+    const url = `https://api.telegram.org/file/bot${BOT_TOKEN}/${file.file_path}`;
+    const response = await fetch(url);
+
+    if (!response.ok) return res.sendStatus(404);
+
+    res.setHeader("Content-Type", response.headers.get("content-type") || "image/jpeg");
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    const buffer = Buffer.from(await response.arrayBuffer());
+    res.send(buffer);
+  } catch (error) {
+    console.error("Photo:", error.message);
+    res.sendStatus(404);
+  }
+});
+
+/* WITHDRAWAL */
 app.post("/api/withdraw", authenticate, async (req, res) => {
   const user = req.telegramUser;
   const id = String(user.id);
@@ -613,47 +603,28 @@ app.post("/api/withdraw", authenticate, async (req, res) => {
   const accountNumber = String(req.body.accountNumber || "").trim();
 
   if (!Number.isSafeInteger(amount) || amount < 500) {
-    return res.status(400).json({
-      success: false,
-      message: "အနည်းဆုံး 500 PTS ထုတ်ယူနိုင်ပါသည်။"
-    });
+    return res.status(400).json({ success: false, message: "အနည်းဆုံး 500 PTS ထုတ်ယူနိုင်ပါသည်။" });
   }
 
   if (!["KPay", "WavePay"].includes(method)) {
-    return res.status(400).json({
-      success: false,
-      message: "ငွေလက်ခံနည်းလမ်း မှားနေပါသည်။"
-    });
+    return res.status(400).json({ success: false, message: "ငွေလက်ခံနည်းလမ်း မှားနေပါသည်။" });
   }
 
-  if (
-    accountName.length < 2 ||
-    accountName.length > 80 ||
-    accountNumber.length < 5 ||
-    accountNumber.length > 30
-  ) {
-    return res.status(400).json({
-      success: false,
-      message: "အကောင့်အချက်အလက်များကို ပြန်စစ်ပါ။"
-    });
+  if (accountName.length < 2 || accountName.length > 80 ||
+      accountNumber.length < 5 || accountNumber.length > 30) {
+    return res.status(400).json({ success: false, message: "အကောင့်အချက်အလက်များကို ပြန်စစ်ပါ။" });
   }
 
   ensureUser(user);
-
   let requestId;
 
   try {
     requestId = db.transaction(() => {
       const account = findUser.get(id);
+      if (!account || account.balance < amount) throw new Error("INSUFFICIENT_BALANCE");
 
-      if (!account || account.balance < amount) {
-        throw new Error("INSUFFICIENT_BALANCE");
-      }
-
-      db.prepare(`
-        UPDATE users SET balance = balance - ?
-        WHERE telegram_id = ?
-      `).run(amount, id);
+      db.prepare("UPDATE users SET balance = balance - ? WHERE telegram_id = ?")
+        .run(amount, id);
 
       const result = db.prepare(`
         INSERT INTO withdrawals
@@ -663,7 +634,6 @@ app.post("/api/withdraw", authenticate, async (req, res) => {
 
       return result.lastInsertRowid;
     })();
-
   } catch (error) {
     return res.status(400).json({
       success: false,
@@ -701,21 +671,11 @@ app.post("/api/withdraw", authenticate, async (req, res) => {
       balance: findUser.get(id).balance,
       message: "Withdrawal Request ပို့ပြီးပါပြီ။"
     });
-
   } catch (error) {
     db.transaction(() => {
-      db.prepare(`
-        UPDATE users SET balance = balance + ?
-        WHERE telegram_id = ?
-      `).run(amount, id);
-
-      db.prepare(`
-        UPDATE withdrawals SET status = 'FAILED'
-        WHERE id = ?
-      `).run(requestId);
+      db.prepare("UPDATE users SET balance = balance + ? WHERE telegram_id = ?").run(amount, id);
+      db.prepare("UPDATE withdrawals SET status = 'FAILED' WHERE id = ?").run(requestId);
     })();
-
-    console.error("Withdrawal:", error.message);
 
     res.status(502).json({
       success: false,
@@ -725,10 +685,8 @@ app.post("/api/withdraw", authenticate, async (req, res) => {
 });
 
 /* BOT START */
-
 async function handleStart(message) {
   const user = message.from;
-
   ensureUser(user);
 
   await sendMessage(user.id, [
@@ -739,23 +697,16 @@ async function handleStart(message) {
   ].join("\n"), {
     reply_markup: {
       inline_keyboard: [[
-        {
-          text: "🌐 Open PREMIUM SERVICES",
-          web_app: { url: WEBAPP_URL }
-        }
+        { text: "🌐 Open PREMIUM SERVICES", web_app: { url: WEBAPP_URL } }
       ]]
     }
   });
 }
 
 /* BOT POLLING */
-
 async function startBotPolling() {
   try {
-    await botApi("deleteWebhook", {
-      drop_pending_updates: false
-    });
-
+    await botApi("deleteWebhook", { drop_pending_updates: false });
     console.log("Telegram polling started");
   } catch (error) {
     console.error("Webhook:", error.message);
@@ -773,14 +724,12 @@ async function startBotPolling() {
 
       for (const update of updates) {
         offset = update.update_id + 1;
-
         if (update.message?.text?.startsWith("/start")) {
-          handleStart(update.message).catch(error => {
-            console.error("Start:", error.message);
-          });
+          handleStart(update.message).catch(error =>
+            console.error("Start:", error.message)
+          );
         }
       }
-
     } catch (error) {
       console.error("Polling:", error.message);
       await delay(5000);
@@ -789,22 +738,20 @@ async function startBotPolling() {
 }
 
 /* HEALTH */
-
-app.get("/", (req, res) => {
-  res.send("PREMIUM SERVICES Backend is running.");
-});
+app.get("/", (req, res) => res.send("PREMIUM SERVICES Backend is running."));
 
 app.get("/health", (req, res) => {
   res.json({
     status: "online",
     service: "PREMIUM SERVICES",
-    database: "connected"
+    database: "connected",
+    databasePath: DB_PATH
   });
 });
 
 /* START */
-
 app.listen(PORT, () => {
   console.log(`PREMIUM SERVICES running on port ${PORT}`);
+  console.log(`Database: ${DB_PATH}`);
   startBotPolling();
 });
