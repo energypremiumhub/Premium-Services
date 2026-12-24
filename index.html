@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -13,7 +12,7 @@
 :root{--bg:#f8f8fa;--card:#fff;--text:#191923;--muted:#858591;--accent:#7557ef;--border:#eeeef3;--shadow:0 4px 16px #0000000c;--transition:all .3s cubic-bezier(.4,0,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:Inter,'Noto Sans Myanmar',sans-serif;background:var(--bg);color:var(--text);padding:16px 16px 110px;overflow-x:hidden}
-button,input{font:inherit}button{border:0;cursor:pointer}
+button,input,select{font:inherit}button{border:0;cursor:pointer}
 .app{max-width:520px;margin:auto}
 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px;gap:10px;opacity:0;transform:translateY(20px);animation:fadeInUp .6s ease .05s forwards}
 .header-left{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
@@ -26,7 +25,7 @@ button,input{font:inherit}button{border:0;cursor:pointer}
 .header-btn{width:42px;height:42px;border-radius:14px;background:white;color:#666;box-shadow:var(--shadow);position:relative;display:grid;place-items:center;transition:var(--transition);flex-shrink:0}
 .header-btn:active{transform:scale(.92)}
 .online-dot{position:absolute;right:4px;top:4px;width:8px;height:8px;background:#20c77a;border:2px solid white;border-radius:50%}
-.page{display:none}.page.active{display:block;animation:pageEnter .4s ease both}
+.page{display:none}.page.active{display:block;animation:pageEnter .35s ease both}
 @keyframes pageEnter{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -38,11 +37,9 @@ button,input{font:inherit}button{border:0;cursor:pointer}
 .section-heading{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 13px}
 .section-heading h2{font-size:13px;font-weight:900}.section-heading span{font-size:10px;color:var(--muted)}
 .page-title{padding:10px 2px 18px}.page-title h1{font-size:21px;font-weight:900}.page-title p{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.8}
-.wallet-card{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;min-height:180px;padding:21px;color:white;background:#242033;box-shadow:0 9px 25px #5141d922;animation:cardReveal .55s ease both;transition:transform .2s ease,box-shadow .2s ease;cursor:pointer}
-.wallet-card:before{content:"";position:absolute;inset:-5px;z-index:-2;background:url('https://files.catbox.moe/b66gyb.jpg') center/cover;filter:blur(2px);transform:scale(1.025);transition:transform .25s ease}
-.wallet-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#2a1d8366,#19163055,#0a0a2070)}
-.wallet-card:active{transform:scale(.988);box-shadow:0 5px 16px #5141c433}
-.wallet-card:active:before{transform:scale(1.045)}
+.wallet-card{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;min-height:180px;padding:21px;color:white;background:linear-gradient(125deg,#382d77,#242033 55%,#19172d);box-shadow:0 9px 25px #5141d922;animation:cardReveal .55s ease both;transition:transform .2s ease,box-shadow .2s ease;cursor:default}
+.wallet-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,#a99aff66,transparent 42%),radial-gradient(circle at 90% 90%,#6852db77,transparent 45%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.wallet-card:active{transform:scale(.985);box-shadow:0 5px 16px #5141c433}
 .wallet-top{display:flex;justify-content:space-between;align-items:center}
 .wallet-label{font-size:10px;font-weight:800;letter-spacing:1px;color:#ffffffdf}
 .wallet-symbol{width:38px;height:38px;border-radius:13px;background:#ffffff25;border:1px solid #ffffff55;display:grid;place-items:center}
@@ -81,11 +78,14 @@ button,input{font:inherit}button{border:0;cursor:pointer}
 .small-btn{background:var(--accent);color:white;padding:10px 13px;border-radius:11px;font-size:10px;font-weight:900;white-space:nowrap;transition:var(--transition)}
 .small-btn:active{transform:scale(.96)}
 .notice{padding:13px;background:#fff8e9;border:1px solid #ffedc6;color:#96712d;border-radius:14px;font-size:10px;line-height:1.9;margin-top:14px}
-.chat-item{background:white;border:1px solid var(--border);border-radius:17px;padding:12px;margin-bottom:9px;display:flex;align-items:center;gap:11px;animation:cardReveal .4s ease both;box-shadow:var(--shadow)}
+.chat-item{background:white;border:1px solid var(--border);border-radius:17px;padding:12px;margin-bottom:9px;display:flex;align-items:center;gap:11px;animation:cardReveal .4s ease both;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s}
+.chat-item:active{transform:scale(.985)}
 .chat-photo{width:46px;height:46px;border-radius:15px;background:#eee9ff;color:var(--accent);display:grid;place-items:center;flex-shrink:0;overflow:hidden;font-size:18px}
 .chat-photo img{width:100%;height:100%;object-fit:cover}.chat-info{flex:1;min-width:0}
 .chat-info strong{font-size:11px;display:block;overflow-wrap:anywhere}.chat-info small{font-size:9px;color:var(--muted);display:block;margin-top:4px;overflow-wrap:anywhere}
 .chat-status{font-size:9px;color:#19a66a;font-weight:800;white-space:nowrap}
+.eligibility{font-size:9px;font-weight:800;margin-top:5px}
+.eligible{color:#17a66a}.not-eligible{color:#d18b25}
 .empty-state{padding:30px 17px;text-align:center}
 .empty-icon{width:60px;height:60px;border-radius:20px;background:#eee9ff;color:var(--accent);display:grid;place-items:center;margin:0 auto 13px;font-size:24px}
 .empty-state h3{font-size:13px}.empty-state p{font-size:10px;color:var(--muted);line-height:1.8;margin-top:8px}
@@ -123,17 +123,23 @@ button,input{font:inherit}button{border:0;cursor:pointer}
 .ad-meta{font-size:9px;color:var(--muted);margin-top:10px}
 .ad-btn{background:var(--accent);color:white;padding:11px;border-radius:11px;font-size:10px;font-weight:900;width:100%;margin-top:12px}
 .ad-btn:disabled{opacity:.5}
+.profile-hero{text-align:center;padding:22px 15px;background:white;border:1px solid var(--border);border-radius:22px;margin-bottom:13px;box-shadow:var(--shadow)}
+.profile-avatar-large{width:86px;height:86px;border-radius:28px;margin:0 auto 12px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#8469ff,#5141d9);color:white;font-size:30px;box-shadow:0 8px 24px #7557ef30}
+.profile-avatar-large img{width:100%;height:100%;object-fit:cover}
+.profile-hero strong{display:block;font-size:15px;font-weight:900}
+.profile-hero small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
 @media(min-width:768px){.app{max-width:720px}.bottom-nav{max-width:720px}}
 </style>
 </head>
 <body>
 <div class="app">
+
 <header class="header">
  <div class="header-left">
   <div class="avatar" id="profileAvatar"><i class="fa-solid fa-user"></i></div>
   <div class="user-details">
    <div class="user-name" id="headerName">Telegram User</div>
-   <div class="user-username" id="headerUsername">@username</div>
+   <div class="user-username" id="headerUsername">Username မရှိပါ</div>
   </div>
  </div>
  <div class="header-actions">
@@ -146,21 +152,23 @@ button,input{font:inherit}button{border:0;cursor:pointer}
 <main id="home" class="page active">
  <div class="brand-title">PREMIUM SERVICES</div>
  <div class="section-heading" style="margin-top:0"><h2>My Wallet</h2><span>Account Balance</span></div>
- <section class="wallet-card" onclick="goPage('wallet')">
+ <section class="wallet-card">
   <div class="wallet-top"><div class="wallet-label">PREMIUM WALLET · MY BALANCE</div><div class="wallet-symbol"><i class="fa-solid fa-wallet"></i></div></div>
   <div class="wallet-number"><span id="homeBalance">0</span> <small>Points</small></div>
   <div class="wallet-rate">1 Point = 1 Kyat</div>
   <div class="wallet-bottom">
-   <button class="wallet-action" onclick="event.stopPropagation();goPage('wallet')"><i class="fa-solid fa-wallet"></i> Wallet</button>
-   <button class="wallet-action" onclick="event.stopPropagation();showWithdrawForm()"><i class="fa-solid fa-arrow-up-right-from-square"></i> Withdraw</button>
+   <button class="wallet-action" onclick="goPage('wallet')"><i class="fa-solid fa-wallet"></i> Wallet</button>
+   <button class="wallet-action" onclick="showWithdrawForm()"><i class="fa-solid fa-arrow-up-right-from-square"></i> Withdraw</button>
   </div>
  </section>
+
  <div class="section-heading"><h2>Overview</h2><span>Platform Summary</span></div>
  <section class="stats-grid">
   <div class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-tower-broadcast"></i></div><div class="stat-value" id="globalChannelCount">0</div><div class="stat-label">ချိတ်ဆက်ထားသော Channel စုစုပေါင်း</div></div>
-  <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div><div class="stat-value" id="acceptedAdCount">0</div><div class="stat-label">လက်ခံထားသော ကြော်ငြာစုစုပေါင်း</div></div>
+  <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-bullhorn"></i></div><div class="stat-value" id="acceptedAdCount">0</div><div class="stat-label">လက်ခံထားသော ကြော်ငြာစုစုပေါင်း</div></div>
   <div class="stat-card"><div class="stat-icon orange"><i class="fa-solid fa-users"></i></div><div class="stat-value" id="totalUserCount">0</div><div class="stat-label">အသုံးပြုသူစုစုပေါင်း</div></div>
  </section>
+
  <section class="earning-wrap">
   <button class="earning-toggle" id="earningToggle" onclick="toggleEarning()">
    <span class="earning-icon"><i class="fa-solid fa-coins"></i></span>
@@ -181,19 +189,14 @@ button,input{font:inherit}button{border:0;cursor:pointer}
  </section>
 </main>
 
-<section id="connect" class="page">
- <div class="page-title"><h1>Telegram ချိတ်ဆက်ရန်</h1><p>သင့် Public Channel ကို PREMIUM SERVICES နှင့် ချိတ်ဆက်ပါ။</p></div>
- <div class="connect-banner">
-  <div class="connect-symbol"><i class="fa-solid fa-tower-broadcast"></i></div>
-  <div class="connect-info"><h3>Connect Channel</h3><p>Public Channel ဖြစ်ရမည်။ Bot ကို Admin ပေးထားရမည်။</p></div>
-  <button class="small-btn" onclick="openConnect()">Connect</button>
- </div>
- <div class="notice"><b>ချိတ်ဆက်ရန် လိုအပ်ချက်များ</b><br>၁။ Public Channel ဖြစ်ရမည်။<br>၂။ @PreServicesBot ကို Admin ထည့်ထားရမည်။<br>၃။ Bot ကို Post Messages Permission ပေးရမည်။<br>၄။ ချိတ်ဆက်သူကိုယ်တိုင် Channel Admin ဖြစ်ရမည်။<br><br>မှတ်ချက် - Channel ချိတ်ဆက်ရန် Subscribers 500 မလိုအပ်ပါ။ Ads လက်ခံရန်သာ 500 Subscribers လိုအပ်ပါသည်။</div>
-</section>
-
 <section id="channels" class="page">
  <div class="page-title"><h1>ကျွန်ုပ်၏ Channel</h1><p>သင့် Account နှင့် ချိတ်ဆက်ထားသော Channel များ။</p></div>
- <div class="connect-banner"><div class="connect-symbol"><i class="fa-solid fa-plus"></i></div><div class="connect-info"><h3>Channel အသစ်ထည့်ရန်</h3><p>Public Channel Link ထည့်ပါ။</p></div><button class="small-btn" onclick="openConnect()">Add</button></div>
+ <div class="connect-banner">
+  <div class="connect-symbol"><i class="fa-solid fa-plus"></i></div>
+  <div class="connect-info"><h3>Channel အသစ်ထည့်ရန်</h3><p>Public Channel Link ထည့်ပါ။</p></div>
+  <button class="small-btn" onclick="openConnect()">Add</button>
+ </div>
+ <div class="notice"><b>ချိတ်ဆက်ရန် လိုအပ်ချက်များ</b><br>၁။ Public Channel ဖြစ်ရမည်။<br>၂။ @PreServicesBot ကို Admin ထည့်ထားရမည်။<br>၃။ Bot ကို Post Messages Permission ပေးရမည်။<br>၄။ သင်ကိုယ်တိုင် Channel Admin ဖြစ်ရမည်။<br><br>Channel ချိတ်ဆက်ရန် Subscribers 500 မလိုအပ်ပါ။ Ads လက်ခံရန်သာ 500 Subscribers လိုအပ်ပါသည်။</div>
  <div class="section-heading"><h2>Connected Channels</h2><span id="channelTotal">0</span></div>
  <div id="channelList"></div>
 </section>
@@ -236,6 +239,11 @@ button,input{font:inherit}button{border:0;cursor:pointer}
 
 <section id="settings" class="page">
  <div class="page-title"><h1>Profile</h1><p>သင့် Telegram Account အချက်အလက်များ။</p></div>
+ <div class="profile-hero">
+  <div class="profile-avatar-large" id="profileAvatarLarge"><i class="fa-solid fa-user"></i></div>
+  <strong id="profileDisplayName">Telegram User</strong>
+  <small id="profileDisplayUsername">Username မရှိပါ</small>
+ </div>
  <div class="info-card">
   <div class="info-row"><span>Platform</span><strong>PREMIUM SERVICES</strong></div>
   <div class="info-row"><span>Telegram Bot</span><strong>@PreServicesBot</strong></div>
@@ -244,12 +252,11 @@ button,input{font:inherit}button{border:0;cursor:pointer}
   <div class="info-row"><span>Account ID</span><strong id="telegramId">Not connected</strong></div>
   <div class="info-row"><span>Account Status</span><strong class="status-line"><i class="status-dot"></i><span id="accountStatus">Connecting...</span></strong></div>
  </div>
- <button class="modal-main-btn" onclick="openBot()">Contact Telegram Bot</button>
+ <button class="modal-main-btn" onclick="openBot()">Open Telegram Bot</button>
 </section>
 
 <nav class="bottom-nav">
  <button class="nav-item active" data-page="home" onclick="goPage('home')"><i class="fa-solid fa-house"></i><span>Home</span></button>
- <button class="nav-item" data-page="connect" onclick="goPage('connect')"><i class="fa-brands fa-telegram"></i><span>Connect</span></button>
  <button class="nav-item" data-page="channels" onclick="goPage('channels')"><i class="fa-solid fa-tower-broadcast"></i><span>Channel</span></button>
  <button class="nav-item" data-page="ads" onclick="goPage('ads')"><i class="fa-solid fa-bullhorn"></i><span>Ads</span></button>
  <button class="nav-item" data-page="wallet" onclick="goPage('wallet')"><i class="fa-solid fa-wallet"></i><span>Wallet</span></button>
@@ -257,10 +264,11 @@ button,input{font:inherit}button{border:0;cursor:pointer}
 </nav>
 </div>
 
+<!-- CONNECT MODAL -->
 <div class="modal-bg" id="connectBg" onclick="closeConnectOutside(event)">
  <div class="modal">
   <div class="modal-head"><h3>📢 Connect Channel</h3><button class="close-modal" onclick="closeConnect()"><i class="fa-solid fa-xmark"></i></button></div>
-  <p>Public Channel Link ထည့်ပါ။ လိုအပ်ချက်များကို Telegram API ဖြင့် စစ်ဆေးပါမည်။</p>
+  <p>Public Channel Link ထည့်ပါ။ လိုအပ်ချက်များကို Telegram API ဖြင့် အဆင့်လိုက် စစ်ဆေးပါမည်။</p>
   <form id="connectForm" onsubmit="submitConnect(event)">
    <div class="form-group"><label>Public Channel Link</label><input class="form-control" id="connectLink" type="text" placeholder="https://t.me/yourchannel" autocomplete="off" required></div>
    <div class="verify-list" id="verifyList">
@@ -275,6 +283,15 @@ button,input{font:inherit}button{border:0;cursor:pointer}
  </div>
 </div>
 
+<!-- CHANNEL DETAILS MODAL -->
+<div class="modal-bg" id="channelDetailBg" onclick="closeDetailOutside(event)">
+ <div class="modal">
+  <div class="modal-head"><h3>Channel Details</h3><button class="close-modal" onclick="closeChannelDetail()"><i class="fa-solid fa-xmark"></i></button></div>
+  <div id="channelDetailContent"></div>
+ </div>
+</div>
+
+<!-- WITHDRAW MODAL -->
 <div class="modal-bg" id="withdrawBg" onclick="closeWithdrawOutside(event)">
  <div class="modal">
   <div class="modal-head"><h3><i class="fa-solid fa-wallet"></i> Points ထုတ်ယူရန်</h3><button class="close-modal" onclick="closeWithdraw()"><i class="fa-solid fa-xmark"></i></button></div>
@@ -298,21 +315,25 @@ button,input{font:inherit}button{border:0;cursor:pointer}
   </form>
  </div>
 </div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 const tg=window.Telegram?.WebApp;
 const API_URL="https://premium-services.onrender.com";
+
 let accountData={balance:0,channels:[],globalStats:{},completedWithdrawals:0};
 let selectedPayment="";
 let verifiedLink="";
 let channelVerified=false;
 let loadingAccount=false;
+let refreshQueued=false;
 let toastTimer=null;
-let adsLoaded=false;
+let profilePhotoUrl="";
 
 if(tg){
- tg.ready();tg.expand();
+ tg.ready();
+ tg.expand();
  try{tg.setHeaderColor("#f8f8fa");tg.setBackgroundColor("#f8f8fa");}catch(e){}
  refreshTelegramProfile();
 }
@@ -320,43 +341,76 @@ if(tg){
 function refreshTelegramProfile(){
  const user=tg?.initDataUnsafe?.user;
  if(!user)return;
+
  const name=[user.first_name,user.last_name].filter(Boolean).join(" ")||"Telegram User";
  const username=user.username?"@"+user.username:"Username မရှိပါ";
+
  document.getElementById("headerName").textContent=name;
  document.getElementById("headerUsername").textContent=username;
  document.getElementById("telegramName").textContent=name;
  document.getElementById("telegramUsername").textContent=username;
  document.getElementById("telegramId").textContent=user.id||"";
+ document.getElementById("profileDisplayName").textContent=name;
+ document.getElementById("profileDisplayUsername").textContent=username;
+
  if(user.photo_url){
-  const img=document.createElement("img");
-  img.src=user.photo_url;
-  img.alt="Telegram Profile";
-  img.referrerPolicy="no-referrer";
-  img.onerror=()=>{document.getElementById("profileAvatar").innerHTML='<i class="fa-solid fa-user"></i>'};
-  document.getElementById("profileAvatar").replaceChildren(img);
+  profilePhotoUrl=user.photo_url;
+  const url=user.photo_url+(user.photo_url.includes("?")?"&":"?")+"refresh="+Date.now();
+
+  const makeImage=()=>{
+   const img=document.createElement("img");
+   img.src=url;
+   img.alt="Telegram Profile";
+   img.referrerPolicy="no-referrer";
+   img.onerror=()=>{
+    document.getElementById("profileAvatar").innerHTML='<i class="fa-solid fa-user"></i>';
+    document.getElementById("profileAvatarLarge").innerHTML='<i class="fa-solid fa-user"></i>';
+   };
+   return img;
+  };
+
+  document.getElementById("profileAvatar").replaceChildren(makeImage());
+  document.getElementById("profileAvatarLarge").replaceChildren(makeImage());
  }
 }
 
-function authHeaders(){return{"Content-Type":"application/json","x-telegram-init-data":tg?.initData||""};}
+function authHeaders(){
+ return {
+  "Content-Type":"application/json",
+  "x-telegram-init-data":tg?.initData||""
+ };
+}
 
 function goPage(pageId){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(pageId)?.classList.add("active");
- document.querySelectorAll(".nav-item").forEach(item=>item.classList.toggle("active",item.dataset.page===pageId));
+
+ document.querySelectorAll(".nav-item").forEach(item=>{
+  item.classList.toggle("active",item.dataset.page===pageId);
+ });
+
  window.scrollTo({top:0,behavior:"smooth"});
- if(["home","channels","wallet","settings"].includes(pageId))loadAccount();
+
+ if(["home","channels","wallet","settings"].includes(pageId)){
+  loadAccount();
+ }
+
+ if(pageId==="settings")refreshTelegramProfile();
  if(pageId==="ads")loadAds();
 }
 
 function openBot(){
  const url="https://t.me/PreServicesBot";
- if(tg)tg.openTelegramLink(url);else window.open(url,"_blank");
+ if(tg)tg.openTelegramLink(url);
+ else window.open(url,"_blank");
 }
 
 function showToast(message){
  const toast=document.getElementById("toast");
- toast.textContent=message;toast.classList.add("show");
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),3000);
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove("show"),3000);
 }
 
 function toggleEarning(){
@@ -365,18 +419,34 @@ function toggleEarning(){
 }
 
 async function loadAccount(){
- if(loadingAccount)return;
- if(!tg?.initData){document.getElementById("accountStatus").textContent="Telegram App မှ ဝင်ပါ";return;}
+ if(!tg?.initData){
+  document.getElementById("accountStatus").textContent="Telegram App မှ ဝင်ပါ";
+  return;
+ }
+
+ if(loadingAccount){
+  refreshQueued=true;
+  return;
+ }
+
  loadingAccount=true;
+
  try{
-  const response=await fetch(API_URL+"/api/me",{method:"GET",headers:authHeaders()});
+  const response=await fetch(API_URL+"/api/me",{
+   method:"GET",
+   headers:authHeaders()
+  });
+
   const result=await response.json();
   if(!response.ok)throw new Error(result.message||"Account မရရှိပါ");
+
   accountData.balance=Number(result.balance||0);
   accountData.channels=Array.isArray(result.channels)?result.channels:[];
   accountData.globalStats=result.globalStats||{};
   accountData.completedWithdrawals=Number(result.completedWithdrawals||0);
+
   renderAccount();
+
   document.getElementById("accountStatus").textContent="Connected";
   document.getElementById("telegramId").textContent=result.user?.id||"";
   document.getElementById("telegramName").textContent=result.user?.name||"Telegram User";
@@ -384,38 +454,138 @@ async function loadAccount(){
   console.error("Account:",error);
   document.getElementById("accountStatus").textContent="Connection Error";
   showToast(error.message||"Server ချိတ်ဆက်မှု မအောင်မြင်ပါ");
- }finally{loadingAccount=false;}
+ }finally{
+  loadingAccount=false;
+  if(refreshQueued){
+   refreshQueued=false;
+   loadAccount();
+  }
+ }
 }
 
 function renderAccount(){
  const balance=accountData.balance.toLocaleString();
+
  document.getElementById("homeBalance").textContent=balance;
  document.getElementById("walletBalance").textContent=balance;
  document.getElementById("walletInfoBalance").textContent=balance+" Points";
  document.getElementById("withdrawnTotal").textContent=accountData.completedWithdrawals.toLocaleString()+" Ks";
  document.getElementById("withdrawnPoints").textContent=accountData.completedWithdrawals.toLocaleString()+" Points";
+
  const stats=accountData.globalStats||{};
  document.getElementById("globalChannelCount").textContent=Number(stats.channels||0).toLocaleString();
  document.getElementById("acceptedAdCount").textContent=Number(stats.acceptedAds||0).toLocaleString();
  document.getElementById("totalUserCount").textContent=Number(stats.users||0).toLocaleString();
+
  document.getElementById("channelTotal").textContent=accountData.channels.length;
  renderChannelList(accountData.channels);
 }
 
 function escapeText(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
 function renderChannelList(channels){
  const container=document.getElementById("channelList");
+
  if(!channels.length){
-  container.innerHTML=`<div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-tower-broadcast"></i></div><h3>Channel မရှိသေးပါ</h3><p>Public Channel Link ထည့်ပြီး ချိတ်ဆက်နိုင်ပါသည်။</p><button onclick="openConnect()">ချိတ်ဆက်ရန်</button></div>`;
+  container.innerHTML=`
+   <div class="empty-state">
+    <div class="empty-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+    <h3>Channel မရှိသေးပါ</h3>
+    <p>Public Channel Link ထည့်ပြီး ချိတ်ဆက်နိုင်ပါသည်။</p>
+    <button onclick="openConnect()">ချိတ်ဆက်ရန်</button>
+   </div>`;
   return;
  }
+
  container.innerHTML=channels.map(chat=>{
-  const photo=chat.photo_file_id?`<img src="${API_URL}/api/channel-photo/${encodeURIComponent(chat.photo_file_id)}" alt="Channel" onerror="this.style.display='none'">`:`<i class="fa-solid fa-tower-broadcast"></i>`;
-  return `<div class="chat-item"><div class="chat-photo">${photo}</div><div class="chat-info"><strong>${escapeText(chat.title||"Telegram Channel")}</strong><small>${chat.username?"@"+escapeText(chat.username):"ID: "+escapeText(chat.chat_id)}</small></div><span class="chat-status">● Active</span></div>`;
+  const photo=chat.photo_file_id
+   ?`<img src="${API_URL}/api/channel-photo/${encodeURIComponent(chat.photo_file_id)}" alt="Channel" onerror="this.style.display='none'">`
+   :`<i class="fa-solid fa-tower-broadcast"></i>`;
+
+  const count=Number(chat.member_count||0);
+  const eligible=count>=500;
+
+  return `
+   <div class="chat-item" onclick="openChannelDetail('${escapeText(chat.chat_id)}')">
+    <div class="chat-photo">${photo}</div>
+    <div class="chat-info">
+     <strong>${escapeText(chat.title||"Telegram Channel")}</strong>
+     <small>${chat.username?"@"+escapeText(chat.username):"ID: "+escapeText(chat.chat_id)}</small>
+     <div class="eligibility ${eligible?"eligible":"not-eligible"}">
+      <i class="fa-solid ${eligible?"fa-circle-check":"fa-circle-exclamation"}"></i>
+      ${count.toLocaleString()} Subscribers · ${eligible?"Ads Eligible":"Need 500 Subscribers"}
+     </div>
+    </div>
+    <span class="chat-status">● Active</span>
+   </div>`;
  }).join("");
+}
+
+/* CHANNEL DETAILS */
+async function openChannelDetail(chatId){
+ const modal=document.getElementById("channelDetailBg");
+ const content=document.getElementById("channelDetailContent");
+
+ content.innerHTML='<div class="empty-state"><p>Channel အချက်အလက် ရယူနေပါသည်...</p></div>';
+ modal.classList.add("show");
+
+ try{
+  const response=await fetch(API_URL+"/api/channel/"+encodeURIComponent(chatId),{
+   headers:authHeaders()
+  });
+
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||"Channel မရရှိပါ");
+
+  const channel=result.channel;
+  const count=Number(channel.member_count||0);
+  const eligible=count>=500;
+
+  content.innerHTML=`
+   <div style="text-align:center;padding:15px 0">
+    <div class="empty-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+    <h3 style="font-size:16px">${escapeText(channel.title||"Telegram Channel")}</h3>
+    <p style="margin-top:5px">${channel.username?"@"+escapeText(channel.username):""}</p>
+   </div>
+   <div class="info-card">
+    <div class="info-row"><span>Channel ID</span><strong>${escapeText(channel.chat_id)}</strong></div>
+    <div class="info-row"><span>Subscribers</span><strong>${count.toLocaleString()}</strong></div>
+    <div class="info-row"><span>Connection</span><strong style="color:#17a66a">Active</strong></div>
+    <div class="info-row"><span>Ads Eligibility</span><strong style="color:${eligible?"#17a66a":"#d18b25"}">${eligible?"Eligible":"Not Eligible"}</strong></div>
+    <div class="info-row"><span>Requirement</span><strong>500 Subscribers</strong></div>
+   </div>
+   <div class="notice">${eligible?"ဒီ Channel သည် ကြော်ငြာလက်ခံနိုင်ပါသည်။":"Subscribers 500 ပြည့်မှ ကြော်ငြာလက်ခံနိုင်ပါမည်။ Channel ချိတ်ဆက်မှုကို ဆက်လက်ထားရှိနိုင်ပါသည်။"}</div>
+   <button class="modal-main-btn" onclick="refreshChannelDetail('${escapeText(chatId)}')">
+    <i class="fa-solid fa-rotate"></i> Subscriber ပြန်စစ်မည်
+   </button>
+   ${channel.username?`<button class="modal-main-btn" style="background:#eef0f7;color:#5140c4;margin-top:9px" onclick="openTelegramChannel('${escapeText(channel.username)}')">Open Channel</button>`:""}
+  `;
+ }catch(error){
+  content.innerHTML=`<div class="empty-state"><p>${escapeText(error.message)}</p></div>`;
+ }
+}
+
+function openTelegramChannel(username){
+ const url="https://t.me/"+username;
+ if(tg)tg.openTelegramLink(url);
+ else window.open(url,"_blank");
+}
+
+async function refreshChannelDetail(chatId){
+ await loadAccount();
+ await openChannelDetail(chatId);
+}
+
+function closeChannelDetail(){
+ document.getElementById("channelDetailBg").classList.remove("show");
+}
+
+function closeDetailOutside(event){
+ if(event.target.id==="channelDetailBg")closeChannelDetail();
 }
 
 /* CONNECT */
@@ -425,111 +595,244 @@ function openConnect(){
  document.getElementById("connectError").style.display="none";
  document.getElementById("connectBg").classList.add("show");
 }
-function closeConnect(){document.getElementById("connectBg").classList.remove("show");}
-function closeConnectOutside(event){if(event.target.id==="connectBg")closeConnect();}
+
+function closeConnect(){
+ document.getElementById("connectBg").classList.remove("show");
+}
+
+function closeConnectOutside(event){
+ if(event.target.id==="connectBg")closeConnect();
+}
 
 function resetVerification(){
- channelVerified=false;verifiedLink="";
- ["bot","public","owner"].forEach(id=>{
+ channelVerified=false;
+ verifiedLink="";
+
+ ["public","bot","owner"].forEach(id=>{
   const row=document.getElementById("step-"+id);
   row.className="verify-step";
   row.querySelector(".verify-status").textContent="စောင့်ဆိုင်းနေသည်";
-  row.querySelector(".verify-icon").innerHTML=id==="bot"?'<i class="fa-solid fa-robot"></i>':id==="public"?'<i class="fa-solid fa-earth-asia"></i>':'<i class="fa-solid fa-user-shield"></i>';
+
+  row.querySelector(".verify-icon").innerHTML=
+   id==="bot"?'<i class="fa-solid fa-robot"></i>':
+   id==="public"?'<i class="fa-solid fa-earth-asia"></i>':
+   '<i class="fa-solid fa-user-shield"></i>';
  });
+
  const submit=document.getElementById("connectSubmit");
- submit.style.display="block";submit.disabled=false;
+ submit.style.display="block";
+ submit.disabled=false;
  submit.innerHTML='<i class="fa-solid fa-magnifying-glass"></i> စစ်ဆေးမည်';
+
  const confirm=document.getElementById("confirmConnect");
- confirm.style.display="none";confirm.disabled=true;
+ confirm.style.display="none";
+ confirm.disabled=true;
 }
 
 function setStep(id,status){
- const row=document.getElementById("step-"+id);if(!row)return;
+ const row=document.getElementById("step-"+id);
+ if(!row)return;
+
  row.className="verify-step "+status;
+
  const icon=row.querySelector(".verify-icon");
  const label=row.querySelector(".verify-status");
- if(status==="checking"){icon.innerHTML='<i class="fa-solid fa-spinner"></i>';label.textContent="စစ်ဆေးနေသည်";}
- else if(status==="passed"){icon.innerHTML='<i class="fa-solid fa-check"></i>';label.textContent="အောင်မြင်";}
- else if(status==="failed"){icon.innerHTML='<i class="fa-solid fa-xmark"></i>';label.textContent="မအောင်မြင်";}
- else label.textContent="စောင့်ဆိုင်းနေသည်";
+
+ if(status==="checking"){
+  icon.innerHTML='<i class="fa-solid fa-spinner"></i>';
+  label.textContent="စစ်ဆေးနေသည်";
+ }else if(status==="passed"){
+  icon.innerHTML='<i class="fa-solid fa-check"></i>';
+  label.textContent="အောင်မြင်";
+ }else if(status==="failed"){
+  icon.innerHTML='<i class="fa-solid fa-xmark"></i>';
+  label.textContent="မအောင်မြင်";
+ }else{
+  label.textContent="စောင့်ဆိုင်းနေသည်";
+ }
 }
 
 async function submitConnect(event){
  event.preventDefault();
+
  const link=document.getElementById("connectLink").value.trim();
  const button=document.getElementById("connectSubmit");
  const errorBox=document.getElementById("connectError");
- errorBox.style.display="none";resetVerification();
- if(!tg?.initData){errorBox.textContent="Telegram Mini App မှ ဝင်ရောက်ပါ။";errorBox.style.display="block";return;}
- if(!link){errorBox.textContent="Public Channel Link ထည့်ပါ။";errorBox.style.display="block";return;}
- button.disabled=true;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> စစ်ဆေးနေပါသည်...';
+
+ errorBox.style.display="none";
+ resetVerification();
+
+ if(!tg?.initData){
+  errorBox.textContent="Telegram Mini App မှ ဝင်ရောက်ပါ။";
+  errorBox.style.display="block";
+  return;
+ }
+
+ if(!link){
+  errorBox.textContent="Public Channel Link ထည့်ပါ။";
+  errorBox.style.display="block";
+  return;
+ }
+
+ button.disabled=true;
+ button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> စစ်ဆေးနေပါသည်...';
+
  try{
-  const response=await fetch(API_URL+"/api/verify-channel",{method:"POST",headers:authHeaders(),body:JSON.stringify({link})});
+  /* Step 1: Public Channel */
+  setStep("public","checking");
+
+  const response=await fetch(API_URL+"/api/verify-channel",{
+   method:"POST",
+   headers:authHeaders(),
+   body:JSON.stringify({link})
+  });
+
   const result=await response.json();
-  if(Array.isArray(result.checks)){
-   result.checks.forEach(check=>{if(["public","bot","owner"].includes(check.id))setStep(check.id,check.status==="passed"?"passed":"failed");});
+
+  if(!response.ok||!result.success){
+   const failed=result.checks?.find(c=>c.status==="failed");
+   if(failed&&["public","bot","owner"].includes(failed.id)){
+    setStep(failed.id,"failed");
+   }else{
+    setStep("public","failed");
+   }
+
+   throw new Error(result.message||"Channel စစ်ဆေးမှု မအောင်မြင်ပါ။");
   }
-  if(!response.ok||!result.success)throw new Error(result.message||"Channel စစ်ဆေးမှု မအောင်မြင်ပါ။");
-  channelVerified=true;verifiedLink=link;
+
+  /* Backend checkChannel runs these checks in this exact order:
+     public -> bot admin -> user admin.
+     Display each successful check in sequence. */
+  const checks=result.checks||[];
+
+  for(const id of ["public","bot","owner"]){
+   setStep(id,"checking");
+   const check=checks.find(c=>c.id===id);
+
+   if(!check||check.status!=="passed"){
+    setStep(id,"failed");
+    throw new Error(result.message||"Channel စစ်ဆေးမှု မအောင်မြင်ပါ။");
+   }
+
+   setStep(id,"passed");
+  }
+
+  channelVerified=true;
+  verifiedLink=link;
+
   button.style.display="none";
+
   const confirm=document.getElementById("confirmConnect");
-  confirm.style.display="block";confirm.disabled=false;
+  confirm.style.display="block";
+  confirm.disabled=false;
+
   showToast("စစ်ဆေးမှုအားလုံး အောင်မြင်ပါပြီ။");
  }catch(error){
-  errorBox.textContent=error.message||"Server Error";errorBox.style.display="block";
-  button.disabled=false;button.innerHTML='<i class="fa-solid fa-rotate-right"></i> ပြန်စစ်ဆေးမည်';
+  errorBox.textContent=error.message||"Server Error";
+  errorBox.style.display="block";
+  button.disabled=false;
+  button.innerHTML='<i class="fa-solid fa-rotate-right"></i> ပြန်စစ်ဆေးမည်';
  }
 }
 
 async function confirmChannelConnect(){
  if(!channelVerified||!verifiedLink)return;
+
  const button=document.getElementById("confirmConnect");
  const errorBox=document.getElementById("connectError");
- button.disabled=true;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> ချိတ်ဆက်နေပါသည်...';
+
+ button.disabled=true;
+ button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> ချိတ်ဆက်နေပါသည်...';
  errorBox.style.display="none";
+
  try{
-  const response=await fetch(API_URL+"/api/connect",{method:"POST",headers:authHeaders(),body:JSON.stringify({link:verifiedLink})});
+  const response=await fetch(API_URL+"/api/connect",{
+   method:"POST",
+   headers:authHeaders(),
+   body:JSON.stringify({link:verifiedLink})
+  });
+
   const result=await response.json();
-  if(!response.ok||!result.success)throw new Error(result.message||"ချိတ်ဆက်မှု မအောင်မြင်ပါ။");
-  closeConnect();showToast(result.message||"Channel ချိတ်ဆက်မှု အောင်မြင်ပါပြီ။");
-  await loadAccount();goPage("channels");
+
+  if(!response.ok||!result.success){
+   throw new Error(result.message||"ချိတ်ဆက်မှု မအောင်မြင်ပါ။");
+  }
+
+  closeConnect();
+  showToast(result.message||"Channel ချိတ်ဆက်မှု အောင်မြင်ပါပြီ။");
+
+  await loadAccount();
+  goPage("channels");
  }catch(error){
-  errorBox.textContent=error.message||"Server Error";errorBox.style.display="block";
- }finally{button.disabled=false;button.innerHTML='<i class="fa-solid fa-link"></i> Channel ချိတ်ဆက်မည်';}
+  errorBox.textContent=error.message||"Server Error";
+  errorBox.style.display="block";
+ }finally{
+  button.disabled=false;
+  button.innerHTML='<i class="fa-solid fa-link"></i> Channel ချိတ်ဆက်မည်';
+ }
 }
 
 /* ADS */
 async function loadAds(){
  if(!tg?.initData){
-  document.getElementById("availableAdsList").innerHTML='<div class="empty-state"><h3>Telegram App မှ ဝင်ပါ</h3></div>';return;
+  document.getElementById("availableAdsList").innerHTML=
+   '<div class="empty-state"><h3>Telegram App မှ ဝင်ပါ</h3></div>';
+  return;
  }
- document.getElementById("availableAdsList").innerHTML='<div class="empty-state"><p>ကြော်ငြာများ ရှာဖွေနေပါသည်...</p></div>';
+
+ document.getElementById("availableAdsList").innerHTML=
+  '<div class="empty-state"><p>ကြော်ငြာများ ရှာဖွေနေပါသည်...</p></div>';
+
  try{
   const response=await fetch(API_URL+"/api/ads",{headers:authHeaders()});
   const result=await response.json();
+
   if(!response.ok)throw new Error(result.message||"Ads မရရှိပါ");
+
   const ads=result.ads||[];
   const accepted=result.acceptedAds||[];
+
   document.getElementById("availableAdCount").textContent=ads.length;
   document.getElementById("completedAdCount").textContent=accepted.length;
+
   const available=document.getElementById("availableAdsList");
+
   if(!ads.length){
-   available.innerHTML='<div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-bullhorn"></i></div><h3>ကြော်ငြာ မရှိသေးပါ</h3><p>ကြော်ငြာအသစ်များ ရရှိလာပါက ဒီနေရာတွင် ပြသပါမည်။</p></div>';
+   available.innerHTML=`
+    <div class="empty-state">
+     <div class="empty-icon"><i class="fa-solid fa-bullhorn"></i></div>
+     <h3>ကြော်ငြာ မရှိသေးပါ</h3>
+     <p>ကြော်ငြာအသစ်များ ရရှိလာပါက ဒီနေရာတွင် ပြသပါမည်။</p>
+    </div>`;
   }else{
-   available.innerHTML=ads.map(ad=>`
-    <div class="ad-card">
-     <h3>${escapeText(ad.title)}</h3>
-     <p>${escapeText(ad.message)}</p>
-     ${ad.url?`<div class="ad-meta">${escapeText(ad.url)}</div>`:""}
-     <div class="form-group"><label>တင်မည့် Channel</label>
-      <select class="form-control" id="ad-channel-${Number(ad.id)}">
-       ${(accountData.channels||[]).map(c=>`<option value="${escapeText(c.chat_id)}">${escapeText(c.title)}</option>`).join("")}
-      </select>
-     </div>
-     <button class="ad-btn" onclick="acceptAd(${Number(ad.id)},this)">Channel တွင် ကြော်ငြာတင်မည်</button>
-    </div>`).join("");
+   available.innerHTML=ads.map(ad=>{
+    const eligibleChannels=(accountData.channels||[]).filter(c=>Number(c.member_count||0)>=500);
+
+    return `
+     <div class="ad-card">
+      <h3>${escapeText(ad.title)}</h3>
+      <p>${escapeText(ad.message)}</p>
+      ${ad.url?`<div class="ad-meta">${escapeText(ad.url)}</div>`:""}
+      <div class="form-group">
+       <label>တင်မည့် Channel</label>
+       <select class="form-control" id="ad-channel-${Number(ad.id)}">
+        <option value="">Channel ရွေးချယ်ပါ</option>
+        ${eligibleChannels.map(c=>`
+         <option value="${escapeText(c.chat_id)}">
+          ${escapeText(c.title)} (${Number(c.member_count||0).toLocaleString()} Subscribers)
+         </option>
+        `).join("")}
+       </select>
+      </div>
+      ${eligibleChannels.length
+       ?`<button class="ad-btn" onclick="acceptAd(${Number(ad.id)},this)">Channel တွင် ကြော်ငြာတင်မည်</button>`
+       :`<div class="notice">ကြော်ငြာလက်ခံရန် Subscribers 500 ပြည့်သော Channel လိုအပ်ပါသည်။</div>`}
+     </div>`;
+   }).join("");
   }
+
   const acceptedBox=document.getElementById("acceptedAdsList");
+
   if(!accepted.length){
    acceptedBox.innerHTML='<div class="empty-state"><p>လက်ခံထားသော ကြော်ငြာ မရှိသေးပါ။</p></div>';
   }else{
@@ -537,83 +840,159 @@ async function loadAds(){
     <div class="ad-card">
      <h3>${escapeText(item.title||"Accepted Ad")}</h3>
      <p>${escapeText(item.message||"")}</p>
-     <div class="ad-meta">Views: ${Number(item.views||0).toLocaleString()} · Reward: ${Number(item.reward||0)} Points · Status: ${escapeText(item.status||"ACTIVE")}</div>
+     <div class="ad-meta">
+      Views: ${Number(item.views||0).toLocaleString()} ·
+      Reward: ${Number(item.reward||0)} Points ·
+      Status: ${escapeText(item.status||"ACTIVE")}
+     </div>
      <div class="ad-meta">Channel ID: ${escapeText(item.channel_id||"")}</div>
-    </div>`).join("");
+    </div>
+   `).join("");
   }
  }catch(error){
-  document.getElementById("availableAdsList").innerHTML=`<div class="empty-state"><p>${escapeText(error.message)}</p></div>`;
+  document.getElementById("availableAdsList").innerHTML=
+   `<div class="empty-state"><p>${escapeText(error.message)}</p></div>`;
  }
 }
 
 async function acceptAd(adId,button){
  const select=document.getElementById("ad-channel-"+adId);
- if(!select||!select.value){showToast("အရင်ဆုံး Channel ချိတ်ဆက်ပါ။");return;}
- button.disabled=true;button.textContent="တင်နေပါသည်...";
+
+ if(!select||!select.value){
+  showToast("အရင်ဆုံး Channel ရွေးချယ်ပါ။");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="တင်နေပါသည်...";
+
  try{
-  const response=await fetch(API_URL+"/api/ads/accept",{method:"POST",headers:authHeaders(),body:JSON.stringify({adId,channelId:select.value})});
+  const response=await fetch(API_URL+"/api/ads/accept",{
+   method:"POST",
+   headers:authHeaders(),
+   body:JSON.stringify({adId,channelId:select.value})
+  });
+
   const result=await response.json();
   if(!response.ok||!result.success)throw new Error(result.message||"ကြော်ငြာတင်၍ မရပါ။");
+
   showToast(result.message||"ကြော်ငြာတင်ပြီးပါပြီ။");
-  await loadAds();await loadAccount();
- }catch(error){showToast(error.message||"Error");button.disabled=false;button.textContent="ပြန်ကြိုးစားမည်";}
+  await loadAds();
+  await loadAccount();
+ }catch(error){
+  showToast(error.message||"Error");
+  button.disabled=false;
+  button.textContent="ပြန်ကြိုးစားမည်";
+ }
 }
 
 /* WITHDRAWAL */
-function togglePaymentOptions(){document.getElementById("paymentOptions").classList.toggle("show");}
+function togglePaymentOptions(){
+ document.getElementById("paymentOptions").classList.toggle("show");
+}
+
 function choosePayment(method,button){
  selectedPayment=method;
- document.getElementById("paymentLabel").textContent=method==="KPay"?"K Pay":"Wave Pay";
+
+ document.getElementById("paymentLabel").textContent=
+  method==="KPay"?"K Pay":"Wave Pay";
+
  document.getElementById("paymentOptions").classList.remove("show");
  document.getElementById("paymentDetails").style.display="block";
+
  document.querySelectorAll(".payment-option").forEach(item=>item.classList.remove("active"));
  button.classList.add("active");
 }
+
 function showWithdrawForm(){
  document.getElementById("withdrawError").style.display="none";
  document.getElementById("withdrawBg").classList.add("show");
 }
-function closeWithdraw(){document.getElementById("withdrawBg").classList.remove("show");}
-function closeWithdrawOutside(event){if(event.target.id==="withdrawBg")closeWithdraw();}
-function showWithdrawError(message){
- const error=document.getElementById("withdrawError");error.textContent=message;error.style.display="block";
+
+function closeWithdraw(){
+ document.getElementById("withdrawBg").classList.remove("show");
 }
+
+function closeWithdrawOutside(event){
+ if(event.target.id==="withdrawBg")closeWithdraw();
+}
+
+function showWithdrawError(message){
+ const error=document.getElementById("withdrawError");
+ error.textContent=message;
+ error.style.display="block";
+}
+
 async function submitWithdraw(event){
  event.preventDefault();
+
  const amount=Number(document.getElementById("withdrawAmount").value);
  const name=document.getElementById("accountName").value.trim();
  const number=document.getElementById("accountNumber").value.trim();
  const button=document.getElementById("withdrawSubmit");
+
  document.getElementById("withdrawError").style.display="none";
+
  if(!tg?.initData)return showWithdrawError("Telegram Mini App မှ ဝင်ရောက်ပါ။");
  if(!Number.isSafeInteger(amount)||amount<500)return showWithdrawError("အနည်းဆုံး 500 Points ထုတ်ယူနိုင်ပါသည်။");
  if(amount>accountData.balance)return showWithdrawError("Wallet လက်ကျန် Points မလုံလောက်ပါ။");
  if(!selectedPayment||!name||!number)return showWithdrawError("ငွေလက်ခံမည့်နည်းလမ်းနှင့် အချက်အလက်များ ဖြည့်ပါ။");
- button.disabled=true;button.textContent="ပို့နေပါသည်...";
+
+ button.disabled=true;
+ button.textContent="ပို့နေပါသည်...";
+
  try{
-  const response=await fetch(API_URL+"/api/withdraw",{method:"POST",headers:authHeaders(),body:JSON.stringify({amount,method:selectedPayment,accountName:name,accountNumber:number})});
+  const response=await fetch(API_URL+"/api/withdraw",{
+   method:"POST",
+   headers:authHeaders(),
+   body:JSON.stringify({
+    amount,
+    method:selectedPayment,
+    accountName:name,
+    accountNumber:number
+   })
+  });
+
   const result=await response.json();
   if(!response.ok)throw new Error(result.message||"Request မအောင်မြင်ပါ");
+
   accountData.balance=Number(result.balance??accountData.balance-amount);
-  renderAccount();closeWithdraw();
+  renderAccount();
+  closeWithdraw();
+
   showToast("Withdrawal Request ပို့ပြီးပါပြီ။ #"+result.requestId);
+
   document.getElementById("withdrawForm").reset();
   selectedPayment="";
   document.getElementById("paymentLabel").textContent="ရွေးချယ်ပါ";
   document.getElementById("paymentDetails").style.display="none";
+  document.getElementById("paymentOptions").classList.remove("show");
+
   document.querySelectorAll(".payment-option").forEach(item=>item.classList.remove("active"));
- }catch(error){showWithdrawError(error.message||"Server Error");}
- finally{button.disabled=false;button.textContent="ငွေထုတ်ရန် တောင်းဆိုမည်";}
+ }catch(error){
+  showWithdrawError(error.message||"Server Error");
+ }finally{
+  button.disabled=false;
+  button.textContent="ငွေထုတ်ရန် တောင်းဆိုမည်";
+ }
 }
 
 /* START */
 document.addEventListener("DOMContentLoaded",()=>{
  refreshTelegramProfile();
- if(tg?.initData)loadAccount();
- else document.getElementById("accountStatus").textContent="Telegram App မှ ဝင်ပါ";
+
+ if(tg?.initData){
+  loadAccount();
+ }else{
+  document.getElementById("accountStatus").textContent="Telegram App မှ ဝင်ပါ";
+ }
 });
+
 document.addEventListener("visibilitychange",()=>{
- if(!document.hidden){refreshTelegramProfile();loadAccount();}
+ if(!document.hidden){
+  refreshTelegramProfile();
+  loadAccount();
+ }
 });
 </script>
 </body>
