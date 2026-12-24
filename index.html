@@ -154,7 +154,6 @@ button:active,.service-card:active,.image-card:active,.wallet-card:active{transf
 <!-- HOME -->
 <main id="home" class="page active">
 
- <!-- WALLET FIRST -->
  <div class="section-heading" style="margin-top:0">
   <h2>My Wallet</h2><span>Account Balance</span>
  </div>
@@ -385,16 +384,19 @@ button:active,.service-card:active,.image-card:active,.wallet-card:active{transf
 <script>
 /* TELEGRAM MINI APP */
 const tg = window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
+if(tg){
+ tg.ready();
+ tg.expand();
+}
 
 /*
-  BACKEND CONFIGURATION NOTES
-  User Records Group ID: -1005875673443
-  Withdrawal Group ID:   -1005706065061
+ BACKEND CONFIGURATION
+ User Records Group: -1005875673443
+ Withdrawal Group:   -1005706065061
 
-  These IDs belong in the secure backend configuration.
-  Never place Telegram Bot Token in this frontend file.
-  Do not send wallet requests directly from browser to Telegram.
+ IMPORTANT:
+ These group IDs belong in backend environment variables.
+ Never put the Telegram Bot Token in this frontend.
 */
 
 /* DEMO ACCOUNT DATA */
@@ -406,10 +408,12 @@ const accountData = {
 
 function goPage(pageId){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
  const target=document.getElementById(pageId);
  if(target)target.classList.add('active');
 
  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+
  const nav=document.querySelector('.nav-item[data-page="'+pageId+'"]');
  if(nav)nav.classList.add('active');
 
@@ -418,6 +422,7 @@ function goPage(pageId){
 
 function openBot(){
  const url='https://t.me/PreServicesBot';
+
  if(tg)tg.openTelegramLink(url);
  else window.open(url,'_blank');
 }
@@ -428,21 +433,35 @@ function showModal(title,message){
  document.getElementById('modalText').textContent=message;
  document.getElementById('modalBg').classList.add('show');
 }
-function closeModal(){document.getElementById('modalBg').classList.remove('show');}
-function closeModalOutside(e){if(e.target.id==='modalBg')closeModal();}
+
+function closeModal(){
+ document.getElementById('modalBg').classList.remove('show');
+}
+
+function closeModalOutside(e){
+ if(e.target.id==='modalBg')closeModal();
+}
 
 function showAbout(){
- showModal('PREMIUM SERVICES','PREMIUM SERVICES သည် Telegram Channel နှင့် Group များကို ချိတ်ဆက်စီမံခန့်ခွဲနိုင်ရန်နှင့် Advertising Services များအတွက် တည်ဆောက်ထားသော Platform ဖြစ်ပါသည်။');
+ showModal(
+  'PREMIUM SERVICES',
+  'PREMIUM SERVICES သည် Telegram Channel နှင့် Group များကို ချိတ်ဆက်စီမံခန့်ခွဲနိုင်ရန်နှင့် Advertising Services များအတွက် တည်ဆောက်ထားသော Platform ဖြစ်ပါသည်။'
+ );
 }
 
 /* WITHDRAW FORM */
 function showWithdrawForm(){
- document.getElementById('withdrawError').style.display='none';
+ const error=document.getElementById('withdrawError');
+ error.style.display='none';
+ error.textContent='';
+
  document.getElementById('withdrawBg').classList.add('show');
 }
+
 function closeWithdraw(){
  document.getElementById('withdrawBg').classList.remove('show');
 }
+
 function closeWithdrawOutside(e){
  if(e.target.id==='withdrawBg')closeWithdraw();
 }
@@ -457,8 +476,9 @@ function submitWithdraw(event){
  const error=document.getElementById('withdrawError');
 
  error.style.display='none';
+ error.textContent='';
 
- if(!Number.isFinite(amount)||amount<500){
+ if(!Number.isSafeInteger(amount)||amount<500){
   error.textContent='အနည်းဆုံး 500 Ks ထုတ်ယူနိုင်ပါသည်။';
   error.style.display='block';
   return;
@@ -477,46 +497,57 @@ function submitWithdraw(event){
  }
 
  /*
-   REAL BACKEND INTEGRATION REQUIRED:
-   1. Verify Telegram WebApp initData on server.
-   2. Authenticate user from verified Telegram identity.
-   3. Validate available balance on server.
-   4. Create a unique withdrawal request.
-   5. Reserve the requested amount atomically.
-   6. Send request to Withdrawal Group using bot.
-   7. Store group message_id and user ID in database.
-   8. Admin marks success or enters failure reason.
-   9. Bot notifies the user and updates wallet ledger.
+ REAL BACKEND INTEGRATION REQUIRED:
 
-   This demo intentionally does not create a real request
-   or claim that money has been transferred.
+ 1. Verify Telegram WebApp initData on server.
+ 2. Authenticate user from verified Telegram identity.
+ 3. Validate available balance on server.
+ 4. Create a unique withdrawal request.
+ 5. Reserve requested amount atomically.
+ 6. Send request to Withdrawal Group using bot.
+ 7. Store group message_id and user ID in database.
+ 8. Admin marks success or enters failure reason.
+ 9. Bot notifies user and updates wallet ledger.
+
+ This frontend intentionally does not create a real
+ request or claim that money has been transferred.
  */
+
+ closeWithdraw();
 
  showModal(
   'Backend မချိတ်ဆက်ရသေးပါ',
   'ငွေထုတ်တောင်းဆိုမှု Form ကို ဖြည့်သွင်းပြီးပါပြီ။ သို့သော် လက်ရှိ Website သည် Demo ဖြစ်သောကြောင့် Telegram Admin Group သို့ Request မပို့ရသေးပါ။ Backend ချိတ်ဆက်ပြီးမှသာ တကယ်အသုံးပြုနိုင်ပါမည်။'
  );
- closeWithdraw();
 }
 
 /* TOAST */
 let toastTimer;
+
 function showToast(message){
  const toast=document.getElementById('toast');
+
  toast.textContent=message;
  toast.classList.add('show');
+
  clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>toast.classList.remove('show'),2500);
+
+ toastTimer=setTimeout(()=>{
+  toast.classList.remove('show');
+ },2500);
 }
 
 /* DASHBOARD */
 function loadDashboard(){
  const balance=accountData.balance;
+
  document.getElementById('homeBalance').textContent=balance.toLocaleString();
  document.getElementById('walletBalance').textContent=balance.toLocaleString();
  document.getElementById('walletInfoBalance').textContent=balance.toLocaleString()+' Ks';
+
  document.getElementById('channelCount').textContent=accountData.channels;
  document.getElementById('groupCount').textContent=accountData.groups;
+
  document.getElementById('channelTotal').textContent=accountData.channels+' Channels';
  document.getElementById('groupTotal').textContent=accountData.groups+' Groups';
 }
