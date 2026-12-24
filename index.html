@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -5,98 +6,342 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#f8f8fa">
 <title>PREMIUM SERVICES</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
 :root{
- --bg:#f8f8fa;--card:#fff;--text:#191923;--muted:#858591;
- --accent:#7557ef;--border:#eeeef3;--shadow:0 4px 16px #0000000c;
+ --bg:#f8f8fa;
+ --card:#fff;
+ --text:#191923;
+ --muted:#858591;
+ --accent:#7557ef;
+ --border:#eeeef3;
+ --shadow:0 4px 16px #0000000c;
+ --transition:all .3s cubic-bezier(.4,0,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Inter,'Noto Sans Myanmar',sans-serif;background:var(--bg);color:var(--text);padding:16px 16px 105px;overflow-x:hidden}
-button,input{font:inherit}button{border:0;cursor:pointer}
+body{
+ font-family:Inter,'Noto Sans Myanmar',sans-serif;
+ background:var(--bg);color:var(--text);
+ padding:16px 16px 115px;overflow-x:hidden;
+}
+button,input{font:inherit}
+button{border:0;cursor:pointer}
 .app{max-width:520px;margin:auto}
-.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.header-left{display:flex;align-items:center;gap:10px}
-.avatar{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8469ff,#5141d9);display:grid;place-items:center;color:white}
+
+/* HEADER */
+
+.header{
+ display:flex;justify-content:space-between;align-items:center;
+ margin-bottom:20px;gap:10px;
+ opacity:0;transform:translateY(20px);
+ animation:fadeInUp .6s ease .05s forwards;
+}
+.header-left{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{
+ width:43px;height:43px;flex-shrink:0;border-radius:15px;
+ background:linear-gradient(135deg,#8469ff,#5141d9);
+ display:grid;place-items:center;color:#fff;
+ overflow:hidden;box-shadow:var(--shadow);
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
 .header-title{font-size:14px;font-weight:900}
 .header-sub{font-size:9px;color:var(--muted);margin-top:3px;letter-spacing:1px}
-.header-btn{width:40px;height:40px;border-radius:14px;background:white;color:#666;box-shadow:var(--shadow)}
-.page{display:none}.page.active{display:block;animation:enter .25s ease}
-@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.section-heading{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 13px}
+.header-actions{display:flex;gap:7px}
+.header-btn{
+ width:40px;height:40px;border-radius:14px;background:white;
+ color:#666;box-shadow:var(--shadow);position:relative;
+ display:grid;place-items:center;transition:var(--transition);
+}
+.header-btn:active{transform:scale(.92)}
+.online-dot{
+ position:absolute;right:4px;top:4px;width:8px;height:8px;
+ background:#20c77a;border:2px solid white;border-radius:50%;
+}
+
+/* PAGE ANIMATIONS */
+
+.page{display:none}
+.page.active{display:block;animation:pageEnter .45s ease both}
+@keyframes pageEnter{
+ from{opacity:0;transform:translateY(16px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeInUp{
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes pulse{
+ 0%,100%{opacity:1;transform:scale(1)}
+ 50%{opacity:.4;transform:scale(.78)}
+}
+@keyframes floatGlow{
+ 0%,100%{transform:translate(0,0)}
+ 50%{transform:translate(10px,-8px)}
+}
+@keyframes navFadeSlideUp{
+ 0%{opacity:0;transform:translate(-50%,85px)}
+ 100%{opacity:1;transform:translate(-50%,0)}
+}
+@keyframes cardReveal{
+ from{opacity:0;transform:translateY(18px) scale(.98)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* HEADINGS */
+
+.section-heading{
+ display:flex;justify-content:space-between;align-items:center;
+ margin:22px 2px 13px;
+}
 .section-heading h2{font-size:13px;font-weight:900}
 .section-heading span{font-size:10px;color:var(--muted)}
-.wallet-card{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;min-height:180px;padding:21px;color:white;background:#242033;box-shadow:0 9px 25px #5141d922}
-.wallet-card:before{content:"";position:absolute;inset:0;z-index:-2;background:url('https://files.catbox.moe/b66gyb.jpg') center/cover}
-.wallet-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#2a1d8355,#19163035,#0a0a203d)}
+.page-title{
+ padding:10px 2px 18px;
+ opacity:0;animation:fadeInUp .5s ease .04s forwards;
+}
+.page-title h1{font-size:22px;font-weight:900}
+.page-title p{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.8}
+
+/* WALLET */
+
+.wallet-card{
+ position:relative;overflow:hidden;isolation:isolate;
+ border-radius:26px;min-height:180px;padding:21px;color:white;
+ background:#242033;box-shadow:0 9px 25px #5141d922;
+ animation:cardReveal .6s ease .1s both;
+}
+.wallet-card:before{
+ content:"";position:absolute;inset:0;z-index:-2;
+ background:url('https://files.catbox.moe/b66gyb.jpg') center/cover;
+ transition:transform .5s;
+}
+.wallet-card:after{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(110deg,#2a1d8355,#19163055,#0a0a205d);
+}
+.wallet-card:active:before{transform:scale(1.04)}
 .wallet-top{display:flex;justify-content:space-between;align-items:center}
 .wallet-label{font-size:10px;font-weight:800;letter-spacing:1px;color:#ffffffdf}
-.wallet-symbol{width:38px;height:38px;border-radius:13px;background:#ffffff25;border:1px solid #ffffff55;display:grid;place-items:center}
+.wallet-symbol{
+ width:38px;height:38px;border-radius:13px;background:#ffffff25;
+ border:1px solid #ffffff55;display:grid;place-items:center;
+}
 .wallet-number{font-size:32px;font-weight:900;margin-top:18px}
 .wallet-number small{font-size:13px;color:#ffffffd5}
 .wallet-bottom{display:flex;gap:9px;margin-top:17px}
-.wallet-action{flex:1;padding:12px;border-radius:13px;background:#ffffffed;color:#5140c4;font-size:11px;font-weight:900}
-.page-title{padding:10px 2px 18px}
-.page-title h1{font-size:22px;font-weight:900}
-.page-title p{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.8}
-.info-card,.stat-card,.connect-banner,.empty-state{background:white;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
+.wallet-action{
+ flex:1;padding:12px;border-radius:13px;background:#ffffffed;
+ color:#5140c4;font-size:11px;font-weight:900;
+ transition:var(--transition);
+}
+.wallet-action:active{transform:scale(.95)}
+
+/* CARDS */
+
+.info-card,.stat-card,.connect-banner,.empty-state{
+ background:white;border:1px solid var(--border);
+ border-radius:20px;box-shadow:var(--shadow);
+}
 .info-card{padding:15px}
-.info-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--border);font-size:10px}
+.info-row{
+ display:flex;justify-content:space-between;gap:10px;
+ padding:13px 0;border-bottom:1px solid var(--border);
+ font-size:10px;
+}
 .info-row:last-child{border:0}
-.info-row span{color:var(--muted)}.info-row strong{text-align:right;overflow-wrap:anywhere}
+.info-row span{color:var(--muted)}
+.info-row strong{text-align:right;overflow-wrap:anywhere}
+
 .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat-card{padding:15px}
-.stat-icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
-.purple{background:#eee9ff;color:#7957ef}.green{background:#e5f9f0;color:#20b77a}.orange{background:#fff1e4;color:#f39a45}.blue{background:#e7f2ff;color:#4b91e8}
+.stat-card{
+ padding:15px;animation:cardReveal .55s ease both;
+ transition:var(--transition);
+}
+.stat-card:active,.service-card:active{transform:scale(.97)}
+.stat-icon{
+ width:36px;height:36px;border-radius:12px;
+ display:grid;place-items:center;
+}
+.purple{background:#eee9ff;color:#7957ef}
+.green{background:#e5f9f0;color:#20b77a}
+.orange{background:#fff1e4;color:#f39a45}
+.blue{background:#e7f2ff;color:#4b91e8}
 .stat-value{font-size:19px;font-weight:900;margin-top:12px}
 .stat-label{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.6}
+
 .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.service-card{background:white;border:1px solid var(--border);border-radius:19px;min-height:110px;padding:14px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:var(--shadow);color:var(--text)}
-.service-card .icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:18px}
-.service-card .label{font-size:9px;font-weight:800;color:var(--muted);text-align:center;line-height:1.6}
-.connect-banner{padding:15px;display:flex;align-items:center;gap:12px;margin-bottom:11px}
-.connect-symbol{width:43px;height:43px;border-radius:14px;background:#e8f4ff;color:#2996e8;display:grid;place-items:center;font-size:19px}
+.service-card{
+ background:white;border:1px solid var(--border);border-radius:19px;
+ min-height:110px;padding:14px 5px;display:flex;
+ flex-direction:column;align-items:center;justify-content:center;
+ gap:9px;box-shadow:var(--shadow);color:var(--text);
+ transition:var(--transition);
+}
+.service-card .icon{
+ width:42px;height:42px;border-radius:14px;
+ display:grid;place-items:center;font-size:18px;
+}
+.service-card .label{
+ font-size:9px;font-weight:800;color:var(--muted);
+ text-align:center;line-height:1.6;
+}
+
+/* CONNECT */
+
+.connect-banner{
+ padding:15px;display:flex;align-items:center;
+ gap:12px;margin-bottom:11px;
+ animation:cardReveal .5s ease both;
+}
+.connect-symbol{
+ width:43px;height:43px;flex-shrink:0;border-radius:14px;
+ background:#e8f4ff;color:#2996e8;display:grid;
+ place-items:center;font-size:19px;
+}
 .connect-info{flex:1;min-width:0}
 .connect-info h3{font-size:11px;font-weight:900}
 .connect-info p{font-size:9px;color:var(--muted);margin-top:5px;line-height:1.6}
-.small-btn{background:var(--accent);color:white;padding:10px 13px;border-radius:11px;font-size:10px;font-weight:900;white-space:nowrap}
+.small-btn{
+ background:var(--accent);color:white;padding:10px 13px;
+ border-radius:11px;font-size:10px;font-weight:900;
+ white-space:nowrap;transition:var(--transition);
+}
+.small-btn:active{transform:scale(.94)}
+
+.notice{
+ padding:13px;background:#fff8e9;border:1px solid #ffedc6;
+ color:#96712d;border-radius:14px;font-size:10px;
+ line-height:1.9;margin-top:14px;
+}
+.chat-item{
+ background:white;border:1px solid var(--border);
+ border-radius:16px;padding:13px;margin-bottom:9px;
+ display:flex;align-items:center;gap:11px;
+ animation:cardReveal .4s ease both;
+}
+.chat-icon{
+ width:38px;height:38px;border-radius:12px;
+ background:#eee9ff;color:var(--accent);
+ display:grid;place-items:center;flex-shrink:0;
+}
+.chat-info{flex:1;min-width:0}
+.chat-info strong{font-size:11px;display:block;overflow-wrap:anywhere}
+.chat-info small{font-size:9px;color:var(--muted);display:block;margin-top:4px;overflow-wrap:anywhere}
+.chat-status{font-size:9px;color:#19a66a;font-weight:800;white-space:nowrap}
+
+/* EMPTY */
+
 .empty-state{padding:30px 17px;text-align:center}
-.empty-icon{width:60px;height:60px;border-radius:20px;background:#eee9ff;color:var(--accent);display:grid;place-items:center;margin:0 auto 13px;font-size:24px}
+.empty-icon{
+ width:60px;height:60px;border-radius:20px;
+ background:#eee9ff;color:var(--accent);
+ display:grid;place-items:center;margin:0 auto 13px;font-size:24px;
+}
 .empty-state h3{font-size:13px}
 .empty-state p{font-size:10px;color:var(--muted);line-height:1.8;margin-top:8px}
-.empty-state button{background:var(--accent);color:white;padding:11px 17px;border-radius:12px;font-size:10px;font-weight:900;margin-top:15px}
-.notice{padding:13px;background:#fff8e9;border:1px solid #ffedc6;color:#96712d;border-radius:14px;font-size:10px;line-height:1.9;margin-top:14px}
-.chat-item{background:white;border:1px solid var(--border);border-radius:16px;padding:13px;margin-bottom:9px;display:flex;align-items:center;gap:11px}
-.chat-icon{width:38px;height:38px;border-radius:12px;background:#eee9ff;color:var(--accent);display:grid;place-items:center}
-.chat-info{flex:1;min-width:0}.chat-info strong{font-size:11px;display:block;overflow-wrap:anywhere}
-.chat-info small{font-size:9px;color:var(--muted);display:block;margin-top:4px;overflow-wrap:anywhere}
-.chat-status{font-size:9px;color:#19a66a;font-weight:800}
-.bottom-nav{position:fixed;z-index:100;bottom:17px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:520px;background:#fffffff0;backdrop-filter:blur(20px);border:1px solid #e9e9ee;border-radius:30px;display:flex;justify-content:space-around;padding:7px 3px;box-shadow:0 10px 35px #00000018}
-.nav-item{flex:1;background:transparent;color:#999;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0;font-size:9px;font-weight:700}
-.nav-item i{font-size:17px}.nav-item.active{color:var(--accent);font-weight:900}
-.modal-bg{position:fixed;z-index:200;inset:0;background:#17132699;display:none;align-items:flex-end;justify-content:center;padding:14px}
-.modal-bg.show{display:flex}
-.modal{width:100%;max-width:490px;max-height:88vh;overflow-y:auto;background:white;border-radius:24px;padding:21px;animation:enter .25s}
+.empty-state button{
+ background:var(--accent);color:white;padding:11px 17px;
+ border-radius:12px;font-size:10px;font-weight:900;margin-top:15px;
+}
+
+/* GLASS BOTTOM NAV */
+
+.bottom-nav{
+ position:fixed;z-index:100;bottom:17px;left:50%;
+ transform:translateX(-50%);
+ width:calc(100% - 32px);max-width:520px;
+ background:rgba(245,245,250,.78);
+ -webkit-backdrop-filter:blur(25px);
+ backdrop-filter:blur(25px);
+ border:1px solid rgba(255,255,255,.85);
+ border-radius:32px;display:flex;justify-content:space-around;
+ padding:7px 3px;
+ box-shadow:0 12px 40px rgba(0,0,0,.13);
+ opacity:0;
+ animation:navFadeSlideUp .75s cubic-bezier(.34,1.56,.64,1) .4s forwards;
+}
+.nav-item{
+ flex:1;background:transparent;color:#92929e;
+ display:flex;flex-direction:column;align-items:center;
+ gap:5px;padding:8px 0;font-size:9px;font-weight:700;
+ border-radius:22px;transition:var(--transition);
+}
+.nav-item i{font-size:17px;transition:var(--transition)}
+.nav-item.active{color:var(--accent);font-weight:900}
+.nav-item.active i{transform:translateY(-2px) scale(1.08)}
+.nav-item:active{transform:scale(.9)}
+
+/* MODALS */
+
+.modal-bg{
+ position:fixed;z-index:200;inset:0;background:#17132699;
+ display:none;align-items:flex-end;justify-content:center;padding:14px;
+}
+.modal-bg.show{display:flex;animation:fadeInUp .2s}
+.modal{
+ width:100%;max-width:490px;max-height:88vh;overflow-y:auto;
+ background:white;border-radius:24px;padding:21px;
+ animation:modalUp .35s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes modalUp{
+ from{opacity:0;transform:translateY(35px)}
+ to{opacity:1;transform:translateY(0)}
+}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
 .modal-head h3{font-size:15px}
-.close-modal{width:34px;height:34px;border-radius:11px;background:#f1f0f5;color:#777}
+.close-modal{
+ width:34px;height:34px;border-radius:11px;
+ background:#f1f0f5;color:#777;
+}
 .modal p{font-size:11px;color:var(--muted);line-height:1.8}
 .form-group{margin-top:14px}
 .form-group label{display:block;font-size:10px;font-weight:800;margin-bottom:7px}
-.form-control{width:100%;padding:13px;border:1px solid #e7e5ee;border-radius:12px;background:#faf9fc;font-size:12px;outline:none}
-.form-control:focus{border-color:var(--accent)}
-.modal-main-btn{width:100%;margin-top:18px;padding:14px;border-radius:13px;background:var(--accent);color:white;font-size:11px;font-weight:900}
+.form-control{
+ width:100%;padding:13px;border:1px solid #e7e5ee;
+ border-radius:12px;background:#faf9fc;font-size:12px;outline:none;
+}
+.form-control:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7557ef15}
+.modal-main-btn{
+ width:100%;margin-top:18px;padding:14px;
+ border-radius:13px;background:var(--accent);
+ color:white;font-size:11px;font-weight:900;
+ transition:var(--transition);
+}
+.modal-main-btn:active{transform:scale(.98)}
+.form-error{font-size:10px;color:#dc2626;margin-top:10px;display:none}
 .payment-options{display:none;gap:9px;margin-top:9px}
 .payment-options.show{display:grid;grid-template-columns:1fr 1fr}
-.payment-option{border:1px solid #e5e3ed;background:#faf9fc;border-radius:12px;padding:12px;text-align:center;font-size:11px;font-weight:800;color:#555}
+.payment-option{
+ border:1px solid #e5e3ed;background:#faf9fc;
+ border-radius:12px;padding:12px;text-align:center;
+ font-size:11px;font-weight:800;color:#555;
+}
 .payment-option.active{border:1.5px solid var(--accent);background:#f1edff;color:var(--accent)}
-.form-error{font-size:10px;color:#dc2626;margin-top:10px;display:none}
-.toast{position:fixed;z-index:300;bottom:90px;left:50%;transform:translate(-50%,20px);background:#252238;color:white;border-radius:13px;padding:12px 17px;font-size:10px;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}
+
+/* TOAST + STATUS */
+
+.toast{
+ position:fixed;z-index:300;bottom:90px;left:50%;
+ transform:translate(-50%,20px);background:#252238;color:white;
+ border-radius:13px;padding:12px 17px;font-size:10px;
+ opacity:0;pointer-events:none;transition:.25s;
+ max-width:90%;text-align:center;
+}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.status-line{display:flex;align-items:center;gap:7px}
+.status-dot{
+ width:8px;height:8px;background:#20c77a;border-radius:50%;
+ animation:pulse 1.5s ease-in-out infinite;
+}
 button:disabled{opacity:.55;cursor:wait}
+
+@media(min-width:768px){
+ .app{max-width:720px}
+ .bottom-nav{max-width:720px}
+}
 </style>
 </head>
 
@@ -105,16 +350,27 @@ button:disabled{opacity:.55;cursor:wait}
 
 <header class="header">
  <div class="header-left">
-  <div class="avatar"><i class="fa-solid fa-crown"></i></div>
+  <div class="avatar" id="profileAvatar">
+   <i class="fa-solid fa-user"></i>
+  </div>
   <div>
    <div class="header-title">PREMIUM SERVICES</div>
    <div class="header-sub">BY ENERGY · PREMIUM PLATFORM</div>
   </div>
  </div>
- <button class="header-btn" onclick="goPage('settings')"><i class="fa-solid fa-user"></i></button>
+ <div class="header-actions">
+  <button class="header-btn" onclick="goPage('settings')">
+   <i class="fa-solid fa-user-gear"></i>
+  </button>
+  <button class="header-btn" onclick="showToast('Notification များ မရှိသေးပါ')">
+   <i class="fa-regular fa-bell"></i>
+   <span class="online-dot"></span>
+  </button>
+ </div>
 </header>
 
 <!-- HOME -->
+
 <main id="home" class="page active">
  <div class="section-heading" style="margin-top:0">
   <h2>My Wallet</h2><span>Account Balance</span>
@@ -127,87 +383,169 @@ button:disabled{opacity:.55;cursor:wait}
   </div>
   <div class="wallet-number"><span id="homeBalance">0</span> <small>PTS</small></div>
   <div class="wallet-bottom">
-   <button class="wallet-action" onclick="goPage('wallet')"><i class="fa-solid fa-wallet"></i> Wallet</button>
-   <button class="wallet-action" onclick="showWithdrawForm()"><i class="fa-solid fa-arrow-up-right-from-square"></i> Withdraw</button>
+   <button class="wallet-action" onclick="goPage('wallet')">
+    <i class="fa-solid fa-wallet"></i> Wallet
+   </button>
+   <button class="wallet-action" onclick="showWithdrawForm()">
+    <i class="fa-solid fa-arrow-up-right-from-square"></i> Withdraw
+   </button>
   </div>
  </section>
 
  <div class="section-heading"><h2>Overview</h2><span>Account Summary</span></div>
  <section class="stats-grid">
-  <div class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-tower-broadcast"></i></div><div class="stat-value" id="channelCount">0</div><div class="stat-label">ချိတ်ဆက်ထားသော Channel</div></div>
-  <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-users"></i></div><div class="stat-value" id="groupCount">0</div><div class="stat-label">ချိတ်ဆက်ထားသော Group</div></div>
-  <div class="stat-card"><div class="stat-icon orange"><i class="fa-solid fa-eye"></i></div><div class="stat-value">0</div><div class="stat-label">ကြော်ငြာကြည့်ရှုမှု</div></div>
-  <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-chart-line"></i></div><div class="stat-value">0 PTS</div><div class="stat-label">စုစုပေါင်း ဝင်ငွေ</div></div>
+  <div class="stat-card">
+   <div class="stat-icon purple"><i class="fa-solid fa-tower-broadcast"></i></div>
+   <div class="stat-value" id="channelCount">0</div>
+   <div class="stat-label">ချိတ်ဆက်ထားသော Channel</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-icon green"><i class="fa-solid fa-users"></i></div>
+   <div class="stat-value" id="groupCount">0</div>
+   <div class="stat-label">ချိတ်ဆက်ထားသော Group</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-icon orange"><i class="fa-solid fa-eye"></i></div>
+   <div class="stat-value">0</div>
+   <div class="stat-label">ကြော်ငြာကြည့်ရှုမှု</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-icon blue"><i class="fa-solid fa-chart-line"></i></div>
+   <div class="stat-value">0 PTS</div>
+   <div class="stat-label">စုစုပေါင်း ဝင်ငွေ</div>
+  </div>
  </section>
 
  <div class="section-heading"><h2>Our Services</h2><span>Explore More</span></div>
  <section class="services-grid">
-  <button class="service-card" onclick="goPage('connect')"><span class="icon purple"><i class="fa-brands fa-telegram"></i></span><span class="label">Telegram<br>ချိတ်ဆက်ရန်</span></button>
-  <button class="service-card" onclick="goPage('channels')"><span class="icon blue"><i class="fa-solid fa-tower-broadcast"></i></span><span class="label">ကျွန်ုပ်၏<br>Channel</span></button>
-  <button class="service-card" onclick="goPage('groups')"><span class="icon green"><i class="fa-solid fa-users"></i></span><span class="label">ကျွန်ုပ်၏<br>Group</span></button>
-  <button class="service-card" onclick="goPage('ads')"><span class="icon orange"><i class="fa-solid fa-bullhorn"></i></span><span class="label">ကြော်ငြာ<br>ဝန်ဆောင်မှု</span></button>
-  <button class="service-card" onclick="goPage('wallet')"><span class="icon purple"><i class="fa-solid fa-wallet"></i></span><span class="label">My<br>Wallet</span></button>
-  <button class="service-card" onclick="goPage('activity')"><span class="icon blue"><i class="fa-solid fa-clock-rotate-left"></i></span><span class="label">လုပ်ဆောင်မှု<br>မှတ်တမ်း</span></button>
+  <button class="service-card" onclick="goPage('connect')">
+   <span class="icon purple"><i class="fa-brands fa-telegram"></i></span>
+   <span class="label">Telegram<br>ချိတ်ဆက်ရန်</span>
+  </button>
+  <button class="service-card" onclick="goPage('channels')">
+   <span class="icon blue"><i class="fa-solid fa-tower-broadcast"></i></span>
+   <span class="label">ကျွန်ုပ်၏<br>Channel</span>
+  </button>
+  <button class="service-card" onclick="goPage('groups')">
+   <span class="icon green"><i class="fa-solid fa-users"></i></span>
+   <span class="label">ကျွန်ုပ်၏<br>Group</span>
+  </button>
+  <button class="service-card" onclick="goPage('ads')">
+   <span class="icon orange"><i class="fa-solid fa-bullhorn"></i></span>
+   <span class="label">ကြော်ငြာ<br>ဝန်ဆောင်မှု</span>
+  </button>
+  <button class="service-card" onclick="goPage('wallet')">
+   <span class="icon purple"><i class="fa-solid fa-wallet"></i></span>
+   <span class="label">My<br>Wallet</span>
+  </button>
+  <button class="service-card" onclick="goPage('activity')">
+   <span class="icon blue"><i class="fa-solid fa-clock-rotate-left"></i></span>
+   <span class="label">လုပ်ဆောင်မှု<br>မှတ်တမ်း</span>
+  </button>
  </section>
 </main>
 
 <!-- CONNECT -->
+
 <section id="connect" class="page">
- <div class="page-title"><h1>Telegram ချိတ်ဆက်ရန်</h1><p>သင့် Telegram Channel နှင့် Group များကို Platform နှင့် ချိတ်ဆက်ပါ။</p></div>
+ <div class="page-title">
+  <h1>Telegram ချိတ်ဆက်ရန်</h1>
+  <p>Public Channel နှင့် Public Group Link ထည့်ပြီး ချိတ်ဆက်နိုင်ပါသည်။</p>
+ </div>
 
  <div class="connect-banner">
   <div class="connect-symbol"><i class="fa-solid fa-tower-broadcast"></i></div>
-  <div class="connect-info"><h3>Connect Channel</h3><p>သင့် Channel ထဲ Bot ကို Admin ထည့်ပါ။</p></div>
-  <button class="small-btn" onclick="connectTelegram('channel')">Connect</button>
+  <div class="connect-info">
+   <h3>Connect Channel</h3>
+   <p>Public Channel ဖြစ်ရမည်။ Bot ကို Admin ပေးထားရမည်။</p>
+  </div>
+  <button class="small-btn" onclick="openConnect('channel')">Connect</button>
  </div>
 
  <div class="connect-banner">
   <div class="connect-symbol"><i class="fa-solid fa-users"></i></div>
-  <div class="connect-info"><h3>Connect Group</h3><p>သင့် Group ထဲ Bot ကို Admin ထည့်ပါ။</p></div>
-  <button class="small-btn" onclick="connectTelegram('group')">Connect</button>
+  <div class="connect-info">
+   <h3>Connect Group</h3>
+   <p>Public Group ဖြစ်ရမည်။ Bot ကို Admin ပေးထားရမည်။</p>
+  </div>
+  <button class="small-btn" onclick="openConnect('group')">Connect</button>
  </div>
 
  <div class="notice">
-  ၁။ Connect ခလုတ်ကိုနှိပ်ပါ။<br>
-  ၂။ Bot ကို သင့် Channel / Group ထဲ Admin ထည့်ပါ။<br>
-  ၃။ Channel အတွက် Post Messages Permission ပေးပါ။<br>
-  ၄။ ချိတ်ဆက်မှု အောင်မြင်ပါက Website မှာ အလိုအလျောက် ပြသပါမယ်။
+  <b>ချိတ်ဆက်ရန် လိုအပ်ချက်များ</b><br>
+  ၁။ Public Channel / Group ဖြစ်ရမည်။<br>
+  ၂။ @PreServicesBot ကို Admin ထည့်ထားရမည်။<br>
+  ၃။ Channel အတွက် Post Messages Permission ပေးရမည်။<br>
+  ၄။ ချိတ်ဆက်သူကိုယ်တိုင်လည်း Admin ဖြစ်ရမည်။<br>
+  ၅။ Connect နှိပ်လိုက်သည်နှင့် Backend က အလိုအလျောက်စစ်ဆေးပေးမည်။
  </div>
 </section>
 
 <!-- CHANNELS -->
+
 <section id="channels" class="page">
- <div class="page-title"><h1>ကျွန်ုပ်၏ Channel</h1><p>ချိတ်ဆက်ထားသော Channel များ။</p></div>
+ <div class="page-title">
+  <h1>ကျွန်ုပ်၏ Channel</h1>
+  <p>ချိတ်ဆက်ထားသော Channel များ။</p>
+ </div>
  <div class="connect-banner">
   <div class="connect-symbol"><i class="fa-solid fa-plus"></i></div>
-  <div class="connect-info"><h3>Channel အသစ်ထည့်ရန်</h3><p>Telegram Bot မှတစ်ဆင့် ချိတ်ဆက်ပါ။</p></div>
-  <button class="small-btn" onclick="connectTelegram('channel')">Add</button>
+  <div class="connect-info">
+   <h3>Channel အသစ်ထည့်ရန်</h3>
+   <p>Public Channel Link ထည့်ပါ။</p>
+  </div>
+  <button class="small-btn" onclick="openConnect('channel')">Add</button>
  </div>
- <div class="section-heading"><h2>Connected Channels</h2><span id="channelTotal">0</span></div>
+ <div class="section-heading">
+  <h2>Connected Channels</h2><span id="channelTotal">0</span>
+ </div>
  <div id="channelList"></div>
 </section>
 
 <!-- GROUPS -->
+
 <section id="groups" class="page">
- <div class="page-title"><h1>ကျွန်ုပ်၏ Group</h1><p>ချိတ်ဆက်ထားသော Group များ။</p></div>
+ <div class="page-title">
+  <h1>ကျွန်ုပ်၏ Group</h1>
+  <p>ချိတ်ဆက်ထားသော Group များ။</p>
+ </div>
  <div class="connect-banner">
   <div class="connect-symbol"><i class="fa-solid fa-plus"></i></div>
-  <div class="connect-info"><h3>Group အသစ်ထည့်ရန်</h3><p>Telegram Bot မှတစ်ဆင့် ချိတ်ဆက်ပါ။</p></div>
-  <button class="small-btn" onclick="connectTelegram('group')">Add</button>
+  <div class="connect-info">
+   <h3>Group အသစ်ထည့်ရန်</h3>
+   <p>Public Group Link ထည့်ပါ။</p>
+  </div>
+  <button class="small-btn" onclick="openConnect('group')">Add</button>
  </div>
- <div class="section-heading"><h2>Connected Groups</h2><span id="groupTotal">0</span></div>
+ <div class="section-heading">
+  <h2>Connected Groups</h2><span id="groupTotal">0</span>
+ </div>
  <div id="groupList"></div>
 </section>
 
 <!-- ADS -->
+
 <section id="ads" class="page">
- <div class="page-title"><h1>ကြော်ငြာများ</h1><p>ကြော်ငြာလုပ်ဆောင်မှုများနှင့် ဝင်ငွေများ။</p></div>
+ <div class="page-title">
+  <h1>ကြော်ငြာများ</h1>
+  <p>ကြော်ငြာလုပ်ဆောင်မှုများနှင့် ဝင်ငွေများ။</p>
+ </div>
  <div class="stats-grid">
-  <div class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-bullhorn"></i></div><div class="stat-value">0</div><div class="stat-label">Available Ads</div></div>
-  <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div><div class="stat-value">0</div><div class="stat-label">Completed Ads</div></div>
+  <div class="stat-card">
+   <div class="stat-icon purple"><i class="fa-solid fa-bullhorn"></i></div>
+   <div class="stat-value">0</div><div class="stat-label">Available Ads</div>
+  </div>
+  <div class="stat-card">
+   <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+   <div class="stat-value">0</div><div class="stat-label">Completed Ads</div>
+  </div>
  </div>
  <div class="section-heading"><h2>Advertising Center</h2></div>
- <div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-bullhorn"></i></div><h3>ကြော်ငြာ မရှိသေးပါ</h3><p>ကြော်ငြာစနစ် အသင့်ဖြစ်ပါက ဒီနေရာတွင် ပြသပါမည်။</p></div>
+ <div class="empty-state">
+  <div class="empty-icon"><i class="fa-solid fa-bullhorn"></i></div>
+  <h3>ကြော်ငြာ မရှိသေးပါ</h3>
+  <p>ကြော်ငြာစနစ် အသင့်ဖြစ်ပါက ဒီနေရာတွင် ပြသပါမည်။</p>
+ </div>
  <div class="section-heading"><h2>Reward System</h2></div>
  <div class="info-card">
   <div class="info-row"><span>User Revenue Share</span><strong>50%</strong></div>
@@ -218,10 +556,17 @@ button:disabled{opacity:.55;cursor:wait}
 </section>
 
 <!-- WALLET -->
+
 <section id="wallet" class="page">
- <div class="page-title"><h1>My Wallet</h1><p>သင့် Points လက်ကျန်နှင့် ငွေကြေးဆိုင်ရာ မှတ်တမ်းများ။</p></div>
+ <div class="page-title">
+  <h1>My Wallet</h1>
+  <p>သင့် Points လက်ကျန်နှင့် ငွေကြေးဆိုင်ရာ မှတ်တမ်းများ။</p>
+ </div>
  <div class="wallet-card">
-  <div class="wallet-top"><div class="wallet-label">PREMIUM WALLET · AVAILABLE BALANCE</div><div class="wallet-symbol"><i class="fa-solid fa-wallet"></i></div></div>
+  <div class="wallet-top">
+   <div class="wallet-label">PREMIUM WALLET · AVAILABLE BALANCE</div>
+   <div class="wallet-symbol"><i class="fa-solid fa-wallet"></i></div>
+  </div>
   <div class="wallet-number"><span id="walletBalance">0</span> <small>PTS</small></div>
   <div class="wallet-bottom">
    <button class="wallet-action" onclick="showWithdrawForm()">Withdraw</button>
@@ -237,38 +582,102 @@ button:disabled{opacity:.55;cursor:wait}
 </section>
 
 <!-- ACTIVITY -->
+
 <section id="activity" class="page">
- <div class="page-title"><h1>Activity History</h1><p>သင့် Account ၏ လုပ်ဆောင်မှုမှတ်တမ်းများ။</p></div>
- <div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><h3>မှတ်တမ်း မရှိသေးပါ</h3><p>လုပ်ဆောင်မှုမှတ်တမ်းများကို ဒီနေရာတွင် ပြသပါမည်။</p></div>
+ <div class="page-title">
+  <h1>Activity History</h1>
+  <p>သင့် Account ၏ လုပ်ဆောင်မှုမှတ်တမ်းများ။</p>
+ </div>
+ <div class="empty-state">
+  <div class="empty-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+  <h3>မှတ်တမ်း မရှိသေးပါ</h3>
+  <p>လုပ်ဆောင်မှုမှတ်တမ်းများကို ဒီနေရာတွင် ပြသပါမည်။</p>
+ </div>
 </section>
 
 <!-- SETTINGS -->
+
 <section id="settings" class="page">
- <div class="page-title"><h1>Settings</h1><p>သင့် Account အချက်အလက်များ။</p></div>
+ <div class="page-title">
+  <h1>Settings</h1>
+  <p>သင့် Telegram Account အချက်အလက်များ။</p>
+ </div>
  <div class="info-card">
   <div class="info-row"><span>Platform</span><strong>PREMIUM SERVICES</strong></div>
   <div class="info-row"><span>Telegram Bot</span><strong>@PreServicesBot</strong></div>
+  <div class="info-row"><span>Account Name</span><strong id="telegramName">Loading...</strong></div>
   <div class="info-row"><span>Account ID</span><strong id="telegramId">Not connected</strong></div>
-  <div class="info-row"><span>Account Status</span><strong id="accountStatus">Connecting...</strong></div>
+  <div class="info-row">
+   <span>Account Status</span>
+   <strong class="status-line"><i class="status-dot"></i><span id="accountStatus">Connecting...</span></strong>
+  </div>
  </div>
  <button class="modal-main-btn" onclick="openBot()">Contact Telegram Bot</button>
 </section>
 
+<!-- NAV -->
+
 <nav class="bottom-nav">
- <button class="nav-item active" data-page="home" onclick="goPage('home')"><i class="fa-solid fa-house"></i><span>Home</span></button>
- <button class="nav-item" data-page="channels" onclick="goPage('channels')"><i class="fa-solid fa-tower-broadcast"></i><span>Channel</span></button>
- <button class="nav-item" data-page="ads" onclick="goPage('ads')"><i class="fa-solid fa-bullhorn"></i><span>Ads</span></button>
- <button class="nav-item" data-page="wallet" onclick="goPage('wallet')"><i class="fa-solid fa-wallet"></i><span>Wallet</span></button>
- <button class="nav-item" data-page="settings" onclick="goPage('settings')"><i class="fa-solid fa-user-gear"></i><span>Profile</span></button>
+ <button class="nav-item active" data-page="home" onclick="goPage('home')">
+  <i class="fa-solid fa-house"></i><span>Home</span>
+ </button>
+ <button class="nav-item" data-page="channels" onclick="goPage('channels')">
+  <i class="fa-solid fa-tower-broadcast"></i><span>Channel</span>
+ </button>
+ <button class="nav-item" data-page="ads" onclick="goPage('ads')">
+  <i class="fa-solid fa-bullhorn"></i><span>Ads</span>
+ </button>
+ <button class="nav-item" data-page="wallet" onclick="goPage('wallet')">
+  <i class="fa-solid fa-wallet"></i><span>Wallet</span>
+ </button>
+ <button class="nav-item" data-page="settings" onclick="goPage('settings')">
+  <i class="fa-solid fa-user-gear"></i><span>Profile</span>
+ </button>
 </nav>
 </div>
 
+<!-- CONNECT MODAL -->
+
+<div class="modal-bg" id="connectBg" onclick="closeConnectOutside(event)">
+ <div class="modal">
+  <div class="modal-head">
+   <h3 id="connectTitle">Telegram ချိတ်ဆက်ရန်</h3>
+   <button class="close-modal" onclick="closeConnect()">
+    <i class="fa-solid fa-xmark"></i>
+   </button>
+  </div>
+  <p id="connectDescription">
+   Public Telegram Link ထည့်ပါ။ Bot Admin Permission ကို အလိုအလျောက် စစ်ဆေးပေးပါမည်။
+  </p>
+  <form id="connectForm" onsubmit="submitConnect(event)">
+   <div class="form-group">
+    <label id="connectLabel">Channel Link</label>
+    <input
+     class="form-control"
+     id="connectLink"
+     type="text"
+     placeholder="https://t.me/yourchannel"
+     autocomplete="off"
+     required
+    >
+   </div>
+   <div class="form-error" id="connectError"></div>
+   <button class="modal-main-btn" id="connectSubmit" type="submit">
+    <i class="fa-solid fa-link"></i> ချိတ်ဆက်မည်
+   </button>
+  </form>
+ </div>
+</div>
+
 <!-- WITHDRAW MODAL -->
+
 <div class="modal-bg" id="withdrawBg" onclick="closeWithdrawOutside(event)">
  <div class="modal">
   <div class="modal-head">
    <h3><i class="fa-solid fa-wallet"></i> Points ထုတ်ယူရန်</h3>
-   <button class="close-modal" onclick="closeWithdraw()"><i class="fa-solid fa-xmark"></i></button>
+   <button class="close-modal" onclick="closeWithdraw()">
+    <i class="fa-solid fa-xmark"></i>
+   </button>
   </div>
   <p>အနည်းဆုံး 500 PTS ထုတ်ယူနိုင်ပါသည်။ 1 PTS = 1 Ks ဖြင့် တွက်ချက်ပါမည်။</p>
 
@@ -277,18 +686,17 @@ button:disabled{opacity:.55;cursor:wait}
     <label>ထုတ်ယူမည့်ပမာဏ (PTS)</label>
     <input class="form-control" id="withdrawAmount" type="number" min="500" step="1" placeholder="ဥပမာ - 500" required>
    </div>
-
    <div class="form-group">
     <label>ငွေလက်ခံမည့်နည်းလမ်း</label>
     <button type="button" class="form-control" onclick="togglePaymentOptions()" style="text-align:left;display:flex;justify-content:space-between;align-items:center">
-     <span id="paymentLabel">ရွေးချယ်ပါ</span><i class="fa-solid fa-chevron-down"></i>
+     <span id="paymentLabel">ရွေးချယ်ပါ</span>
+     <i class="fa-solid fa-chevron-down"></i>
     </button>
     <div class="payment-options" id="paymentOptions">
      <button type="button" class="payment-option" onclick="choosePayment('KPay',this)">K Pay</button>
      <button type="button" class="payment-option" onclick="choosePayment('WavePay',this)">Wave Pay</button>
     </div>
    </div>
-
    <div id="paymentDetails" style="display:none">
     <div class="form-group">
      <label>အကောင့်ပိုင်ရှင်အမည်</label>
@@ -299,9 +707,10 @@ button:disabled{opacity:.55;cursor:wait}
      <input class="form-control" id="accountNumber" type="tel" maxlength="30" placeholder="ငွေလက်ခံမည့် ဖုန်းနံပါတ်">
     </div>
    </div>
-
    <div class="form-error" id="withdrawError"></div>
-   <button class="modal-main-btn" id="withdrawSubmit" type="submit">ငွေထုတ်ရန် တောင်းဆိုမည်</button>
+   <button class="modal-main-btn" id="withdrawSubmit" type="submit">
+    ငွေထုတ်ရန် တောင်းဆိုမည်
+   </button>
   </form>
  </div>
 </div>
@@ -309,13 +718,9 @@ button:disabled{opacity:.55;cursor:wait}
 <div class="toast" id="toast"></div>
 
 <script>
-const tg = window.Telegram?.WebApp;
+/* CONFIG */
 
-/*
- Backend URL:
- Website ကို premium-services.onrender.com မှာပဲ တင်ထားရင်
- အောက်ပါအတိုင်းထားပါ။
-*/
+const tg = window.Telegram?.WebApp;
 const API_URL = "https://premium-services.onrender.com";
 
 let accountData = {
@@ -325,14 +730,42 @@ let accountData = {
 };
 
 let selectedPayment = "";
+let connectType = "channel";
 let loadingAccount = false;
+let toastTimer = null;
+
+/* TELEGRAM MINI APP */
 
 if (tg) {
  tg.ready();
  tg.expand();
+
  try { tg.setHeaderColor("#f8f8fa"); } catch(e) {}
  try { tg.setBackgroundColor("#f8f8fa"); } catch(e) {}
+
+ const telegramUser = tg.initDataUnsafe?.user;
+
+ if (telegramUser) {
+  const avatar = document.getElementById("profileAvatar");
+
+  if (telegramUser.photo_url) {
+   const img = document.createElement("img");
+   img.src = telegramUser.photo_url;
+   img.alt = "Telegram Profile";
+   img.referrerPolicy = "no-referrer";
+   avatar.replaceChildren(img);
+  }
+
+  document.getElementById("telegramName").textContent =
+   [telegramUser.first_name, telegramUser.last_name]
+    .filter(Boolean).join(" ") || "Telegram User";
+
+  document.getElementById("telegramId").textContent =
+   telegramUser.id || "";
+ }
 }
+
+/* AUTH HEADERS */
 
 function authHeaders(){
  return {
@@ -341,17 +774,28 @@ function authHeaders(){
  };
 }
 
-function goPage(pageId){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(pageId)?.classList.add("active");
+/* NAVIGATION */
 
- document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
- document.querySelector('.nav-item[data-page="'+pageId+'"]')?.classList.add("active");
+function goPage(pageId){
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+
+ const target = document.getElementById(pageId);
+ if(target) target.classList.add("active");
+
+ document.querySelectorAll(".nav-item").forEach(item=>{
+  item.classList.toggle("active",item.dataset.page===pageId);
+ });
 
  window.scrollTo({top:0,behavior:"smooth"});
 
- if(pageId==="channels" || pageId==="groups") loadAccount();
+ if(["home","channels","groups","wallet","settings"].includes(pageId)){
+  loadAccount();
+ }
 }
+
+/* BOT */
 
 function openBot(){
  const url="https://t.me/PreServicesBot";
@@ -359,24 +803,28 @@ function openBot(){
  else window.open(url,"_blank");
 }
 
-function connectTelegram(type){
- const url="https://t.me/PreServicesBot?start=connect_"+type;
- if(tg) tg.openTelegramLink(url);
- else window.open(url,"_blank");
-}
+/* TOAST */
 
 function showToast(message){
  const toast=document.getElementById("toast");
  toast.textContent=message;
  toast.classList.add("show");
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2800);
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(()=>{
+  toast.classList.remove("show");
+ },3000);
 }
+
+/* LOAD ACCOUNT */
 
 async function loadAccount(){
  if(loadingAccount) return;
+
  if(!tg?.initData){
-  document.getElementById("accountStatus").textContent="Telegram App မှ ဝင်ပါ";
+  document.getElementById("accountStatus").textContent =
+   "Telegram App မှ ဝင်ပါ";
   return;
  }
 
@@ -389,18 +837,23 @@ async function loadAccount(){
   });
 
   const result=await response.json();
-  if(!response.ok) throw new Error(result.message || "Account မရရှိပါ");
+
+  if(!response.ok){
+   throw new Error(result.message || "Account မရရှိပါ");
+  }
 
   accountData.balance=Number(result.balance || 0);
   accountData.channels=result.channels || [];
   accountData.groups=result.groups || [];
 
   renderAccount(result);
+
   document.getElementById("accountStatus").textContent="Connected";
   document.getElementById("telegramId").textContent=result.user?.id || "";
+  document.getElementById("telegramName").textContent=result.user?.name || "Telegram User";
 
  }catch(error){
-  console.error(error);
+  console.error("Account:",error);
   document.getElementById("accountStatus").textContent="Connection Error";
   showToast(error.message || "Server ချိတ်ဆက်မှု မအောင်မြင်ပါ");
  }finally{
@@ -408,11 +861,14 @@ async function loadAccount(){
  }
 }
 
+/* RENDER DASHBOARD */
+
 function renderAccount(result){
- const balance=accountData.balance;
- document.getElementById("homeBalance").textContent=balance.toLocaleString();
- document.getElementById("walletBalance").textContent=balance.toLocaleString();
- document.getElementById("walletInfoBalance").textContent=balance.toLocaleString()+" PTS";
+ const balance=accountData.balance.toLocaleString();
+
+ document.getElementById("homeBalance").textContent=balance;
+ document.getElementById("walletBalance").textContent=balance;
+ document.getElementById("walletInfoBalance").textContent=balance+" PTS";
 
  document.getElementById("channelCount").textContent=accountData.channels.length;
  document.getElementById("groupCount").textContent=accountData.groups.length;
@@ -424,23 +880,39 @@ function renderAccount(result){
  renderChatList("groupList",accountData.groups,"group");
 }
 
+/* CHAT LIST */
+
+function escapeText(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[c]);
+}
+
 function renderChatList(elementId,chats,type){
  const container=document.getElementById(elementId);
 
  if(!chats.length){
   container.innerHTML=`
    <div class="empty-state">
-    <div class="empty-icon"><i class="fa-solid ${type==="channel"?"fa-tower-broadcast":"fa-users"}"></i></div>
+    <div class="empty-icon">
+     <i class="fa-solid ${type==="channel"?"fa-tower-broadcast":"fa-users"}"></i>
+    </div>
     <h3>${type==="channel"?"Channel":"Group"} မရှိသေးပါ</h3>
-    <p>Telegram Bot ကို Admin ထည့်ပြီး ချိတ်ဆက်ပါ။</p>
-    <button onclick="connectTelegram('${type}')">ချိတ်ဆက်ရန်</button>
+    <p>Public Telegram Link ထည့်ပြီး ချိတ်ဆက်နိုင်ပါသည်။</p>
+    <button onclick="openConnect('${type}')">ချိတ်ဆက်ရန်</button>
    </div>`;
   return;
  }
 
  container.innerHTML=chats.map(chat=>`
   <div class="chat-item">
-   <div class="chat-icon"><i class="fa-solid ${type==="channel"?"fa-tower-broadcast":"fa-users"}"></i></div>
+   <div class="chat-icon">
+    <i class="fa-solid ${type==="channel"?"fa-tower-broadcast":"fa-users"}"></i>
+   </div>
    <div class="chat-info">
     <strong>${escapeText(chat.title || "Telegram Chat")}</strong>
     <small>${chat.username ? "@"+escapeText(chat.username) : "ID: "+escapeText(chat.chat_id)}</small>
@@ -450,11 +922,99 @@ function renderChatList(elementId,chats,type){
  `).join("");
 }
 
-function escapeText(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+/* CONNECT FORM */
+
+function openConnect(type){
+ connectType=type;
+
+ const isChannel=type==="channel";
+
+ document.getElementById("connectTitle").textContent =
+  isChannel ? "📢 Connect Channel" : "👥 Connect Group";
+
+ document.getElementById("connectLabel").textContent =
+  isChannel ? "Public Channel Link" : "Public Group Link";
+
+ document.getElementById("connectLink").placeholder =
+  isChannel ? "https://t.me/yourchannel" : "https://t.me/yourgroup";
+
+ document.getElementById("connectDescription").textContent =
+  isChannel
+   ? "Public Channel Link ထည့်ပါ။ Bot Admin နှင့် Post Messages Permission ကို စစ်ဆေးပေးပါမည်။"
+   : "Public Group Link ထည့်ပါ။ Bot နှင့် သင့် Admin Permission ကို စစ်ဆေးပေးပါမည်။";
+
+ document.getElementById("connectLink").value="";
+ document.getElementById("connectError").style.display="none";
+ document.getElementById("connectBg").classList.add("show");
 }
+
+function closeConnect(){
+ document.getElementById("connectBg").classList.remove("show");
+}
+
+function closeConnectOutside(event){
+ if(event.target.id==="connectBg") closeConnect();
+}
+
+async function submitConnect(event){
+ event.preventDefault();
+
+ const input=document.getElementById("connectLink");
+ const button=document.getElementById("connectSubmit");
+ const errorBox=document.getElementById("connectError");
+
+ const link=input.value.trim();
+
+ errorBox.style.display="none";
+
+ if(!tg?.initData){
+  errorBox.textContent="Telegram Mini App မှ ဝင်ရောက်ပါ။";
+  errorBox.style.display="block";
+  return;
+ }
+
+ if(!link){
+  errorBox.textContent="Telegram Link ထည့်ပါ။";
+  errorBox.style.display="block";
+  return;
+ }
+
+ button.disabled=true;
+ button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> စစ်ဆေးနေပါသည်...';
+
+ try{
+  const response=await fetch(API_URL+"/api/connect",{
+   method:"POST",
+   headers:authHeaders(),
+   body:JSON.stringify({
+    type:connectType,
+    link
+   })
+  });
+
+  const result=await response.json();
+
+  if(!response.ok || !result.success){
+   throw new Error(result.message || "ချိတ်ဆက်မှု မအောင်မြင်ပါ");
+  }
+
+  closeConnect();
+  showToast(result.message || "ချိတ်ဆက်မှု အောင်မြင်ပါပြီ");
+
+  await loadAccount();
+
+  goPage(connectType==="channel"?"channels":"groups");
+
+ }catch(error){
+  errorBox.textContent=error.message || "Server Error";
+  errorBox.style.display="block";
+ }finally{
+  button.disabled=false;
+  button.innerHTML='<i class="fa-solid fa-link"></i> ချိတ်ဆက်မည်';
+ }
+}
+
+/* PAYMENT OPTIONS */
 
 function togglePaymentOptions(){
  document.getElementById("paymentOptions").classList.toggle("show");
@@ -462,13 +1022,21 @@ function togglePaymentOptions(){
 
 function choosePayment(method,button){
  selectedPayment=method;
- document.getElementById("paymentLabel").textContent=method==="KPay"?"K Pay":"Wave Pay";
+
+ document.getElementById("paymentLabel").textContent =
+  method==="KPay"?"K Pay":"Wave Pay";
+
  document.getElementById("paymentOptions").classList.remove("show");
  document.getElementById("paymentDetails").style.display="block";
 
- document.querySelectorAll(".payment-option").forEach(b=>b.classList.remove("active"));
+ document.querySelectorAll(".payment-option").forEach(item=>{
+  item.classList.remove("active");
+ });
+
  button.classList.add("active");
 }
+
+/* WITHDRAWAL */
 
 function showWithdrawForm(){
  document.getElementById("withdrawError").style.display="none";
@@ -479,11 +1047,11 @@ function closeWithdraw(){
  document.getElementById("withdrawBg").classList.remove("show");
 }
 
-function closeWithdrawOutside(e){
- if(e.target.id==="withdrawBg") closeWithdraw();
+function closeWithdrawOutside(event){
+ if(event.target.id==="withdrawBg") closeWithdraw();
 }
 
-function showError(message){
+function showWithdrawError(message){
  const error=document.getElementById("withdrawError");
  error.textContent=message;
  error.style.display="block";
@@ -500,22 +1068,22 @@ async function submitWithdraw(event){
  document.getElementById("withdrawError").style.display="none";
 
  if(!tg?.initData){
-  showError("Telegram Mini App မှ ဝင်ရောက်ပြီးမှ ငွေထုတ်နိုင်ပါသည်။");
+  showWithdrawError("Telegram Mini App မှ ဝင်ရောက်ပါ။");
   return;
  }
 
  if(!Number.isSafeInteger(amount)||amount<500){
-  showError("အနည်းဆုံး 500 PTS ထုတ်ယူနိုင်ပါသည်။");
+  showWithdrawError("အနည်းဆုံး 500 PTS ထုတ်ယူနိုင်ပါသည်။");
   return;
  }
 
  if(amount>accountData.balance){
-  showError("သင့် Wallet လက်ကျန် PTS မလုံလောက်ပါ။");
+  showWithdrawError("Wallet လက်ကျန် PTS မလုံလောက်ပါ။");
   return;
  }
 
  if(!selectedPayment||!name||!number){
-  showError("ငွေလက်ခံမည့်နည်းလမ်းနှင့် အချက်အလက်များ ဖြည့်ပါ။");
+  showWithdrawError("ငွေလက်ခံမည့်နည်းလမ်းနှင့် အချက်အလက်များ ဖြည့်ပါ။");
   return;
  }
 
@@ -535,34 +1103,49 @@ async function submitWithdraw(event){
   });
 
   const result=await response.json();
-  if(!response.ok) throw new Error(result.message || "Request မအောင်မြင်ပါ");
+
+  if(!response.ok){
+   throw new Error(result.message || "Request မအောင်မြင်ပါ");
+  }
 
   accountData.balance=Number(result.balance ?? accountData.balance-amount);
-  document.getElementById("homeBalance").textContent=accountData.balance.toLocaleString();
-  document.getElementById("walletBalance").textContent=accountData.balance.toLocaleString();
-  document.getElementById("walletInfoBalance").textContent=accountData.balance.toLocaleString()+" PTS";
+
+  const balance=accountData.balance.toLocaleString();
+
+  document.getElementById("homeBalance").textContent=balance;
+  document.getElementById("walletBalance").textContent=balance;
+  document.getElementById("walletInfoBalance").textContent=balance+" PTS";
 
   closeWithdraw();
-  showToast("ငွေထုတ် Request ပို့ပြီးပါပြီ။ Request #"+result.requestId);
+
+  showToast("Withdrawal Request ပို့ပြီးပါပြီ။ #"+result.requestId);
+
   document.getElementById("withdrawForm").reset();
   selectedPayment="";
+
   document.getElementById("paymentLabel").textContent="ရွေးချယ်ပါ";
   document.getElementById("paymentDetails").style.display="none";
-  document.querySelectorAll(".payment-option").forEach(b=>b.classList.remove("active"));
+
+  document.querySelectorAll(".payment-option").forEach(item=>{
+   item.classList.remove("active");
+  });
 
  }catch(error){
-  showError(error.message || "Server ချိတ်ဆက်မှု မအောင်မြင်ပါ။");
+  showWithdrawError(error.message || "Server Error");
  }finally{
   button.disabled=false;
   button.textContent="ငွေထုတ်ရန် တောင်းဆိုမည်";
  }
 }
 
+/* START */
+
 document.addEventListener("DOMContentLoaded",()=>{
  if(tg?.initData){
   loadAccount();
  }else{
-  document.getElementById("accountStatus").textContent="Telegram App မှ ဝင်ပါ";
+  document.getElementById("accountStatus").textContent =
+   "Telegram App မှ ဝင်ပါ";
  }
 });
 </script>
